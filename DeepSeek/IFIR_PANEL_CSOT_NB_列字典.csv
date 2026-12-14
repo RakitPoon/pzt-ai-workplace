@@ -1,0 +1,29 @@
+序号,字段名,中文含义,类型,唯一值数,空值数,取值范围/示例,角色,说明
+1,MARK,记录标记,文本,1,0,Fixed,元数据(常量),全部为 Fixed；制图时可删除
+2,DELIVERY_MONTH,交付月份,文本,31,0,Jan-24 … Jul-26,时间维度,Mmm-YY 文本格式，需转成日期再排序；实际覆盖 2024-01~2026-07
+3,PRODUCT_LINE,产品线,文本,1,0,NB,元数据(常量),全部为 NB
+4,BRAND,品牌/业务品牌,文本,5,0,PCG THINK NOTEBOOK 等 5 个,产品维度,与 MODEL 非严格父子关系；MODEL 粒度需带 BRAND
+5,PLANT,工厂,文本,21,0,LCFC、WISTRON-CQ 等,生产维度,"前 5 大：LCFC 56,125 行、WISTRON-CQ 19,022、COMPAL-KS 14,284、LSSC 7,142、HUAQIN-NC 4,805"
+6,BU,业务单元,文本,4,0,COMMERCIAL NB / CONSUMER NB / SMB NB / CHROMEBOOK,产品维度,与 SEGMENT2、DIVISION 非完全一一对应（CHROMEBOOK 例外）
+7,SEGMENT2,细分市场,文本,3,0,COMMERCIAL / CONSUMER / SMB,产品维度,CHROMEBOOK 这个 BU 分布在 COMMERCIAL 和 CONSUMER
+8,DIVISION,事业部,文本,4,0,LE NB OTH / CON NB OTH / SMB NB OTH / CHROMEBOOK,产品维度,"基本与 BU 一一对应；有 1 行例外：BU=SMB NB 却归入 DIVISION=CHROMEBOOK"
+9,LEVEL,层级,文本,1,0,OTHERS,元数据(常量),全部为 OTHERS
+10,SERIES,产品系列,文本,29,0,TP T SERIES、IP Y SERIES 等,产品维度,5 个系列跨品牌；Target 在 月×系列×GEO2 上唯一
+11,MODEL,机型,文本,529,0,T14S GEN5、P16 GEN2 等,产品维度,PN 可在多个机型间复用；X1 EXTREME GEN5 跨 2 个品牌
+12,GEO2,地理大区(两档),文本,2,0,PRC / ROW,地理维度,"PRC 7,355 行；ROW 99,225 行"
+13,GEO,地理区,文本,7,0,AP / BRAZIL / EUROPE / LAS / META / NA / PRC,地理维度,NA = North America（北美），不是缺失值
+14,REGION,子区域,文本,19,0,WE-SOUTH、SEA、JAPAN 等,地理维度,REGION → GEO → GEO2 严格层级
+15,COMMODITY,商品类别,文本,1,0,PANEL,元数据(常量),全部为 PANEL
+16,VENDOR,供应商,文本,1,0,CSOT,元数据(常量),全部为 CSOT
+17,PN,料号,文本,209,0,SD10Z34928 等 209 个,产品标识,1 个 PN 可对应多个 Model；平均 4.5 个，最多 35 个
+18,Part_Desc,料号描述,文本,207,0,DISPLAY CSO …,产品标识,"6,067 行含连续两个空格；2 个描述各对应 2 个 PN"
+19,Claim#,实际索赔件数,整数,33,0,0 ~ 74,度量(实际),96.0% 的行是 0；均值 0.0819
+20,Volume,出货/生产数量,整数,2784,0,"0 ~ 80,464",度量(实际),"45.3% 的行是 0；总计 13,278,376"
+21,IFIR,每百万台索赔率(反推),浮点,2285,0,"0 ~ 2,000,000",派生比率,"= Claim# × 1,000,000 / Volume，保留 4 位小数；Volume=0 时写 0"
+22,Target,目标索赔率 PPM(反推),浮点,8,0,0 / 173 / 500 / 730 / 800 / 1277 / 1408.44 / 1700,目标值(维度),月×系列×GEO2 层级上唯一；有 1 行为 0
+23,Inclaim#,目标率下期望索赔量(反推),浮点,6369,0,0 ~ 107.8735,派生度量,"= Volume × Target / 1,000,000"
+24,Overclaim#,超目标索赔量(反推),浮点,7924,0,-54.4324 ~ 37.1313,派生度量,= Claim# − Inclaim#；211 行 Volume=0 时被置为 0；负值=低于目标
+25,Month_Filter_Mode,月份过滤模式,文本,1,0,data,元数据(常量),可删除
+26,Applied_Offset,已应用偏移,整数,1,0,0,元数据(常量),可删除
+27,Original_Month_Range,原始月份范围,文本,1,0,2024-01 to 2026-12,元数据(常量),与文件实际数据范围不一致
+28,Adjusted_Month_Range,调整后月份范围,文本,1,0,2024-01 to 2026-12,元数据(常量),与文件实际数据范围不一致
