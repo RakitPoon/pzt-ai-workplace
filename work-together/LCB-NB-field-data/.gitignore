@@ -1,0 +1,22 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Temporary Office lock files
+~$*.xlsx
+~$*.pptx
+~$*.docx
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Generated intermediate & output artifacts (uncomment if you do not want to track outputs in Git)
+# data/processed/
+# output/
+
+# Optional upstream reference checkout, not a build dependency
+/github-src/ppt-master/

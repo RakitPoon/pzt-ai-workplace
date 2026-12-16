@@ -1,0 +1,101 @@
+# LCB-NB-field-data 业务规则与目标配置
+# 修改此文件后重新运行 python src/run_all.py 即可自动刷新 HTML、PPTX 与 Excel
+
+paths:
+  rawdata_dir: rawdata
+  excel_template: present-dataframe.xlsx
+  ppt_template: "LCB &CSOT Bi week Meeting field data.pptx"
+  pn_mapping_csv: config/pn_csot_mapping.csv
+  approved_corrections_csv: config/approved_corrections.csv
+  history_csv: data/history/nb_fixed_y26.csv
+  processed_dir: data/processed
+  output_dir: output
+
+# 首次整理或替换历史源时用 build_history.py 重建。月报运行只读仓库内的汇总。
+history_sources:
+  "202608":
+    IFIR: 26 Jan-26 Apr CSOT IFIR PANEL WW NB Raw Data.xlsx
+    RA: 26 Apr-26 Jun CSOT RA PANEL WW NB Raw Data.xlsx
+  "202609":
+    IFIR: IFIR_PANEL_CSOT_ALL_202609_20261009_145129.csv
+    RA: RA_PANEL_CSOT_ALL_202609_20261009_145242.csv
+  "202610":
+    IFIR: IFIR_PANEL_CSOT_ALL_202610_20261102_164043.csv
+    RA: RA_PANEL_CSOT_ALL_202610_20261102_164201.csv
+
+# 固定月相对报告月偏移（与原始 CSV 中的 Applied_Offset 一致）
+offsets:
+  ifir_prc: -4
+  ifir_row: -5
+  ra_prc: -2
+  ra_row: -2
+
+# 排除的 BU
+exclude_bu:
+  - CHROMEBOOK
+
+# 面板技术识别规则（按优先级执行）
+tech_classification:
+  # 已核实的型号优先于 Part_Desc，并按同一套编码规则识别属性。待查项见 Q6_model_todo.md。
+  model_overrides:
+    SD10Q67046: MNE007JA1-1
+
+  # 技术特例优先于编码，可选 LTPS / a-Si / Oxide / OLED / IJP OLED / EXCLUDE
+  pn_overrides: {}
+
+  # 标准 CSOT 型号第 8 位字母（(?:MN|PN)[A-Z0-9]{4}[A-Z]([A-Z])\d）映射
+  code_letter_map:
+    X: Oxide
+    S: a-Si
+    T: a-Si
+    A: LTPS
+    B: LTPS
+    Z: IJP OLED
+
+  # 第 7 位为分辨率码。Q / J 暂按相同口径处理。
+  resolution_letter_map:
+    L: HD
+    B: FHD
+    C: WQHD
+    E: UHD
+    Q: WUXGA
+    J: WUXGA
+    D: WQXGA
+  # H / Z 暂定分组，具体规格仍取自描述。第 8 位 Z 为独立技术码。
+  high_res_codes: [H, Z]
+
+  # 历史无 MN 编码但明确含 CSOT/CSO 的老款 LCD 型号默认归入 LTPS
+  legacy_csot_default: LTPS
+
+# Y26 客户目标（Lenovo Target, DPPM）
+targets:
+  MIX:
+    IFIR: 1063
+    RA: 341
+  Oxide_MIX:
+    IFIR: 1700
+    RA: 350
+  LCD:
+    IFIR:
+      CONSUMER: { PRC: 1700, ROW: 800 }
+      COMMERCIAL: { PRC: 1277, ROW: 730 }
+      SMB: { PRC: 1408, ROW: 500 }
+    RA:
+      CONSUMER: { PRC: 350, ROW: 300 }
+      COMMERCIAL: { PRC: 500, ROW: 400 }
+      SMB: { PRC: 280, ROW: 135 }
+  OLED:
+    IFIR:
+      CONSUMER: { PRC: 2400, ROW: 880 }
+      COMMERCIAL: { PRC: 1400, ROW: 940 }
+      SMB: { PRC: 1761, ROW: 634 }
+    RA:
+      CONSUMER: { PRC: 400, ROW: 350 }
+      COMMERCIAL: { PRC: 450, ROW: 450 }
+      SMB: { PRC: 301, ROW: 135 }
+
+# 小批量高 DPPM 预警阈值（用于内部 HTML 数据质量守卫）
+alerts:
+  ifir_low_volume_threshold: 500
+  ra_low_mm_threshold: 5000
+  high_dppm_multiplier: 2.0
