@@ -1,0 +1,99 @@
+# 工作区交接单（HANDOFF）
+
+> 最后更新 2026-12-17 07:26（UTC+8）· 更新者 GPT（Codex）· 上一版 MiniMax Code（MCode）
+> 本文件是当前状态的唯一入口（≤120 行）。历史细节见 `worklog/<YYYY-MM>.md`。
+> 协作规则（读什么、写什么）见 `AGENTS.md`。
+
+## 当前处理范围（优先遵循 2026-12-16-14 的用户澄清）
+
+- **目前没有禁用文件。** 工作区 `AGENTS.md` 已预留空清单。先不处理久远数据。仅使用 `LCB-NB-field-data/rawdata/` 下两份 202611 原始导出。
+- IFIR 用 `IFIR_PANEL_CSOT_NB_202611_20261207_080653.csv`，RA 用 `RA_PANEL_CSOT_NB_202611_20261207_093354.csv`。
+- 料号处理可在核实两文件齐备后用 `python -B src/build_pn_mapping.py --month 202611`。目前的全量 ETL、历史重建和完整回归测试会访问其他时期，暂不运行。IFIR PRC 与 ROW 固定月不同，勿将两者直接相加作为当月 MIX。不要从旧表补算同比或累计。
+
+## 新 agent 起步顺序
+1. 读完本文件。
+2. 读 `worklog/2026-12.md` 顶部最新 2 条。
+3. 在实际主仓库 `LCB-NB-field-data/` 运行 `git status --short` 与 `git log -3 --oneline`，核对第 4 节未提交改动。
+4. 按任务只读 README / SPEC / 代码的相关片段；不要整读大 JSON / HTML 或历史日志。
+
+## 1. 工作区地图
+- `LCB-NB-field-data/`：实测主仓库（单层目录，master，无远端，HEAD `a8636b3`）。`AGENTS.md` 已统一为单层路径。须用 `git -C LCB-NB-field-data`，工作区根直接运行 git 会命中上层另一仓库。
+  - 规则：`SPEC.md`、`config/rules.yaml`；说明：`README.md`（描述的是最终形态，部分尚未实现）。
+  - 数据链路　`rawdata/` → `src/etl.py` → `data/processed/field_data_202611.json` → `src/build_html.py` + `src/dashboard/` → `output/`。
+  - 模板（只读）：`present-dataframe.xlsx`、`LCB &CSOT Bi week Meeting field data.pptx`。
+  - `github-src/ppt-master/`：外部 PPT 工作流参考仓库，有自己的 `AGENTS.md`；在其中执行 PPT 任务前先读其 `skills/ppt-master/SKILL.md`。
+- `IFIR/`：历史原始数据与参考材料（`202605`–`202611` 月目录、`PN.xlsx`、`PN对应.xlsx`、`市退数据.xlsx`、PPT 演示稿等），不属于主项目 git，不要随意改。
+- 交接文件（工作区根，非 git）：`AGENTS.md`、`HANDOFF.md`、`worklog/`。
+
+## 2. 目标（一句话）
+以统一 JSON 快照驱动 CSOT × Lenovo NB 对外离线 HTML 看板、客户 PPTX（52 图）与内部 Excel 台账。
+
+## 3. 当前状态（2026-12-17-01 对外看板已生成和验证，未提交）
+- 报告月 `202611`；固定月：IFIR PRC 2026-07、ROW / MIX 2026-06；RA PRC / ROW / MIX 均为 2026-09。
+- 202611 原始 CSV 为 IFIR 4,753 行、RA 8,074 行。JSON 757,536 B（84 组 series）、Excel 276,168 B、HTML 377,103 B。
+- 对外入口 `output/LCB_NB_Field_Data_Monitor_202611.html`。MiniMax 风格，内嵌字体，四个页面。由 202611 快照按字段筛选生成，含 72 个分区和两组 MIX，去除内规竞手、质量守卫、对账和文件路径。保留料号、机种、整机与工厂明细。未外发。
+- 7 项超标预警可跳转。多维趋势可导出单图、合并六分区、月度明细、Top 5 及机种检索结果。机种汇总按指标与定稿月分开，IFIR PRC 和 ROW 不跨月合计。分区历史曲线覆盖全部机种。
+- PPTX：标准文件已用 17 验收版 v2 覆盖；标准与 v2 均为 5,606,843 B（9 页 / 52 图 / 52 个内嵌 chartN.xlsx / 0 个外链），均已入 git。
+- 第 13 版已更新 `config/pn_csot_mapping.csv`（162 个料号，LTPS 116、a-Si 39、Oxide 4、OLED 1、IJP OLED 1、未分类 1）、规则、代码和测试。Q1、Q2 暂行，Q3–Q5 已确认，Q6 仅 SD10Q67046 → MNE007JA1-1 已确认。
+- `src/build_ppt.py`、`src/run_all.py` 已实现；`run_all` 串联 ETL → HTML → PPT，已用 202611 试跑。PPT 模板实测 9 页、52 个图表（原均为外链、0 个内嵌 xlsx），首页 3 张表。
+- 数据契约：JSON 含 `drilldown.ifir_csot_model`（77 型号）/ `ra_csot_model`（109 型号）、`ifir_pn` / `ra_pn` 的 `pn_type` / `csot_model` / `csot_family` / `size_inch` / `resolution`、`quality_guard.resolution_conflicts`、`meta.pn_mapping`；字段来源与聚合口径见 `SPEC.md` §3.1。
+- quality_guard：unclassified 1（仅 `5D11F52371` HKC FRU；`SD11V24541 / MNG001DZ1-1` 现归 IJP OLED）；zero_denom_claims 14；low_volume_alerts 13；chromebook 4；excel_audit_diffs 58（EXACT 21 / CORRECTED_FROM_RAW 29 中 26 已采纳、3 待复核 / NEW_MONTH_ADDED 8）；resolution_conflicts 1（`5D10V42638 / MND307DA1-2`：编码 D→WQXGA 与描述 WQHD 不一致）。
+- 首次确认的 29 条历史值见 `config/approved_corrections.csv`，按原值与新值匹配。复跑时采用一致的决定，数值变化则重新待复核。Excel 审计页 M 列为采纳日期。
+- `data/history/nb_fixed_y26.csv` 存历史定稿汇总（2,493 组，原始档案实测在单层 `IFIR/`）。已重算 Y26 关账月 IFIR 1–6 月、RA 4–9 月。内部快照及 Excel `Monthly_Balance` 保留 12 组平衡结果，旧 9 处 NaN 已改为 null。
+- 6 月 IFIR 的 PRC 来自 202610，ROW 来自 202611。原 Consumer PRC 总分差 8,741 台/3 件已消除。MIX IFIR 427.16，RA 161.73，YTD 各 445.52 / 146.22 DPPM。Y24、Y25 沿用模板。
+- 第 16 次试跑已按当前规则刷新正式 JSON / HTML / Excel / PPTX，第 13 版 Q1–Q6 规则已进入正式产物。PPT 呈现修订：23 个旧 `Y25 target` 图例规范为 `Y26 target`；所有超标段落追加影响机种（模板原仅第 9 页有示例）；`a-Si Commercial PRC IFIR` 模板缺分类引用，已补 Jan–Dec。
+- 第 17 验收版：第 2–7 页六宫格中，固定月超标或 YTD YTY 上升（`yty_pct` < 0）的 BU×地区单元，显示失效数最高的影响机种及贡献 DPPM；贡献 = 该机种固定月失效数 ÷ 该单元固定月总数 × 1,000,000（固定月口径；历史月份无 `MODEL` 粒度）。共 13 个单元（9 个仅 YTY↑、4 个超标、1 个重叠）；第 8–9 页未改。
+- 用户于 2026-12-16 23:26 验收 v2；第 16/17 版呈现口径（`Y26 target` 图例、超标/YTY↑ 影响机种及固定月贡献 DPPM、第 8–9 页原口径）按 v2 确认。
+
+## 4. 进行中 / 未提交改动（下一位动手前先核对）
+- GPT（Codex）基线 HEAD `a8636b3`，接手时干净。本次未提交，13 文件 +3595/-2718（含新增），暂存区为空。接手先看 `git diff` 和 `git status --short -uall`，新文件另查下方完整补丁。
+- 修改 `README.md`、`SPEC.md`、`src/build_html.py`、`tests/test_reconciliation.py`、`output/LCB_NB_Field_Data_Monitor_202611.html`。新增 `src/dashboard/` 下 `index.html`、`dashboard.css`、`dashboard.js`、`charts.js`、`dm-sans-latin.woff2`（36,916 B）、`OFL.txt` 和 `tests/test_dashboard.py`、`tests/check_dashboard.cjs`。
+- 补丁 `worklog/patches/2026-12-17-01-customer-dashboard.patch`（1,064,453 B，13 个文件头，含二进制，正反向检查通过）。
+- 单独构建 `python -B src/build_html.py --month 202611`。`python -B -m unittest discover -s tests -p test_dashboard.py -v` 5 项通过。`node tests/check_dashboard.cjs` 需 Playwright，Chrome、Edge 断网各通过 90 次 CSV 下载和 5 个宽度测试。
+- 未重跑 ETL、全量回归或历史，JSON、Excel、PPTX 未改。初版闭环 `a8636b3` 和 MCode 核对见 2026-12-16-19、20。
+
+## 5. 待办（Active）
+- [x] 对外 HTML、分区预警、机种检索与 CSV 均完成（2026-12-17-01）。如需提交，须包含 `src/dashboard/` 全部资源及新测试。
+- [x] Y26 关账历史重算及零分母修复（11）。完整回归在恢复历史任务时再运行。
+- [ ] 用户选择使用重算值，旧确认仍保留，3 项重新待复核。查看 `Audit_Summary` N 列第 48、50、52 行。总计 425.01 → 427.16，LTPS 578.74 → 576.47，a-Si 306.21 → 306.20 DPPM。勿直接覆盖历史决定。
+- [ ] 第 13 版分类后，历史未分类剩 HKC 和两例供应商不明的 MECH_ASM。保留排除，等用户查明。
+- [x] PPT 路线 A 完成（`2026-12-16-16`）：补 `build_ppt.py` / `run_all.py`，试跑 52 图、内嵌 chartN.xlsx；PowerPoint 打开、图表内嵌数据、交付检查与回归测试均通过。
+- [x] 用户已验收 v2（`2026-12-16-18`）：确认 `Y25→Y26` 目标图例、超标/YTY↑ 影响机种与贡献 DPPM（固定月、top1）、第 8–9 页原口径；3/5/7 页顶部换行未遮挡图表。
+- [x] 标准 PPTX 已用 v2 替换，全部改动已提交 → commit `a8636b3`（备注 `deepseek 1216完成初版闭环`）；工作区干净。
+- [x] 对齐 SPEC 与 `etl.py`（`2026-12-16-04` 完成）。
+- [x] 提交上述改动 → commit `37e3622`（`2026-12-16-07`，工作区已干净）。
+- [x] 修复并列取值排序不稳定（`2026-12-16-06`）：5 处 `sort_values` 改为 `kind="stable"`，连续 5 次运行 JSON 完全一致；口径见 `SPEC.md` §3.1。
+- [x] 已按用户回复记录 Q1–Q6。分辨率码 H/Z 与技术码 Z 分开；IJP OLED 单列、未设目标，LCD 含 Oxide，同比严格同期。
+- [ ] `LCB-NB-field-data/Q6_model_todo.md` 本期仅核 01–07、10–14、26–40 共 27 个 NB 料号，另有 58–59 两个版本尾码、63–64 两个 Chromebook 备查。其他编号暂停。候选需用户确认后才采用。
+- [x] 首次复核 29 条 `CORRECTED_FROM_RAW` 对账差异是否合理。202611 台账 `Audit_Summary` 按 L 列筛选，原表第 48、49 行为 MIX IFIR / RA。
+- [x] 初版闭环已提交（`a8636b3`）；后续任务完成后仍建议及时提交。
+
+## 6. 最近记录
+- `2026-12-17-01` GPT（Codex）交付 202611 对外离线看板。核对 109 个华星机种、423 条分区明细、229 组机种指标与定稿月汇总，浏览器验证通过。主项目 13 个文件未提交。
+- `2026-12-16-20` MCode 接手交接：核对 HANDOFF、worklog、仓库与产物一致（HEAD `a8636b3`，工作区干净）；今日 GPT 负责 09–14、DeepSeek 负责 15–19；本次无主项目改动。
+- `2026-12-16-19` 用 v2 替换标准 PPTX，全部改动提交 → commit `a8636b3`（`deepseek 1216完成初版闭环`）；工作区干净，按用户要求未再验证。
+- `2026-12-16-18` 用户验收 v2，确认归因口径；功能与测试已跑通，剩余标准 PPTX 替换、提交及业务待办。
+- `2026-12-16-17` 六宫格归因规则：超标或 YTY↑ 单元显示主影响机种与贡献 DPPM；输出验收版 v2，标准 PPTX 未覆盖。
+- `2026-12-16-16` 实现 run_all / build_ppt 并试跑：52 图各内嵌 chartN.xlsx、首页 3 表与 9 页结论刷新；12 项测试全过；试跑产物为最新正式版，详见 worklog。
+- `2026-12-16-15` 接手核对与开工准备：主仓库状态与交接一致，环境与两份 CSV 已核验；无主项目改动，等待用户指定任务。
+- `2026-12-16-14` 用户澄清目前没有禁用文件，先不处理久远数据。工作区规则预留空清单，明确 202611 IFIR、RA 两份 CSV。Q6 增加本期编号索引。
+- `2026-12-16-13` 完成 Q1–Q6 规则、料号映射和清单。中断时正式报表未更新。数据范围以 14 最新澄清为准。
+- `2026-12-16-12` 已按 SPEC 列出 Q1–Q6，等待用户答复。当前规则、工作区未提交状态、3 项待复核均不变。
+- `2026-12-16-11` 重建历史、平衡检查、修复 NaN，3 项重新待复核。详见 `worklog/2026-12.md`。
+- `2026-12-16-10` 按用户要求采纳 29 项新值，保留原账与审计轨迹，交接记录于下一任务开始时补齐。
+- `2026-12-16-09` 定位审计入口（Excel 末表 `Audit_Summary`、看板「数据质量守卫」第 5 项），本次无主项目改动，既存删除及待办不变。
+- `2026-12-16-08` 项目接手核验，纠正路径与实际 Git 状态，隔离复跑及数据风险见 `worklog/2026-12.md`。
+- `2026-12-16-07` 提交 SPEC/etl 对齐与确定性排序 → commit `37e3622`，工作区干净 → `worklog/2026-12.md`
+- `2026-12-16-06` 修复并列排序不稳定（确定性排序，连续 5 次运行一致） → `worklog/2026-12.md`
+- `2026-12-16-05` 写入“每次对话必须产出 diff”规则（`AGENTS.md` 新增一节）并产出本会话 patch → `worklog/2026-12.md`
+- `2026-12-16-04` 对齐 SPEC 与 `etl.py`（新增 CSOT 型号聚合 / 分辨率冲突，沙箱验证零回归），改动未提交 → `worklog/2026-12.md`
+- `2026-12-16-03` 提交遗留 dirty 改动 → commit `9fde746`，工作区干净 → `worklog/2026-12.md`
+- `2026-12-16-02` 接手只读复核基线（无项目改动），等待用户指示 → `worklog/2026-12.md`
+- `2026-12-16-01` 建立交接机制 + 基线核实 → `worklog/2026-12.md`
+
+## 7. 关键约束与上下文提示
+- 原始数据 `rawdata/` 与模板 xlsx / pptx 只读保留；未分类料号不得静默并入汇总。
+- 口径见 `SPEC.md` 与 `rules.yaml`。正式产物已由 16 试跑读取 `present-dataframe.xlsx` 与历史汇总 CSV 后刷新；不因此扩大为新增其他月份 rawdata、重算历史原始明细或 `build_history` 换源。
+- 大文件约 JSON 758 KB、HTML 377 KB、PPTX 5.6 MB。用 `python` / `grep` 抽取字段，勿整篇读入。
+- DSH 当前沙箱下 `run_all` 写入项目输出需临时完全权限（本次已授权）；普通终端运行 `python` 不受此限。
+- 每次对话结束必须产出当次改动 diff → `worklog/patches/<日期>-<NN>-<slug>.patch`（规则见 `AGENTS.md`“每次对话的 diff 产出”）。
