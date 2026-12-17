@@ -1,5 +1,5 @@
 // Optional end-to-end test. Requires Node.js, Playwright and Chrome or Edge.
-// Reads only the shipped HTML and the 202611 snapshot. Network access stays off.
+// Reads only the shipped HTML (including its embedded 202611 data). Network access stays off.
 "use strict";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -8,9 +8,60 @@ const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
 
 const root = path.join(__dirname, "..");
-const input = JSON.parse(fs.readFileSync(path.join(root, "data/processed/field_data_202611.json"), "utf8"));
-const report = pathToFileURL(path.join(root, "output/LCB_NB_Field_Data_Monitor_202611.html")).href;
+const htmlPath = path.join(root, "output/LCB_NB_Field_Data_Monitor_202611.html");
+const htmlText = fs.readFileSync(htmlPath, "utf8");
+const dataStart = htmlText.indexOf("const DATA = ") + "const DATA = ".length;
+const lfEnd = htmlText.indexOf(";\n", dataStart);
+const crlfEnd = htmlText.indexOf(";\r\n", dataStart);
+const dataEnd = lfEnd >= 0 && (crlfEnd < 0 || lfEnd < crlfEnd) ? lfEnd : crlfEnd;
+const input = JSON.parse(htmlText.slice(dataStart, dataEnd));
+const report = pathToFileURL(htmlPath).href;
 const channel = process.env.DASHBOARD_BROWSER || "chrome";
+
+const visibleTechs = ["LCD", "LTPS", "a-Si", "Oxide", "IJP OLED"];
+const lcdTechs = ["LTPS", "a-Si", "Oxide"];
+const businessNames = {CONSUMER: "Consumer", COMMERCIAL: "Commercial", SMB: "SMB"};
+
+function expectedModelRows(key) {
+  const [tech, metric, seg, geo] = key.split("|");
+  const rows = input.drilldown[metric.toLowerCase() + "_pn"].filter(row =>
+    row.metric === metric && row.segment === seg && row.geo2 === geo && row.csot_model &&
+    (tech === "LCD" ? lcdTechs.includes(row.tech) : row.tech === tech)
+  );
+  const groups = new Map();
+  for (const row of rows) {
+    const id = [row.csot_model, row.top_model].join("|");
+    const group = groups.get(id) || {csot_model: row.csot_model, top_model: row.top_model, claim: 0, denom: 0};
+    group.claim += row.claim;
+    group.denom += row.denom;
+    groups.set(id, group);
+  }
+  return [...groups.values()].map(group => ({
+    ...group,
+    dppm: group.denom > 0 ? group.claim / group.denom * 1e6 : null,
+  })).sort((a, b) => b.claim - a.claim || (b.dppm ?? -1) - (a.dppm ?? -1) ||
+    a.csot_model.localeCompare(b.csot_model, "en") || a.top_model.localeCompare(b.top_model, "en"));
+}
+
+function csvCell(value) {
+  if (value == null) return "";
+  if (typeof value === "number") return String(value);
+  let text = String(value);
+  if (/^\s*[=+\-@\t\r\n]/.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+function expectedHeader(metric) {
+  return ["报告月", "面板技术", "指标", "业务单元", "区域", "fix月", "华星型号", "整机机型",
+    metric === "IFIR" ? "volume" : "MM", "失效数", "DPPM"].map(csvCell).join(",");
+}
+
+function expectedLine(key, row) {
+  const [tech, metric, seg, geo] = key.split("|");
+  return [input.meta.report_month, tech, metric, businessNames[seg], geo,
+    input.meta.fixed_months[`${metric}_${geo}`.toLowerCase()],
+    row.csot_model, row.top_model, row.denom, row.claim, row.dppm].map(csvCell).join(",");
+}
 
 async function verify(browser) {
   const page = await browser.newPage({offline: true, acceptDownloads: true, viewport: {width: 1366, height: 768}});
@@ -45,7 +96,26 @@ async function verify(browser) {
   await page.goto(report);
   await page.evaluate(() => document.fonts.ready);
   assert.ok(await page.evaluate(() => Array.from(document.fonts).some(f => f.family === "IBM Plex Sans" && f.status === "loaded")));
-  assert.equal(await nRows("alerts"), 7);
+  assert.equal(await page.title(), "CSOT × Lenovo NB · 市场数据 2026-11");
+  assert.equal(await text(".wordmark span"), "市场数据");
+  const staticHtml = await page.content();
+  for (const term of ["定稿", "索赔", "出货量", "外场质量月报"]) assert.ok(!staticHtml.includes(term), term);
+  assert.ok(staticHtml.includes("fix") && staticHtml.includes("失效") && staticHtml.includes("volume"));
+  await el("#chart-mix-ifir").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(100);
+  await el("#chart-mix-ifir .hover-slot").nth(5).hover({force: true});
+  await page.waitForTimeout(100);
+  assert.ok(await el("#tooltip").isVisible());
+  const tipText = await text("#tooltip");
+  assert.match(tipText, /失效 [\d,]+/);
+  assert.match(tipText, /volume [\d,]+/);
+  assert.equal(await el("#tooltip .tip-claim").count(), 2);
+  assert.equal(await el("#tooltip .tip-volume").count(), 2);
+  const claimColor = await el("#tooltip .tip-claim").first().evaluate(node => getComputedStyle(node).color);
+  const volumeColor = await el("#tooltip .tip-volume").first().evaluate(node => getComputedStyle(node).color);
+  assert.notEqual(claimColor, volumeColor);
+  await page.mouse.move(0, 0);
+  assert.equal(await nRows("alerts"), 5);
   assert.ok(await el("#failBanner").evaluate(panel => panel.getBoundingClientRect().bottom <= innerHeight));
   assert.match(await text("#alertSummary"), /RA.*2026-09.*DPPM/);
   assert.deepEqual(await el("#kpiRow .kpi-value").evaluateAll(nodes => nodes.map(n => n.textContent)),
@@ -60,59 +130,78 @@ async function verify(browser) {
   await click("#alerts tr:first-child .jump");
   assert.equal(await text("#trendDetailTitle"), "a-Si · RA · SMB ROW");
   assert.equal(await el(".chart-card.selected").getAttribute("data-key"), "a-Si|RA|SMB|ROW");
+  assert.ok((await text("#trendDetailSub")).includes("fix月"));
+  assert.equal(await nRows("trendDetailModels"), expectedModelRows("a-Si|RA|SMB|ROW").length);
+  assert.ok((await text("#detailModelsMonth")).includes("2026-09"));
   await click("#toGrid");
   assert.ok(await el("#trendGrid").evaluate(grid => grid.getBoundingClientRect().bottom <= innerHeight + 1));
 
-  // Check all six charts and twelve month positions, including a fiscal year and empty cells.
+  // Check all six charts and the current-month CSOT model failure exports.
   for (const metric of ["IFIR", "RA"]) {
     await click(`#trendMetricSwitch [data-metric="${metric}"]`);
-    for (const tech of ["LCD", "a-Si", "LTPS", "Oxide", "OLED", "IJP OLED"]) {
+    for (const tech of visibleTechs) {
       await click(`#trendTechSwitch [data-tech="${tech}"]`);
       const keys = await el(".chart-card").evaluateAll(cards => cards.map(c => c.dataset.key));
       assert.equal(new Set(keys).size, 6);
-      const bulk = await getCsv("#exportAllTrends");
-      assert.equal(bulk.lines.length, 72);
-      assert.ok(bulk.header.includes(metric === "RA" ? "Y26 MM" : "Y26 出货量"));
-      for (const [index, key] of keys.entries()) {
-        const [, , seg, geo] = key.split("|");
-        const month = input.meta.fixed_months[`${metric}_${geo}`.toLowerCase()];
-        const series = input.series[key];
-        const {months, y24, y25, y26, target} = series;
+      const expectedByKey = new Map(keys.map(key => [key, expectedModelRows(key)]));
+      const expectedBulk = keys.flatMap(key => expectedByKey.get(key).map(row => expectedLine(key, row)));
+      if (expectedBulk.length) {
+        assert.ok(!(await el("#exportAllTrends").isDisabled()));
+        const bulk = await getCsv("#exportAllTrends");
+        assert.equal(bulk.header, expectedHeader(metric));
+        assert.deepEqual(bulk.lines, expectedBulk);
+      } else {
+        assert.ok(await el("#exportAllTrends").isDisabled());
+      }
+      for (const key of keys) {
         assert.ok(key.startsWith(`${tech}|${metric}|`));
-        const one = await getCsv(`.chart-card[data-key="${key}"] .card-csv`);
-        assert.equal(one.header, bulk.header);
-        assert.deepEqual(one.lines, bulk.lines.slice(index * 12, index * 12 + 12));
-        for (const [i, line] of one.lines.entries()) {
-          const cols = line.replaceAll('"', "").split(",");
-          assert.deepEqual(cols.slice(0, 7).map(s => s.toUpperCase()),
-            ["202611", tech, metric, seg, geo, month, months[i]].map(s => s.toUpperCase()));
-          assert.deepEqual(cols.slice(7).map(s => s === "" ? null : Number(s)), [
-            y24.dppm[i], y25.vol[i], y25.claim[i], y25.dppm[i], y26.vol[i], y26.claim[i], y26.dppm[i], target,
-          ]);
+        const rows = expectedByKey.get(key);
+        if (!rows.length) {
+          assert.ok(await el(`.chart-card[data-key="${key}"] .card-csv`).isDisabled());
+          continue;
         }
+        const one = await getCsv(`.chart-card[data-key="${key}"] .card-csv`);
+        assert.equal(one.header, expectedHeader(metric));
+        assert.deepEqual(one.lines, rows.map(row => expectedLine(key, row)));
       }
       assert.equal(await el(".chart-card.selected").getAttribute("data-key"), `${tech}|${metric}|SMB|ROW`);
     }
   }
 
+  await click('#trendTechSwitch [data-tech="LCD"]');
+  await click('#trendMetricSwitch [data-metric="IFIR"]');
+  await click(".chart-card:first-child .detail-action");
+  const ifirDetailKey = "LCD|IFIR|CONSUMER|PRC";
+  assert.ok((await text("#trendDetailModels thead")).includes("volume"));
+  assert.equal(await nRows("trendDetailModels"), expectedModelRows(ifirDetailKey).length);
+  const detail = await getCsv("#exportDetailModels");
+  assert.equal(detail.header, expectedHeader("IFIR"));
+  assert.deepEqual(detail.lines, expectedModelRows(ifirDetailKey).map(row => expectedLine(ifirDetailKey, row)));
+  await click("#toGrid");
+
   await click('#trendTechSwitch [data-tech="IJP OLED"]');
   assert.doesNotMatch(await text("#trendLegend"), /目标|超标/);
   await click(".chart-card:first-child .detail-action");
+  assert.match(await text("#trendDetailSub"), /无数据/);
+  assert.equal(await nRows("trendDetailModels"), 0);
+  assert.ok(await el("#exportDetailModels").isDisabled());
+  assert.ok(await el("#exportAllTrends").isDisabled());
+  await click('#trendMetricSwitch [data-metric="RA"]');
   assert.match(await text("#trendDetailSub"), /未设目标/);
-  assert.ok(await el("#exportOffenders").isDisabled());
-  await click("#toGrid");
-  await click('#trendTechSwitch [data-tech="LCD"]');
-  const current = await getCsv(".chart-card:first-child .card-csv");
-  assert.deepEqual(await getCsv("#exportMonths"), current);
-  const top = await getCsv("#exportOffenders");
-  const offenders = input.drilldown.top_offenders["LCD|RA|CONSUMER|PRC"];
-  assert.equal(top.lines.length, offenders.length);
-  offenders.forEach((r, i) => {
-    assert.ok(top.lines[i].includes(r.pn) && top.lines[i].includes(r.model));
-    assert.ok(top.lines[i].endsWith([r.claim, r.denom, r.dppm].join(",")));
-  });
+  const ijpKey = "IJP OLED|RA|CONSUMER|PRC";
+  const ijpRows = expectedModelRows(ijpKey);
+  assert.equal(ijpRows.length, 1);
+  assert.equal(await nRows("trendDetailModels"), ijpRows.length);
+  assert.ok((await text("#trendDetailModels tbody")).includes("MNG001DZ1-1"));
+  assert.ok(!(await el("#exportDetailModels").isDisabled()));
+  assert.ok(!(await el("#exportAllTrends").isDisabled()));
+  const ijpDetail = await getCsv("#exportDetailModels");
+  assert.equal(ijpDetail.header, expectedHeader("RA"));
+  assert.deepEqual(ijpDetail.lines, ijpRows.map(row => expectedLine(ijpKey, row)));
   await click("#toGrid");
 
+  assert.equal(await el("#modelTech").locator('option[value="OLED"]').count(), 0);
+  assert.equal(await el("#modelTech").locator('option[value="IJP OLED"]').count(), 1);
   const search = query => el("#modelSearch").fill(query);
   await search(" mng007da6 ");
   assert.equal(await nRows("modelTable"), 9);
@@ -131,7 +220,10 @@ async function verify(browser) {
   assert.equal(filtered.lines.length, 1);
   assert.ok(filtered.lines[0].endsWith(",0,465,0"));
   await click("#resetModels");
-  assert.equal(await nRows("modelTable"), 423);
+  assert.equal(await nRows("modelTable"), 419);
+  await search("WPE009Z21-1");
+  assert.equal(await nRows("modelTable"), 0);
+  assert.ok(await el("#exportModels").isDisabled());
   await search("sd10q67046");
   assert.equal(await nRows("modelTable"), 2);
   assert.match(await text("#modelTitle"), /MNE007JA1-1/);
@@ -194,7 +286,7 @@ async function verify(browser) {
     }
   }
   assert.deepEqual(errors, []);
-  console.log(`PASS ${channel}: ${downloads} offline CSV downloads, 72 slices, alerts, models, 4 pages and 5 sizes`);
+  console.log(`PASS ${channel}: ${downloads} offline CSV downloads, model detail, alerts, models, 4 pages and 5 sizes`);
 }
 
 (async () => {

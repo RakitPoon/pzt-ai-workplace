@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import Optional
 
 ASSETS = Path(__file__).resolve().parent / "dashboard"
-PANEL_TECHS = ("LTPS", "a-Si", "Oxide", "OLED", "IJP OLED")
+# Customer dashboard hides the standard OLED section and the specific WPE model.
+PANEL_TECHS = ("LTPS", "a-Si", "Oxide", "IJP OLED")
+HIDDEN_MODELS = {"WPE009Z21-1"}
 SEGMENTS = ("CONSUMER", "COMMERCIAL", "SMB")
 GEOS = ("PRC", "ROW")
 METRICS = ("IFIR", "RA")
@@ -41,7 +43,8 @@ def dashboard_data(data: dict) -> dict:
             _pick(row, "metric tech segment geo2 pn csot_model part_desc top_model top_series "
                        "top_plant claim denom dppm target overclaim exceeds_target")
             for row in drill[pn_key]
-            if row["tech"] in PANEL_TECHS and row["segment"] in SEGMENTS and row["geo2"] in GEOS
+            if (row["tech"] in PANEL_TECHS and row.get("csot_model") not in HIDDEN_MODELS
+                and row["segment"] in SEGMENTS and row["geo2"] in GEOS)
         ]
         result["drilldown"][pn_key] = rows
         models = {r["pn"]: r["csot_model"] for r in rows}

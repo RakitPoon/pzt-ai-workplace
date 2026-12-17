@@ -139,7 +139,7 @@ function renderComboChart(container, series, title, compact = false) {
   container.innerHTML = svg + "</svg>";
   bindTips(container, i => {
     const details = [["Y26", y26], ["Y25", y25]].map(([year, d]) =>
-      `${year}　${fmtRate(d.dppm[i])} DPPM · 索赔 ${fmtInt(d.claim[i])} · ${volumeUnit(metric)} ${fmtInt(d.vol[i])}`
+      `${year}　${fmtRate(d.dppm[i])} DPPM · <span class="tip-claim">失效 ${fmtInt(d.claim[i])}</span> · <span class="tip-volume">${volumeUnit(metric)} ${fmtInt(d.vol[i])}</span>`
     );
     return `<strong>${esc(title)} · ${esc(months[i])}</strong>${details.join("<br>")}<br>目标　${fmtInt(target)} DPPM`;
   });
@@ -148,7 +148,7 @@ function renderComboChart(container, series, title, compact = false) {
 function renderParetoChart(container, rows) {
   const top = rows.filter(r => r.claim > 0).slice(0, 15);
   if (!top.length) {
-    container.innerHTML = '<div class="empty">当前筛选条件下没有索赔记录</div>';
+    container.innerHTML = '<div class="empty">当前筛选条件下没有失效记录</div>';
     return;
   }
   const total = rows.reduce((sum, r) => sum + r.claim, 0);
@@ -158,7 +158,7 @@ function renderParetoChart(container, rows) {
   const slot = (right - left) / top.length, bar = Math.min(44, slot * .6);
   const maxC = axisTop(top.map(r => r.claim));
   const c = seriesColors;
-  let svg = svgStart(width, height, "索赔数与累计占比");
+  let svg = svgStart(width, height, "失效数与累计占比");
   for (let i = 0; i <= 4; i++) {
     const y = base - i * h / 4;
     svg += `<line class="tick" x1="${left}" x2="${right}" y1="${y}" y2="${y}"/>
@@ -185,7 +185,7 @@ function renderParetoChart(container, rows) {
   bindTips(container, i => {
     const r = top[i];
     return `<strong>${esc(r.pn)} · ${esc(r.tech)} · ${business[r.segment]} ${r.geo2}</strong>
-      ${esc(r.part_desc)}<br>整机型号　${esc(r.top_model)}<br>索赔　${fmtInt(r.claim)}　累计占比　${(cumulative[i] * 100).toFixed(1)}%
+      ${esc(r.part_desc)}<br>整机型号　${esc(r.top_model)}<br>失效　${fmtInt(r.claim)}　累计占比　${(cumulative[i] * 100).toFixed(1)}%
       <br>${volumeUnit(r.metric)}　${fmtInt(r.denom)}　DPPM　${fmtRate(r.dppm)}　目标　${fmtInt(r.target)}`;
   });
 }

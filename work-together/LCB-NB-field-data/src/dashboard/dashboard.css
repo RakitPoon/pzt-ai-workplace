@@ -245,8 +245,6 @@ tr[data-key]:focus-within td { background: var(--selected); }
 #trendDetailCard:focus { outline: none; }
 .detail-summary { flex-wrap: wrap; gap: 12px 24px; margin-bottom: 16px; color: var(--muted); }
 .detail-summary b { margin-left: 6px; }
-#trendDetailMonths tr.fixed td { background: var(--selected); }
-#trendDetailMonths tr.fixed td:first-child { border-left: 3px solid var(--blue); padding-left: 13px; }
 .model-summary { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); }
 .model-summary > div { padding: 16px; flex: 1 1 224px; background: white; }
 .model-summary strong { display: block; font-size: 32px; font-weight: 300; color: var(--ink); margin: 4px 0; }
@@ -283,6 +281,8 @@ tr[data-key]:focus-within td { background: var(--selected); }
   overflow-wrap: anywhere;
 }
 .tooltip strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.tooltip .tip-claim { color: #ff8389; font-weight: 600; }
+.tooltip .tip-volume { color: #78a9ff; font-weight: 600; }
 dialog { color: var(--text); padding: 0; width: min(560px, 92vw); border: 0; }
 dialog::backdrop { background: #16161666; }
 dialog .panel-head { padding: 8px 8px 8px 24px; }
