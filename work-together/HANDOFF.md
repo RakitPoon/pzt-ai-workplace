@@ -1,6 +1,6 @@
 # 工作区交接单（HANDOFF）
 
-> 最后更新 2026-12-17 07:59（UTC+8）· 更新者 GPT（Codex）
+> 最后更新 2026-12-17 15:55（UTC+8）· 更新者 MiniMax（Claude Code）
 > 本文件是当前状态的唯一入口（≤120 行）。历史细节见 `worklog/<YYYY-MM>.md`。
 > 协作规则（读什么、写什么）见 `AGENTS.md`。
 
@@ -51,6 +51,11 @@
 - **仅原开发机** 若父仓库 HEAD 仍为 `1050d7f`，先在 `work-together/` 运行 `python -B .lcb-migration-local/sync_main.py`。本次环境不能写上层 `.git`，原机文件已就位。脚本只在分支、基线、暂存区、远端及文件内容核验通过后对齐本地 HEAD 和索引，不覆盖工作文件。若有变化则先检查 `git status`。其他电脑无需该脚本。
 - 主项目已核验 32 文件树、看板 5 项测试、PPTX 与 Excel 压缩包完整性和旧空指针快进。未重算 ETL 或历史。已有同名独立项目的电脑应先保留本机文件，避免覆盖。
 - 补丁及核验见 2026-12-17-03。外层原有未跟踪文件和同级 `awesome-design-md` 不在本次变更内。
+- **2026-12-17-04 接手核对（MiniMax）**：本机 HEAD = origin/main = `cabe18a`（`da27f74` 之上多一条交接文件与补丁提交），主项目已跟踪文件无修改，`git diff -- LCB-NB-field-data/` 为空。本机无 `.lcb-migration-local/`，上面的 `sync_main.py` 不适用。
+- **未跟踪、待用户确认**：`LCB-NB-field-data/output/LCB_NB_Field_Data_Monitor_202611 - 副本.html`（377,085 B，12:39 生成），与正式看板仅差 3 行品牌文案（`CSOT × LCB · 市场数据 2026-11`、页头 `CSOT × LCB`、`市场数据总览`）。未删、未提交、未改；文案源在 `src/dashboard/index.html` 第 7/30/48 行，重跑 `build_html.py` 会覆盖产物。
+- **待处理隐患**：`work-together/awesome-design-md` 仍是 gitlink（mode 160000，`f263c87`）且无 `.gitmodules`，GitHub 侧断链；本机目录已于 2026-12-17 15:25 前后由用户填充（自带 `.git`，HEAD `f263c87`），`design-md/` 可读。本机环境为 Python 3.13.5 + pandas 3.1.2（原机 3.12.3 + pandas 2.2.2），重跑 ETL 前先隔离试跑比对或用 venv 固定版本。
+- **2026-12-17-05 风格预览 demo（未提交、待用户验收）**：主项目新增 `LCB-NB-field-data/demo/`（13 个文件，含 403,070 B 的 `LCB_NB_Field_Data_Monitor_202611_DEMO.html`、`build_demo.py`、换肤后的 `dashboard.css` / `charts.js`、DM Mono 字体与两份 OFL 许可、`screenshots/` 三张对比图）。`src/`、`output/` 与既有文件均未改动；`build_demo.py` 从不调用 `build_html()`。补丁 `worklog/patches/2026-12-17-05-style-preview-demo.patch`（1,645,469 B）。
+- 交接文件 `worklog/2026-12.md`（04、05 条目）与本文件本次改动**未提交**。
 
 ## 5. 待办（Active）
 - [x] 已按方案 A 统一管理主项目并推送至私有 main（2026-12-17-03）。原开发机若仍是旧索引，见 §4。
@@ -68,8 +73,11 @@
 - [ ] `LCB-NB-field-data/Q6_model_todo.md` 本期仅核 01–07、10–14、26–40 共 27 个 NB 料号，另有 58–59 两个版本尾码、63–64 两个 Chromebook 备查。其他编号暂停。候选需用户确认后才采用。
 - [x] 首次复核 29 条 `CORRECTED_FROM_RAW` 对账差异是否合理。202611 台账 `Audit_Summary` 按 L 列筛选，原表第 48、49 行为 MIX IFIR / RA。
 - [x] 初版闭环已提交（`a8636b3`）；后续任务完成后仍建议及时提交。
+- [ ] 看板风格预览 demo 待用户验收（`LCB-NB-field-data/demo/`，2026-12-17-05）。验收后再把 `demo/dashboard.css`、`demo/charts.js` 写回 `src/dashboard/`，`src/build_html.py` 补 `__DM_MONO__` 替换并纳入 DM Mono 字体与许可；DEMO 标识条与标题后缀不进正式产物。待定：KPI 第四张卡（RA 分区 5/6、83.3%）是否加琥珀色顶线。
 
 ## 6. 最近记录
+- `2026-12-17-05` MiniMax（Claude Code）按用户确认的方案（Databricks 色板与字体 + IBM Carbon 语义色 + Stripe 数字规范）产出看板风格预览 demo，放入主项目 `LCB-NB-field-data/demo/`（13 文件，未提交），正式流程未动。内嵌数据与正式看板逐字节一致，五个页面与 390px 视口无头渲染无控制台报错；本机无 node，`tests/check_dashboard.cjs` 未跑。详见 §4、§5 与 worklog。
+- `2026-12-17-04` MiniMax（Claude Code）接手交接核对并向用户汇报：HEAD = origin/main = `cabe18a`，主项目树 `77ea283`、32 文件、产物哈希与 HEAD 一致；本次无主项目改动，未跑 ETL / run_all / 测试，未生成 patch。发现未跟踪的 LCB 品牌变体 HTML、`awesome-design-md` 断链 gitlink、本机 pandas 3.x 差异，详见 §4 与 worklog。
 - `2026-12-17-03` GPT（Codex）完成主项目提交、备份、统一目录和 GitHub 发布。内层 `898d13d`，外层 `da27f74`，旧机本地 Git 元数据的限制见 §4。
 - `2026-12-17-02` GPT（Codex）核实外层 push 成功，主项目仅登记指针且无远端。本次无主项目改动，详见当月日志。
 - `2026-12-17-01` GPT（Codex）交付 202611 对外离线看板。核对 109 个华星机种、423 条分区明细、229 组机种指标与定稿月汇总，浏览器验证通过。主项目 13 个文件未提交。
