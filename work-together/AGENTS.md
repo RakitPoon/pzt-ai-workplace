@@ -20,10 +20,12 @@
 
 2026-12-16 用户明确要求建立 `run_all.py` / `build_ppt.py` 并试跑一次。该次 `run_all` 的既有 ETL 读取了 `present-dataframe.xlsx` 与 `data/history/nb_fixed_y26.csv` 并刷新了正式 JSON/HTML/Excel/PPTX；这属于当次试跑授权，不自动扩大为新增其他月份 rawdata、重算历史原始明细或 `build_history` 换源。
 
+2026-12-17 用户授权将现有主项目和对应交接补丁完整同步到私有仓库 `RakitPoon/pzt-ai-workplace` 的 `main` 分支。本次仅同步既有文件，不扩展历史计算范围。
+
 ## 开始任务前
 1. 完整读 `HANDOFF.md`（当前状态、待办、未提交改动，唯一的当前真相）。
 2. 读 `worklog/<当前月份>.md` 顶部最新 2 条（一般前 150 行即可）。不要默认通读历史。
-3. 主项目仓库是 `LCB-NB-field-data`（单层目录）。执行：
+3. 主项目 `LCB-NB-field-data/` 已并入 `pzt-ai-workplace`，项目内无需独立的 `.git`。在 `work-together/` 下执行以下命令，并另查 `git status --short -- LCB-NB-field-data/` 和 `git log -3 --oneline -- LCB-NB-field-data/`：
    - `git status --short`
    - `git log -3 --oneline`
    并与 `HANDOFF.md` 的“未提交改动”核对，确认没有上一任留下的未完成工作。
@@ -43,14 +45,14 @@
 
 本工作区**每次对话（会话）结束前，必须产出当次改动的完整 diff** 并落盘，保证下一位可直接查看当次到底改了什么：
 
-1. **范围**：本会话内由本 agent 产生的主项目仓库改动（`LCB-NB-field-data`），含新增（未跟踪）文件与二进制产物。
+1. **范围**：本会话内由本 agent 产生的主项目目录改动（`work-together/LCB-NB-field-data/`），含新增（未跟踪）文件与二进制产物。以下 `<repo>` 指统一仓库根目录，`<patch>` 用绝对路径。
 2. **文件**：`worklog/patches/<YYYY-MM-DD>-<NN>-<slug>.patch`（`<NN>` 为当日 worklog 条目序号，`<slug>` 用小写英文短横线）。
 3. **生成方式**：
-   - 未提交：`git -C <repo> diff --binary --output=<patch>`；若有未跟踪新文件，先 `git add -N <路径>` 纳入，生成后用 `git reset -- <同一批路径>` 还原 index（不动工作区文件）。
-   - 已提交：`git -C <repo> show <commit> --binary --output=<patch>`。
-4. **必须自检**：patch 生成后确认非空，且覆盖本次全部改动文件（patch 文件头清单与 `git status --short` 一致）。
+   - 未提交：`git -C <repo> diff HEAD --binary --output=<patch> -- work-together/LCB-NB-field-data/`；若有未跟踪新文件，先 `git add -N <路径>` 纳入，生成后用 `git reset -- <同一批路径>` 还原 index（不动工作区文件）。
+   - 已提交：`git -C <repo> show <commit> --binary --output=<patch> -- work-together/LCB-NB-field-data/`。
+4. **必须自检**：patch 生成后确认非空，且覆盖本次全部改动文件（按主项目路径核对 patch 文件头与 `git status --short -uall`，已提交则对照 `git diff --name-only <commit>^ <commit>`）。
 5. **无改动也要留痕**：本会话未改动主项目时，在 worklog 条目显式写“本次无主项目改动”，不留空。
-6. **非 git 文件**：`AGENTS.md` / `HANDOFF.md` / `worklog/` 不在 git 内，其改动由 worklog 条目记录（文件清单 + 行数），不进 patch。
+6. **交接文件**：`AGENTS.md` / `HANDOFF.md` / `worklog/` 由统一仓库跟踪。其改动由 worklog 条目记录（文件清单 + 行数），不进主项目 patch。仅暂存本次涉及的路径。
 7. **不贴正文**：patch 只落盘；回复与日志正文只写路径 + `git diff --stat` 摘要，不粘贴 diff 内容。
 
 ## 上下文预算
