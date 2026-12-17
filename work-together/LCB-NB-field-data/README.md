@@ -34,7 +34,7 @@ LCB-NB-field-data/
 ├── src/
 │   ├── etl.py                    # 数据抽取、清洗、对账审计、JSON快照与Excel回写
 │   ├── build_html.py             # 筛选发布字段并生成单文件离线 HTML
-│   ├── dashboard/                # 页面模板、样式、脚本、DM Sans 字体及许可
+│   ├── dashboard/                # 页面模板、样式、脚本、IBM Plex Sans 字体及许可
 │   ├── build_ppt.py              # 客户汇报 PPTX 自动化更新（XML + 内嵌 xlsx）
 │   └── run_all.py                # 一键全流程入口
 ├── data/processed/               # 标准化中间 JSON 快照（供多端复用）
@@ -77,7 +77,9 @@ python -B -m unittest discover -s tests -p test_dashboard.py -v
 
 可选的浏览器验收命令为 `node tests/check_dashboard.cjs`，需 Node.js 能加载 `playwright`，默认调用本机 Chrome。设置环境变量 `DASHBOARD_BROWSER=msedge` 可改用 Edge。脚本仅在临时浏览器配置中打开本地 HTML，离线核对导出、筛选、预警跳转和不同窗口宽度。
 
-看板内嵌 [DM Sans 拉丁字形](https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5.2.6/files/dm-sans-latin-wght-normal.woff2)，字体许可证见 [OFL.txt](src/dashboard/OFL.txt)。中文使用系统字体。
+看板采用 IBM Carbon 浅色风格。总览按超出目标的差值排列预警，点击华星机种可检索关联料号，点击行尾箭头可查看分区明细。多维趋势支持按图、六分区、月度明细、索赔机型和机种检索结果导出 CSV。
+
+单文件内嵌 [IBM Plex Sans 拉丁可变字体](https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.2.6/files/ibm-plex-sans-latin-wght-normal.woff2)和[字体许可](src/dashboard/OFL.txt)，中文使用系统字体。构建和查阅均无需联网。
 
 ## 环境要求
 

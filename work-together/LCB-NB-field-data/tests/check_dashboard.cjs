@@ -13,7 +13,7 @@ const report = pathToFileURL(path.join(root, "output/LCB_NB_Field_Data_Monitor_2
 const channel = process.env.DASHBOARD_BROWSER || "chrome";
 
 async function verify(browser) {
-  const page = await browser.newPage({offline: true, acceptDownloads: true, viewport: {width: 1366, height: 800}});
+  const page = await browser.newPage({offline: true, acceptDownloads: true, viewport: {width: 1366, height: 768}});
   page.setDefaultTimeout(12000);
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -28,8 +28,8 @@ async function verify(browser) {
   let downloads = 0;
 
   async function getCsv(selector) {
-    // Edge can throttle rapid consecutive file downloads in headless tests.
-    if (channel === "msedge" && downloads) await new Promise(resolve => setTimeout(resolve, 1150));
+    // Space real downloads so Chromium does not throttle bursts of automated clicks.
+    if (downloads) await page.waitForTimeout(channel === "msedge" ? 1150 : 125);
     const [file] = await Promise.all([page.waitForEvent("download"), click(selector)]);
     assert.match(file.suggestedFilename(), /^LCB_NB_202611_[\w.-]+\.csv$/);
     const bytes = fs.readFileSync(await file.path());
@@ -44,8 +44,12 @@ async function verify(browser) {
 
   await page.goto(report);
   await page.evaluate(() => document.fonts.ready);
-  assert.ok(await page.evaluate(() => Array.from(document.fonts).some(f => f.family === "DM Sans" && f.status === "loaded")));
+  assert.ok(await page.evaluate(() => Array.from(document.fonts).some(f => f.family === "IBM Plex Sans" && f.status === "loaded")));
   assert.equal(await nRows("alerts"), 7);
+  assert.ok(await el("#failBanner").evaluate(panel => panel.getBoundingClientRect().bottom <= innerHeight));
+  assert.match(await text("#alertSummary"), /RA.*2026-09.*DPPM/);
+  assert.deepEqual(await el("#kpiRow .kpi-value").evaluateAll(nodes => nodes.map(n => n.textContent)),
+    ["427.16DPPM", "161.53DPPM", "6/ 6", "5/ 6"]);
   const deltas = () => el("#alerts .num-bad").evaluateAll(nodes => nodes.map(n => Number(n.innerText)));
   const expectedDeltas = Object.entries(input.series)
     .filter(([k, s]) => k.split("|").length === 4 && s.kpi.status === "FAIL")
@@ -57,6 +61,7 @@ async function verify(browser) {
   assert.equal(await text("#trendDetailTitle"), "a-Si · RA · SMB ROW");
   assert.equal(await el(".chart-card.selected").getAttribute("data-key"), "a-Si|RA|SMB|ROW");
   await click("#toGrid");
+  assert.ok(await el("#trendGrid").evaluate(grid => grid.getBoundingClientRect().bottom <= innerHeight + 1));
 
   // Check all six charts and twelve month positions, including a fiscal year and empty cells.
   for (const metric of ["IFIR", "RA"]) {
@@ -91,6 +96,7 @@ async function verify(browser) {
   }
 
   await click('#trendTechSwitch [data-tech="IJP OLED"]');
+  assert.doesNotMatch(await text("#trendLegend"), /目标|超标/);
   await click(".chart-card:first-child .detail-action");
   assert.match(await text("#trendDetailSub"), /未设目标/);
   assert.ok(await el("#exportOffenders").isDisabled());
@@ -157,7 +163,30 @@ async function verify(browser) {
     for (const tab of ["overview", "trends", "pareto", "plantgeo"]) {
       await click(`[data-tab="${tab}"]`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `${tab} @ ${width}`);
-      if (tab === "overview") assert.ok(await el("#alerts").evaluate(node => node.scrollWidth === node.clientWidth));
+      if (tab === "overview") {
+        assert.ok(await el("#alerts").evaluate(node => node.scrollWidth === node.clientWidth));
+        assert.ok(await el("#alerts .jump").evaluateAll(buttons => buttons.every(b => {
+          const rect = b.getBoundingClientRect();
+          return rect.left >= 0 && rect.right <= b.closest("#alerts").getBoundingClientRect().right;
+        })));
+        if (width === 768 || width === 1024) {
+          for (const row of await el("#alerts tbody tr").all()) {
+            const key = await row.getAttribute("data-key");
+            const top = input.drilldown.top_offenders[key][0];
+            await row.locator(".actual").click();
+            const detail = await text("#alertDetail");
+            assert.ok(detail.includes(top.pn) && detail.includes(top.model), key);
+            assert.ok(detail.endsWith(String(top.claim)), key);
+          }
+        } else {
+          assert.ok(await el("#alertDetail").isHidden());
+          assert.ok(await el("#alerts tbody tr:first-child .pn").isVisible());
+        }
+        if (width < 768) {
+          await click("#sortMobile");
+          assert.deepEqual(await deltas(), expectedDeltas.reverse());
+        }
+      }
       if (tab === "trends") {
         await click('[data-view="slices"]');
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);

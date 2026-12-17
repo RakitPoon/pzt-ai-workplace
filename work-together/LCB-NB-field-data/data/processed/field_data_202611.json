@@ -1,7 +1,7 @@
 {
   "meta": {
     "report_month": "202611",
-    "generated_at": "2026-12-16T22:37:18",
+    "generated_at": "2026-12-17T22:50:04",
     "ifir_file": "IFIR_PANEL_CSOT_NB_202611_20261207_080653.csv",
     "ra_file": "RA_PANEL_CSOT_NB_202611_20261207_093354.csv",
     "ifir_rows": 4753,
@@ -250,9 +250,9 @@
       },
       "y26": {
         "vol": [
-          473213,
-          418168,
-          626762,
+          473203,
+          418162,
+          626748,
           412996,
           428239,
           699969.0,
@@ -264,9 +264,9 @@
           null
         ],
         "claim": [
-          193,
-          184,
-          247,
+          189,
+          174,
+          238,
           183,
           257,
           299.0,
@@ -278,9 +278,9 @@
           null
         ],
         "dppm": [
-          407.85,
-          440.01,
-          394.09,
+          399.41,
+          416.11,
+          379.74,
           443.1,
           600.13,
           427.16,
@@ -294,11 +294,11 @@
       },
       "kpi": {
         "target": 1063.0,
-        "ytd_vol": 3059347.0,
-        "ytd_claim": 1363.0,
-        "ytd_dppm": 445.52,
+        "ytd_vol": 3059317.0,
+        "ytd_claim": 1340.0,
+        "ytd_dppm": 438.01,
         "y25_same_dppm": 611.92,
-        "yty_pct": 0.2719,
+        "yty_pct": 0.2842,
         "fixed_idx": 5,
         "fixed_month_name": "Jun",
         "fixed_vol": 699969.0,
@@ -419,12 +419,12 @@
       },
       "y26": {
         "vol": [
-          9135859,
-          9257511,
-          9722198,
-          9566976,
-          9653865,
-          9831177.0,
+          9135205,
+          9256886,
+          9721611,
+          9566960,
+          9653850,
+          9831161.0,
           null,
           null,
           null,
@@ -433,12 +433,12 @@
           null
         ],
         "claim": [
-          1229,
-          1117,
-          1225,
-          1581,
-          1617,
-          1590.0,
+          1196,
+          1082,
+          1191,
+          1576,
+          1613,
+          1588.0,
           null,
           null,
           null,
@@ -447,12 +447,12 @@
           null
         ],
         "dppm": [
-          134.52,
-          120.66,
-          126.0,
-          165.26,
-          167.5,
-          161.73,
+          130.92,
+          116.89,
+          122.51,
+          164.73,
+          167.08,
+          161.53,
           null,
           null,
           null,
@@ -463,17 +463,17 @@
       },
       "kpi": {
         "target": 341.0,
-        "ytd_vol": 57167586.0,
-        "ytd_claim": 8359.0,
-        "ytd_dppm": 146.22,
+        "ytd_vol": 57165673.0,
+        "ytd_claim": 8246.0,
+        "ytd_dppm": 144.25,
         "y25_same_dppm": 176.45,
-        "yty_pct": 0.1713,
+        "yty_pct": 0.1825,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
-        "fixed_vol": 9831177.0,
-        "fixed_claim": 1590.0,
-        "fixed_dppm": 161.73,
-        "mom_pct": 0.0344,
+        "fixed_vol": 9831161.0,
+        "fixed_claim": 1588.0,
+        "fixed_dppm": 161.53,
+        "mom_pct": 0.0332,
         "status": "PASS",
         "ytd_status": "PASS",
         "months_closed": 6
@@ -588,9 +588,9 @@
       },
       "y26": {
         "vol": [
-          187430,
-          165676,
-          263099,
+          187420,
+          165670,
+          263085,
           149927,
           182842,
           317447.0,
@@ -602,9 +602,9 @@
           null
         ],
         "claim": [
-          95,
-          99,
-          136,
+          91,
+          89,
+          127,
           85,
           143,
           183.0,
@@ -616,9 +616,9 @@
           null
         ],
         "dppm": [
-          506.86,
-          597.55,
-          516.92,
+          485.54,
+          537.21,
+          482.73,
           566.94,
           782.1,
           576.47,
@@ -632,11 +632,11 @@
       },
       "kpi": {
         "target": 1063.0,
-        "ytd_vol": 1266421.0,
-        "ytd_claim": 741.0,
-        "ytd_dppm": 585.11,
+        "ytd_vol": 1266391.0,
+        "ytd_claim": 718.0,
+        "ytd_dppm": 566.97,
         "y25_same_dppm": 746.15,
-        "yty_pct": 0.2158,
+        "yty_pct": 0.2401,
         "fixed_idx": 5,
         "fixed_month_name": "Jun",
         "fixed_vol": 317447.0,
@@ -757,12 +757,12 @@
       },
       "y26": {
         "vol": [
-          4807794,
-          4792777,
-          4964398,
-          4753338,
-          4702342,
-          4651710.0,
+          4807140,
+          4792152,
+          4963811,
+          4753322,
+          4702327,
+          4651694.0,
           null,
           null,
           null,
@@ -771,12 +771,12 @@
           null
         ],
         "claim": [
-          769,
-          741,
-          781,
-          894,
-          913,
-          826.0,
+          736,
+          706,
+          747,
+          889,
+          909,
+          824.0,
           null,
           null,
           null,
@@ -785,12 +785,12 @@
           null
         ],
         "dppm": [
-          159.95,
-          154.61,
-          157.32,
-          188.08,
-          194.16,
-          177.57,
+          153.11,
+          147.32,
+          150.49,
+          187.03,
+          193.31,
+          177.14,
           null,
           null,
           null,
@@ -801,17 +801,17 @@
       },
       "kpi": {
         "target": 341.0,
-        "ytd_vol": 28672359.0,
-        "ytd_claim": 4924.0,
-        "ytd_dppm": 171.73,
+        "ytd_vol": 28670446.0,
+        "ytd_claim": 4811.0,
+        "ytd_dppm": 167.8,
         "y25_same_dppm": 201.62,
-        "yty_pct": 0.1482,
+        "yty_pct": 0.1677,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
-        "fixed_vol": 4651710.0,
-        "fixed_claim": 826.0,
-        "fixed_dppm": 177.57,
-        "mom_pct": 0.0854,
+        "fixed_vol": 4651694.0,
+        "fixed_claim": 824.0,
+        "fixed_dppm": 177.14,
+        "mom_pct": 0.0836,
         "status": "PASS",
         "ytd_status": "PASS",
         "months_closed": 6
@@ -1954,7 +1954,7 @@
           null
         ],
         "claim": [
-          40,
+          39,
           34,
           58,
           18,
@@ -1968,7 +1968,7 @@
           null
         ],
         "dppm": [
-          667.52,
+          650.84,
           593.64,
           539.82,
           705.5,
@@ -1985,10 +1985,10 @@
       "kpi": {
         "target": 1700.0,
         "ytd_vol": 526127.0,
-        "ytd_claim": 341.0,
-        "ytd_dppm": 648.13,
+        "ytd_claim": 340.0,
+        "ytd_dppm": 646.23,
         "y25_same_dppm": 680.69,
-        "yty_pct": 0.0478,
+        "yty_pct": 0.0506,
         "fixed_idx": 6,
         "fixed_month_name": "Jul",
         "fixed_vol": 65004.0,
@@ -2447,9 +2447,9 @@
       },
       "y26": {
         "vol": [
-          114787,
-          89308,
-          135699,
+          114780,
+          89305,
+          135692,
           125416,
           108558,
           153930.0,
@@ -2461,9 +2461,9 @@
           null
         ],
         "claim": [
-          27,
-          32,
-          25,
+          24,
+          22,
+          19,
           24,
           36,
           45.0,
@@ -2475,9 +2475,9 @@
           null
         ],
         "dppm": [
-          235.22,
-          358.31,
-          184.23,
+          209.1,
+          246.35,
+          140.02,
           191.36,
           331.62,
           292.34,
@@ -2491,11 +2491,11 @@
       },
       "kpi": {
         "target": 730.0,
-        "ytd_vol": 727698.0,
-        "ytd_claim": 189.0,
-        "ytd_dppm": 259.72,
+        "ytd_vol": 727681.0,
+        "ytd_claim": 170.0,
+        "ytd_dppm": 233.62,
         "y25_same_dppm": 621.81,
-        "yty_pct": 0.5823,
+        "yty_pct": 0.6243,
         "fixed_idx": 5,
         "fixed_month_name": "Jun",
         "fixed_vol": 153930.0,
@@ -2785,9 +2785,9 @@
       },
       "y26": {
         "vol": [
-          107020,
-          102779,
-          141411,
+          107017,
+          102776,
+          141404,
           89996,
           81657,
           113223.0,
@@ -2801,7 +2801,7 @@
         "claim": [
           12,
           26,
-          25,
+          22,
           28,
           52,
           43.0,
@@ -2814,8 +2814,8 @@
         ],
         "dppm": [
           112.13,
-          252.97,
-          176.79,
+          252.98,
+          155.58,
           311.12,
           636.81,
           379.78,
@@ -2829,11 +2829,11 @@
       },
       "kpi": {
         "target": 500.0,
-        "ytd_vol": 636086.0,
-        "ytd_claim": 186.0,
-        "ytd_dppm": 292.41,
+        "ytd_vol": 636073.0,
+        "ytd_claim": 183.0,
+        "ytd_dppm": 287.7,
         "y25_same_dppm": 457.08,
-        "yty_pct": 0.3603,
+        "yty_pct": 0.3706,
         "fixed_idx": 5,
         "fixed_month_name": "Jun",
         "fixed_vol": 113223.0,
@@ -2968,12 +2968,12 @@
           null
         ],
         "claim": [
-          268,
-          280,
+          266,
+          277,
           296,
-          336,
-          388,
-          318.0,
+          333,
+          386,
+          317.0,
           null,
           null,
           null,
@@ -2982,12 +2982,12 @@
           null
         ],
         "dppm": [
-          110.57,
-          115.8,
+          109.75,
+          114.55,
           117.16,
-          141.57,
-          162.86,
-          137.81,
+          140.3,
+          162.02,
+          137.38,
           null,
           null,
           null,
@@ -2999,16 +2999,16 @@
       "kpi": {
         "target": 350.0,
         "ytd_vol": 14431564.0,
-        "ytd_claim": 1886.0,
-        "ytd_dppm": 130.69,
+        "ytd_claim": 1875.0,
+        "ytd_dppm": 129.92,
         "y25_same_dppm": 145.01,
-        "yty_pct": 0.0988,
+        "yty_pct": 0.1041,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
         "fixed_vol": 2307542.0,
-        "fixed_claim": 318.0,
-        "fixed_dppm": 137.81,
-        "mom_pct": 0.1538,
+        "fixed_claim": 317.0,
+        "fixed_dppm": 137.38,
+        "mom_pct": 0.1521,
         "status": "PASS",
         "ytd_status": "PASS",
         "months_closed": 6
@@ -3123,12 +3123,12 @@
       },
       "y26": {
         "vol": [
-          1975987,
-          1984586,
-          2081215,
-          2060094,
-          2065047,
-          2249805.0,
+          1975967,
+          1984569,
+          2081199,
+          2060093,
+          2065046,
+          2249804.0,
           null,
           null,
           null,
@@ -3137,9 +3137,9 @@
           null
         ],
         "claim": [
-          288,
-          242,
-          279,
+          287,
+          235,
+          277,
           377,
           354,
           395.0,
@@ -3151,9 +3151,9 @@
           null
         ],
         "dppm": [
-          145.75,
-          121.94,
-          134.06,
+          145.25,
+          118.41,
+          133.1,
           183.0,
           171.42,
           175.57,
@@ -3167,14 +3167,14 @@
       },
       "kpi": {
         "target": 300.0,
-        "ytd_vol": 12416734.0,
-        "ytd_claim": 1935.0,
-        "ytd_dppm": 155.84,
+        "ytd_vol": 12416678.0,
+        "ytd_claim": 1925.0,
+        "ytd_dppm": 155.03,
         "y25_same_dppm": 192.12,
-        "yty_pct": 0.1888,
+        "yty_pct": 0.1931,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
-        "fixed_vol": 2249805.0,
+        "fixed_vol": 2249804.0,
         "fixed_claim": 395.0,
         "fixed_dppm": 175.57,
         "mom_pct": -0.0242,
@@ -3309,8 +3309,8 @@
           35,
           34,
           40,
+          38,
           39,
-          40,
           41.0,
           null,
           null,
@@ -3323,8 +3323,8 @@
           202.05,
           192.17,
           206.72,
-          201.79,
-          206.54,
+          196.62,
+          201.37,
           216.18,
           null,
           null,
@@ -3337,16 +3337,16 @@
       "kpi": {
         "target": 500.0,
         "ytd_vol": 1120243.0,
-        "ytd_claim": 229.0,
-        "ytd_dppm": 204.42,
+        "ytd_claim": 227.0,
+        "ytd_dppm": 202.63,
         "y25_same_dppm": 144.65,
-        "yty_pct": -0.4132,
+        "yty_pct": -0.4008,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
         "fixed_vol": 189655.0,
         "fixed_claim": 41.0,
         "fixed_dppm": 216.18,
-        "mom_pct": -0.0467,
+        "mom_pct": -0.0735,
         "status": "PASS",
         "ytd_status": "PASS",
         "months_closed": 6
@@ -3461,12 +3461,12 @@
       },
       "y26": {
         "vol": [
-          2450114,
-          2511115,
-          2633742,
-          2692098,
-          2751907,
-          2809260.0,
+          2449577,
+          2510604,
+          2633269,
+          2692083,
+          2751893,
+          2809245.0,
           null,
           null,
           null,
@@ -3475,12 +3475,12 @@
           null
         ],
         "claim": [
-          360,
-          287,
-          333,
-          409,
-          403,
-          415.0,
+          339,
+          272,
+          311,
+          408,
+          402,
+          414.0,
           null,
           null,
           null,
@@ -3489,12 +3489,12 @@
           null
         ],
         "dppm": [
-          146.93,
-          114.29,
-          126.44,
-          151.93,
-          146.44,
-          147.73,
+          138.39,
+          108.34,
+          118.1,
+          151.56,
+          146.08,
+          147.37,
           null,
           null,
           null,
@@ -3505,16 +3505,16 @@
       },
       "kpi": {
         "target": 400.0,
-        "ytd_vol": 15848236.0,
-        "ytd_claim": 2207.0,
-        "ytd_dppm": 139.26,
+        "ytd_vol": 15846671.0,
+        "ytd_claim": 2146.0,
+        "ytd_dppm": 135.42,
         "y25_same_dppm": 213.92,
-        "yty_pct": 0.349,
+        "yty_pct": 0.367,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
-        "fixed_vol": 2809260.0,
-        "fixed_claim": 415.0,
-        "fixed_dppm": 147.73,
+        "fixed_vol": 2809245.0,
+        "fixed_claim": 414.0,
+        "fixed_dppm": 147.37,
         "mom_pct": -0.0088,
         "status": "PASS",
         "ytd_status": "PASS",
@@ -3799,9 +3799,9 @@
       },
       "y26": {
         "vol": [
-          1287494,
-          1326808,
-          1377071,
+          1287397,
+          1326711,
+          1376973,
           1383678,
           1396022,
           1441716.0,
@@ -3813,9 +3813,9 @@
           null
         ],
         "claim": [
-          77,
-          69,
-          88,
+          68,
+          59,
+          78,
           179,
           203,
           218.0,
@@ -3827,9 +3827,9 @@
           null
         ],
         "dppm": [
-          59.81,
-          52.0,
-          63.9,
+          52.82,
+          44.47,
+          56.65,
           129.37,
           145.41,
           151.21,
@@ -3843,11 +3843,11 @@
       },
       "kpi": {
         "target": 135.0,
-        "ytd_vol": 8212789.0,
-        "ytd_claim": 834.0,
-        "ytd_dppm": 101.55,
+        "ytd_vol": 8212497.0,
+        "ytd_claim": 805.0,
+        "ytd_dppm": 98.02,
         "y25_same_dppm": 131.13,
-        "yty_pct": 0.2256,
+        "yty_pct": 0.2525,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
         "fixed_vol": 1441716.0,
@@ -3982,7 +3982,7 @@
           null
         ],
         "claim": [
-          28,
+          27,
           30,
           42,
           12,
@@ -3996,7 +3996,7 @@
           null
         ],
         "dppm": [
-          719.3,
+          693.61,
           847.15,
           626.99,
           847.94,
@@ -4013,10 +4013,10 @@
       "kpi": {
         "target": 1700.0,
         "ytd_vol": 378443.0,
-        "ytd_claim": 264.0,
-        "ytd_dppm": 697.6,
+        "ytd_claim": 263.0,
+        "ytd_dppm": 694.95,
         "y25_same_dppm": 679.73,
-        "yty_pct": -0.0263,
+        "yty_pct": -0.0224,
         "fixed_idx": 6,
         "fixed_month_name": "Jul",
         "fixed_vol": 46435.0,
@@ -4475,9 +4475,9 @@
       },
       "y26": {
         "vol": [
-          34800,
-          27377,
-          33590,
+          34793,
+          27374,
+          33583,
           30955,
           25592,
           34146.0,
@@ -4489,9 +4489,9 @@
           null
         ],
         "claim": [
+          9,
           12,
-          22,
-          13,
+          7,
           10,
           9,
           16.0,
@@ -4503,9 +4503,9 @@
           null
         ],
         "dppm": [
-          344.83,
-          803.59,
-          387.02,
+          258.67,
+          438.37,
+          208.44,
           323.05,
           351.67,
           468.58,
@@ -4519,11 +4519,11 @@
       },
       "kpi": {
         "target": 730.0,
-        "ytd_vol": 186460.0,
-        "ytd_claim": 82.0,
-        "ytd_dppm": 439.77,
+        "ytd_vol": 186443.0,
+        "ytd_claim": 63.0,
+        "ytd_dppm": 337.9,
         "y25_same_dppm": 1010.71,
-        "yty_pct": 0.5649,
+        "yty_pct": 0.6657,
         "fixed_idx": 5,
         "fixed_month_name": "Jun",
         "fixed_vol": 34146.0,
@@ -4813,9 +4813,9 @@
       },
       "y26": {
         "vol": [
-          5783,
-          5632,
-          10788,
+          5780,
+          5629,
+          10781,
           6043,
           8505,
           11900.0,
@@ -4829,7 +4829,7 @@
         "claim": [
           0,
           3,
-          6,
+          3,
           0,
           9,
           5.0,
@@ -4842,8 +4842,8 @@
         ],
         "dppm": [
           0.0,
-          532.67,
-          556.17,
+          532.95,
+          278.27,
           0.0,
           1058.2,
           420.17,
@@ -4857,11 +4857,11 @@
       },
       "kpi": {
         "target": 500.0,
-        "ytd_vol": 48651.0,
-        "ytd_claim": 23.0,
-        "ytd_dppm": 472.75,
+        "ytd_vol": 48638.0,
+        "ytd_claim": 20.0,
+        "ytd_dppm": 411.2,
         "y25_same_dppm": 1285.58,
-        "yty_pct": 0.6323,
+        "yty_pct": 0.6801,
         "fixed_idx": 5,
         "fixed_month_name": "Jun",
         "fixed_vol": 11900.0,
@@ -4996,12 +4996,12 @@
           null
         ],
         "claim": [
-          232,
-          239,
+          230,
+          236,
           251,
-          281,
-          332,
-          236.0,
+          278,
+          330,
+          235.0,
           null,
           null,
           null,
@@ -5010,12 +5010,12 @@
           null
         ],
         "dppm": [
-          114.11,
-          118.42,
+          113.12,
+          116.94,
           119.19,
-          143.77,
-          172.51,
-          130.96,
+          142.24,
+          171.47,
+          130.4,
           null,
           null,
           null,
@@ -5027,16 +5027,16 @@
       "kpi": {
         "target": 350.0,
         "ytd_vol": 11838383.0,
-        "ytd_claim": 1571.0,
-        "ytd_dppm": 132.7,
+        "ytd_claim": 1560.0,
+        "ytd_dppm": 131.77,
         "y25_same_dppm": 148.06,
-        "yty_pct": 0.1037,
+        "yty_pct": 0.11,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
         "fixed_vol": 1802129.0,
-        "fixed_claim": 236.0,
-        "fixed_dppm": 130.96,
-        "mom_pct": 0.2409,
+        "fixed_claim": 235.0,
+        "fixed_dppm": 130.4,
+        "mom_pct": 0.2395,
         "status": "PASS",
         "ytd_status": "PASS",
         "months_closed": 6
@@ -5151,12 +5151,12 @@
       },
       "y26": {
         "vol": [
-          1030159,
-          1018039,
-          1033546,
-          1009341,
-          979990,
-          1065987.0,
+          1030139,
+          1018022,
+          1033530,
+          1009340,
+          979989,
+          1065986.0,
           null,
           null,
           null,
@@ -5165,9 +5165,9 @@
           null
         ],
         "claim": [
-          93,
-          97,
-          101,
+          92,
+          90,
+          99,
           203,
           171,
           203.0,
@@ -5179,9 +5179,9 @@
           null
         ],
         "dppm": [
-          90.28,
-          95.28,
-          97.72,
+          89.31,
+          88.41,
+          95.79,
           201.12,
           174.49,
           190.43,
@@ -5195,14 +5195,14 @@
       },
       "kpi": {
         "target": 300.0,
-        "ytd_vol": 6137062.0,
-        "ytd_claim": 868.0,
-        "ytd_dppm": 141.44,
+        "ytd_vol": 6137006.0,
+        "ytd_claim": 858.0,
+        "ytd_dppm": 139.81,
         "y25_same_dppm": 232.56,
-        "yty_pct": 0.3918,
+        "yty_pct": 0.3988,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
-        "fixed_vol": 1065987.0,
+        "fixed_vol": 1065986.0,
         "fixed_claim": 203.0,
         "fixed_dppm": 190.43,
         "mom_pct": -0.0914,
@@ -5337,8 +5337,8 @@
           29,
           27,
           27,
-          33,
-          31,
+          32,
+          30,
           32.0,
           null,
           null,
@@ -5351,8 +5351,8 @@
           223.16,
           205.96,
           192.48,
-          240.18,
-          227.57,
+          232.9,
+          220.23,
           242.95,
           null,
           null,
@@ -5365,16 +5365,16 @@
       "kpi": {
         "target": 500.0,
         "ytd_vol": 806653.0,
-        "ytd_claim": 179.0,
-        "ytd_dppm": 221.9,
+        "ytd_claim": 177.0,
+        "ytd_dppm": 219.43,
         "y25_same_dppm": 128.75,
-        "yty_pct": -0.7235,
+        "yty_pct": -0.7043,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
         "fixed_vol": 131714.0,
         "fixed_claim": 32.0,
         "fixed_dppm": 242.95,
-        "mom_pct": -0.0676,
+        "mom_pct": -0.1032,
         "status": "PASS",
         "ytd_status": "PASS",
         "months_closed": 6
@@ -5489,12 +5489,12 @@
       },
       "y26": {
         "vol": [
-          931205,
-          920081,
-          924929,
-          922392,
-          931327,
-          937850.0,
+          930668,
+          919570,
+          924456,
+          922377,
+          931313,
+          937835.0,
           null,
           null,
           null,
@@ -5503,12 +5503,12 @@
           null
         ],
         "claim": [
-          218,
-          178,
-          206,
-          143,
-          158,
-          152.0,
+          197,
+          163,
+          184,
+          142,
+          157,
+          151.0,
           null,
           null,
           null,
@@ -5517,12 +5517,12 @@
           null
         ],
         "dppm": [
-          234.11,
-          193.46,
-          222.72,
-          155.03,
-          169.65,
-          162.07,
+          211.68,
+          177.26,
+          199.04,
+          153.95,
+          168.58,
+          161.01,
           null,
           null,
           null,
@@ -5533,17 +5533,17 @@
       },
       "kpi": {
         "target": 400.0,
-        "ytd_vol": 5567784.0,
-        "ytd_claim": 1055.0,
-        "ytd_dppm": 189.48,
+        "ytd_vol": 5566219.0,
+        "ytd_claim": 994.0,
+        "ytd_dppm": 178.58,
         "y25_same_dppm": 279.24,
-        "yty_pct": 0.3214,
+        "yty_pct": 0.3605,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
-        "fixed_vol": 937850.0,
-        "fixed_claim": 152.0,
-        "fixed_dppm": 162.07,
-        "mom_pct": 0.0447,
+        "fixed_vol": 937835.0,
+        "fixed_claim": 151.0,
+        "fixed_dppm": 161.01,
+        "mom_pct": 0.0449,
         "status": "PASS",
         "ytd_status": "PASS",
         "months_closed": 6
@@ -5827,9 +5827,9 @@
       },
       "y26": {
         "vol": [
-          69458,
-          83276,
-          89239,
+          69361,
+          83179,
+          89141,
           100334,
           108088,
           124303.0,
@@ -5841,9 +5841,9 @@
           null
         ],
         "claim": [
-          18,
+          9,
+          5,
           15,
-          25,
           17,
           21,
           30.0,
@@ -5855,9 +5855,9 @@
           null
         ],
         "dppm": [
-          259.15,
-          180.12,
-          280.15,
+          129.76,
+          60.11,
+          168.27,
           169.43,
           194.29,
           241.35,
@@ -5871,11 +5871,11 @@
       },
       "kpi": {
         "target": 135.0,
-        "ytd_vol": 574698.0,
-        "ytd_claim": 126.0,
-        "ytd_dppm": 219.25,
+        "ytd_vol": 574406.0,
+        "ytd_claim": 97.0,
+        "ytd_dppm": 168.87,
         "y25_same_dppm": 393.99,
-        "yty_pct": 0.4435,
+        "yty_pct": 0.5714,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
         "fixed_vol": 124303.0,
@@ -14343,10 +14343,10 @@
       "PRC_IFIR": {
         "target": 1700.0,
         "ytd_vol": 526127.0,
-        "ytd_claim": 341.0,
-        "ytd_dppm": 648.13,
+        "ytd_claim": 340.0,
+        "ytd_dppm": 646.23,
         "y25_same_dppm": 680.69,
-        "yty_pct": 0.0478,
+        "yty_pct": 0.0506,
         "fixed_idx": 6,
         "fixed_month_name": "Jul",
         "fixed_vol": 65004.0,
@@ -14377,30 +14377,30 @@
       "PRC_RA": {
         "target": 350.0,
         "ytd_vol": 14431564.0,
-        "ytd_claim": 1886.0,
-        "ytd_dppm": 130.69,
+        "ytd_claim": 1875.0,
+        "ytd_dppm": 129.92,
         "y25_same_dppm": 145.01,
-        "yty_pct": 0.0988,
+        "yty_pct": 0.1041,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
         "fixed_vol": 2307542.0,
-        "fixed_claim": 318.0,
-        "fixed_dppm": 137.81,
-        "mom_pct": 0.1538,
+        "fixed_claim": 317.0,
+        "fixed_dppm": 137.38,
+        "mom_pct": 0.1521,
         "status": "PASS",
         "ytd_status": "PASS",
         "months_closed": 6
       },
       "ROW_RA": {
         "target": 300.0,
-        "ytd_vol": 12416734.0,
-        "ytd_claim": 1935.0,
-        "ytd_dppm": 155.84,
+        "ytd_vol": 12416678.0,
+        "ytd_claim": 1925.0,
+        "ytd_dppm": 155.03,
         "y25_same_dppm": 192.12,
-        "yty_pct": 0.1888,
+        "yty_pct": 0.1931,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
-        "fixed_vol": 2249805.0,
+        "fixed_vol": 2249804.0,
         "fixed_claim": 395.0,
         "fixed_dppm": 175.57,
         "mom_pct": -0.0242,
@@ -14429,11 +14429,11 @@
       },
       "ROW_IFIR": {
         "target": 730.0,
-        "ytd_vol": 727698.0,
-        "ytd_claim": 189.0,
-        "ytd_dppm": 259.72,
+        "ytd_vol": 727681.0,
+        "ytd_claim": 170.0,
+        "ytd_dppm": 233.62,
         "y25_same_dppm": 621.81,
-        "yty_pct": 0.5823,
+        "yty_pct": 0.6243,
         "fixed_idx": 5,
         "fixed_month_name": "Jun",
         "fixed_vol": 153930.0,
@@ -14447,32 +14447,32 @@
       "PRC_RA": {
         "target": 500.0,
         "ytd_vol": 1120243.0,
-        "ytd_claim": 229.0,
-        "ytd_dppm": 204.42,
+        "ytd_claim": 227.0,
+        "ytd_dppm": 202.63,
         "y25_same_dppm": 144.65,
-        "yty_pct": -0.4132,
+        "yty_pct": -0.4008,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
         "fixed_vol": 189655.0,
         "fixed_claim": 41.0,
         "fixed_dppm": 216.18,
-        "mom_pct": -0.0467,
+        "mom_pct": -0.0735,
         "status": "PASS",
         "ytd_status": "PASS",
         "months_closed": 6
       },
       "ROW_RA": {
         "target": 400.0,
-        "ytd_vol": 15848236.0,
-        "ytd_claim": 2207.0,
-        "ytd_dppm": 139.26,
+        "ytd_vol": 15846671.0,
+        "ytd_claim": 2146.0,
+        "ytd_dppm": 135.42,
         "y25_same_dppm": 213.92,
-        "yty_pct": 0.349,
+        "yty_pct": 0.367,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
-        "fixed_vol": 2809260.0,
-        "fixed_claim": 415.0,
-        "fixed_dppm": 147.73,
+        "fixed_vol": 2809245.0,
+        "fixed_claim": 414.0,
+        "fixed_dppm": 147.37,
         "mom_pct": -0.0088,
         "status": "PASS",
         "ytd_status": "PASS",
@@ -14499,11 +14499,11 @@
       },
       "ROW_IFIR": {
         "target": 500.0,
-        "ytd_vol": 636086.0,
-        "ytd_claim": 186.0,
-        "ytd_dppm": 292.41,
+        "ytd_vol": 636073.0,
+        "ytd_claim": 183.0,
+        "ytd_dppm": 287.7,
         "y25_same_dppm": 457.08,
-        "yty_pct": 0.3603,
+        "yty_pct": 0.3706,
         "fixed_idx": 5,
         "fixed_month_name": "Jun",
         "fixed_vol": 113223.0,
@@ -14533,11 +14533,11 @@
       },
       "ROW_RA": {
         "target": 135.0,
-        "ytd_vol": 8212789.0,
-        "ytd_claim": 834.0,
-        "ytd_dppm": 101.55,
+        "ytd_vol": 8212497.0,
+        "ytd_claim": 805.0,
+        "ytd_dppm": 98.02,
         "y25_same_dppm": 131.13,
-        "yty_pct": 0.2256,
+        "yty_pct": 0.2525,
         "fixed_idx": 5,
         "fixed_month_name": "Sep",
         "fixed_vol": 1441716.0,
@@ -21273,52 +21273,6 @@
       {
         "metric": "RA",
         "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11P35312",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "14.0",
-        "resolution": "WUXGA",
-        "resolution_group": "WUXGA",
-        "part_desc": "MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT",
-        "top_model": "X1 2IN1 GEN9",
-        "top_series": "TP X1 SERIES",
-        "top_plant": "LCFC",
-        "claim": 1.0,
-        "denom": 0.0,
-        "dppm": null,
-        "overclaim": 0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "CONSUMER",
-        "geo2": "PRC",
-        "pn": "5D10S40150",
-        "pn_type": "FRU",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "",
-        "resolution": "UNKNOWN",
-        "resolution_group": "UNKNOWN",
-        "part_desc": "DISPLAY LCD module L83HM CSOT TCON2",
-        "top_model": "YGS7 15ILL9",
-        "top_series": "IP S HIGH SERIES",
-        "top_plant": "LCFC",
-        "claim": 1.0,
-        "denom": 0.0,
-        "dppm": null,
-        "overclaim": 0.0,
-        "target": 350.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
         "segment": "CONSUMER",
         "geo2": "PRC",
         "pn": "5D11M41853",
@@ -21866,305 +21820,6 @@
         "dppm": 0.0,
         "overclaim": -0.08,
         "target": 500.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5D10V82423",
-        "pn_type": "FRU",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "16.0",
-        "resolution": "WQXGA",
-        "resolution_group": "WQXGA",
-        "part_desc": "DISPLAY CSOT 16.0 WQXGA IPS AG",
-        "top_model": "T16 GEN1",
-        "top_series": "TP T SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 0.0,
-        "dppm": null,
-        "overclaim": 0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5D11C95884",
-        "pn_type": "FRU",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "",
-        "resolution": "UHD",
-        "resolution_group": "UHD",
-        "part_desc": "DISPLAY 15.64KIPS600100%HDR400NRFCC-CSOT",
-        "top_model": "T15G GEN2",
-        "top_series": "TP T SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 2.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M10V75661",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "16.0",
-        "resolution": "WUXGA",
-        "resolution_group": "WUXGA",
-        "part_desc": "MECH_ASM 16\"WUXGA,AG,HYB,CSOT",
-        "top_model": "Z16 AMD GEN1",
-        "top_series": "TP Z SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 1.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11C41109",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "14.0",
-        "resolution": "WUXGA",
-        "resolution_group": "WUXGA",
-        "part_desc": "MECH_ASM 14\"WUXGA,AG,MIPI,CV,GY,LBO/CSOT",
-        "top_model": "X1 YOGA GEN7",
-        "top_series": "TP X1 SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 3.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11C53207",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "14.0",
-        "resolution": "WUXGA",
-        "resolution_group": "WUXGA",
-        "part_desc": "MECH_ASM 14\"WUXGA,IR,BK,CSOT",
-        "top_model": "X1C GEN9",
-        "top_series": "TP X1 SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 1.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11C53211",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "14.0",
-        "resolution": "WUXGA",
-        "resolution_group": "WUXGA",
-        "part_desc": "MECH_ASM 14\"WUXGA,HD,BK,CSOT",
-        "top_model": "X1C GEN9",
-        "top_series": "TP X1 SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 1.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11C53222",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "14.0",
-        "resolution": "WQUXGA",
-        "resolution_group": "WQUXGA",
-        "part_desc": "MECH_ASM 14\"WQUXGA,IR,Woven,HDR,CSOT",
-        "top_model": "X1C GEN9",
-        "top_series": "TP X1 SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 1.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11H44088",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "14.0",
-        "resolution": "WUXGA",
-        "resolution_group": "WUXGA",
-        "part_desc": "MECH_ASM 14\"WUXGA,Hybrid,BK,CSOT",
-        "top_model": "X1 CARBON GEN10",
-        "top_series": "TP X1 SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 1.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11H44096",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "14.0",
-        "resolution": "WUXGA",
-        "resolution_group": "WUXGA",
-        "part_desc": "MECH_ASM 14\"WUXGA,FHD,RGB,BK,CSOT",
-        "top_model": "X1 CARBON GEN10",
-        "top_series": "TP X1 SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 1.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11H44117",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "14.0",
-        "resolution": "WQUXGA",
-        "resolution_group": "WQUXGA",
-        "part_desc": "MECH_ASM 14\"WQUXGA,RGB+IR,CV,Wov,CSOT",
-        "top_model": "X1 CARBON GEN10",
-        "top_series": "TP X1 SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 2.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11H95211",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "13.3",
-        "resolution": "WUXGA",
-        "resolution_group": "WUXGA",
-        "part_desc": "MECH_ASM 13.3WUXGA,FHD,HybIR,GY,CSOT",
-        "top_model": "Z13 AMD GEN1",
-        "top_series": "TP Z SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 2.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11L17673",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "12.2",
-        "resolution": "UNKNOWN",
-        "resolution_group": "UNKNOWN",
-        "part_desc": "MECH_ASM FRU12.2WU MT 50%NTSC Laibao+CSO",
-        "top_model": "500W GEN4",
-        "top_series": "IP N SERIES",
-        "top_plant": "WISTRON-CQ",
-        "claim": 0.0,
-        "denom": 0.0,
-        "dppm": null,
-        "overclaim": 0.0,
-        "target": 400.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "COMMERCIAL",
-        "geo2": "ROW",
-        "pn": "5M11S29872",
-        "pn_type": "MECH_ASM",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "",
-        "resolution": "UNKNOWN",
-        "resolution_group": "UNKNOWN",
-        "part_desc": "MECH_ASM FRU ASM TM 5MIR CSOT+Lab,Abby",
-        "top_model": "L13 2IN1 GEN6",
-        "top_series": "TP L SERIES",
-        "top_plant": "WISTRON-CQ",
-        "claim": 0.0,
-        "denom": 0.0,
-        "dppm": null,
-        "overclaim": 0.0,
-        "target": 400.0,
         "exceeds_target": false
       },
       {
@@ -22763,52 +22418,6 @@
         "dppm": 0.0,
         "overclaim": -0.89,
         "target": 350.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "CONSUMER",
-        "geo2": "ROW",
-        "pn": "5D10S39795",
-        "pn_type": "FRU",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "",
-        "resolution": "WQXGA",
-        "resolution_group": "WQXGA",
-        "part_desc": "DISPLAY LCD MODULE W 82RA LB+CSOT 2.5K",
-        "top_model": "FLEX 5 16ALC7",
-        "top_series": "IP C ENTRY SERIES",
-        "top_plant": "WISTRON-CQ",
-        "claim": 0.0,
-        "denom": 0.0,
-        "dppm": null,
-        "overclaim": 0.0,
-        "target": 300.0,
-        "exceeds_target": false
-      },
-      {
-        "metric": "RA",
-        "tech": "LTPS",
-        "segment": "CONSUMER",
-        "geo2": "ROW",
-        "pn": "5D10S39798",
-        "pn_type": "FRU",
-        "csot_model": "",
-        "csot_family": "",
-        "size_inch": "",
-        "resolution": "UNKNOWN",
-        "resolution_group": "UNKNOWN",
-        "part_desc": "DISPLAY LCD Module  L 82SX  CSOT",
-        "top_model": "IPS7 14IAP7",
-        "top_series": "IP S HIGH SERIES",
-        "top_plant": "LCFC",
-        "claim": 0.0,
-        "denom": 1.0,
-        "dppm": 0.0,
-        "overclaim": -0.0,
-        "target": 300.0,
         "exceeds_target": false
       },
       {
@@ -29918,10 +29527,10 @@
     "ra_plant": [
       {
         "name": "LCFC",
-        "claim": 712,
-        "denom": 4930544,
-        "dppm": 144.41,
-        "pns": 109
+        "claim": 710,
+        "denom": 4930528,
+        "dppm": 144.0,
+        "pns": 95
       },
       {
         "name": "COMPAL-KS",
@@ -29935,7 +29544,7 @@
         "claim": 235,
         "denom": 1583165,
         "dppm": 148.44,
-        "pns": 54
+        "pns": 51
       },
       {
         "name": "LSSC",
@@ -30125,31 +29734,31 @@
     "ra_geo": [
       {
         "name": "PRC",
-        "claim": 562,
+        "claim": 561,
         "denom": 3330396,
-        "dppm": 168.75,
-        "pns": 93
+        "dppm": 168.45,
+        "pns": 92
       },
       {
         "name": "AP",
         "claim": 339,
-        "denom": 1464138,
+        "denom": 1464133,
         "dppm": 231.54,
-        "pns": 125
+        "pns": 116
       },
       {
         "name": "EUROPE",
-        "claim": 298,
-        "denom": 2722894,
-        "dppm": 109.44,
-        "pns": 129
+        "claim": 297,
+        "denom": 2722885,
+        "dppm": 109.08,
+        "pns": 118
       },
       {
         "name": "nan",
         "claim": 197,
-        "denom": 1352707,
+        "denom": 1352705,
         "dppm": 145.63,
-        "pns": 108
+        "pns": 102
       },
       {
         "name": "LAS",
@@ -30311,45 +29920,45 @@
     "ra_region": [
       {
         "name": "PRC",
-        "claim": 562,
+        "claim": 561,
         "denom": 3330396,
-        "dppm": 168.75,
-        "pns": 93
+        "dppm": 168.45,
+        "pns": 92
       },
       {
         "name": "nan",
         "claim": 197,
-        "denom": 1352707,
+        "denom": 1352705,
         "dppm": 145.63,
-        "pns": 108
+        "pns": 102
       },
       {
         "name": "INDIA",
         "claim": 163,
-        "denom": 465989,
-        "dppm": 349.79,
-        "pns": 105
+        "denom": 465985,
+        "dppm": 349.8,
+        "pns": 103
       },
       {
         "name": "WE-SOUTH",
         "claim": 88,
-        "denom": 606940,
+        "denom": 606938,
         "dppm": 144.99,
-        "pns": 115
+        "pns": 114
       },
       {
         "name": "SEA",
         "claim": 72,
         "denom": 347492,
         "dppm": 207.2,
-        "pns": 113
+        "pns": 109
       },
       {
         "name": "WE-NORTH",
         "claim": 68,
-        "denom": 616066,
+        "denom": 616063,
         "dppm": 110.38,
-        "pns": 112
+        "pns": 109
       },
       {
         "name": "LAS",
@@ -30368,23 +29977,23 @@
       {
         "name": "EET",
         "claim": 62,
-        "denom": 519599,
+        "denom": 519598,
         "dppm": 119.32,
-        "pns": 112
+        "pns": 108
       },
       {
         "name": "WE-CENTRAL",
-        "claim": 60,
-        "denom": 645985,
-        "dppm": 92.88,
-        "pns": 115
+        "claim": 59,
+        "denom": 645984,
+        "dppm": 91.33,
+        "pns": 109
       },
       {
         "name": "JAPAN",
         "claim": 34,
         "denom": 275181,
         "dppm": 123.56,
-        "pns": 94
+        "pns": 93
       },
       {
         "name": "MEA",
@@ -30405,14 +30014,14 @@
         "claim": 24,
         "denom": 112315,
         "dppm": 213.68,
-        "pns": 101
+        "pns": 98
       },
       {
         "name": "HTK",
         "claim": 18,
-        "denom": 119760,
+        "denom": 119759,
         "dppm": 150.3,
-        "pns": 108
+        "pns": 106
       },
       {
         "name": "TURKIYE",
@@ -30424,9 +30033,9 @@
       {
         "name": "WE-UKIR",
         "claim": 15,
-        "denom": 259309,
+        "denom": 259307,
         "dppm": 57.85,
-        "pns": 111
+        "pns": 107
       },
       {
         "name": "KSA",
@@ -30508,14 +30117,6 @@
       },
       {
         "metric": "RA",
-        "pn": "5D10S40150",
-        "part_desc": "DISPLAY LCD module L83HM CSOT TCON2",
-        "tech": "LTPS",
-        "claim": 1,
-        "denom": 0
-      },
-      {
-        "metric": "RA",
         "pn": "5D11D96536",
         "part_desc": "DISPLAY FRU CS MNG007DA1-B WQXI AG S NB",
         "tech": "LTPS",
@@ -30558,14 +30159,6 @@
         "metric": "RA",
         "pn": "5D11U65111",
         "part_desc": "DISPLAY FRU CSO MNE507ZA2 14.5 3K FCC",
-        "tech": "LTPS",
-        "claim": 1,
-        "denom": 0
-      },
-      {
-        "metric": "RA",
-        "pn": "5M11P35312",
-        "part_desc": "MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT",
         "tech": "LTPS",
         "claim": 1,
         "denom": 0
@@ -31228,26 +30821,24 @@
         "new_vol": 1802129,
         "vol_diff": 0,
         "old_claim": 235,
-        "new_claim": 236,
-        "claim_diff": 1,
+        "new_claim": 235,
+        "claim_diff": 0,
         "old_dppm": 130.4,
-        "new_dppm": 130.96,
-        "status": "CORRECTED_FROM_RAW",
-        "approved_on": "2026-12-16"
+        "new_dppm": 130.4,
+        "status": "EXACT_MATCH"
       },
       {
         "key": "LTPS|RA|CONSUMER|ROW",
         "month": "2026-09",
         "old_vol": 1065986,
-        "new_vol": 1065987,
-        "vol_diff": 1,
+        "new_vol": 1065986,
+        "vol_diff": 0,
         "old_claim": 203,
         "new_claim": 203,
         "claim_diff": 0,
         "old_dppm": 190.43,
         "new_dppm": 190.43,
-        "status": "CORRECTED_FROM_RAW",
-        "approved_on": "2026-12-16"
+        "status": "EXACT_MATCH"
       },
       {
         "key": "LTPS|RA|COMMERCIAL|PRC",
@@ -31267,15 +30858,20 @@
         "key": "LTPS|RA|COMMERCIAL|ROW",
         "month": "2026-09",
         "old_vol": 967211,
-        "new_vol": 937850,
-        "vol_diff": -29361,
+        "new_vol": 937835,
+        "vol_diff": -29376,
         "old_claim": 155,
-        "new_claim": 152,
-        "claim_diff": -3,
+        "new_claim": 151,
+        "claim_diff": -4,
         "old_dppm": 160.25,
-        "new_dppm": 162.07,
+        "new_dppm": 161.01,
         "status": "CORRECTED_FROM_RAW",
-        "approved_on": "2026-12-16"
+        "previous_approval": {
+          "vol": 937850,
+          "claim": 152,
+          "dppm": 162.07,
+          "approved_on": "2026-12-16"
+        }
       },
       {
         "key": "LTPS|RA|SMB|PRC",
@@ -31469,26 +31065,36 @@
         "new_vol": 2307542,
         "vol_diff": 52947,
         "old_claim": 296,
-        "new_claim": 318,
-        "claim_diff": 22,
+        "new_claim": 317,
+        "claim_diff": 21,
         "old_dppm": 131.29,
-        "new_dppm": 137.81,
+        "new_dppm": 137.38,
         "status": "CORRECTED_FROM_RAW",
-        "approved_on": "2026-12-16"
+        "previous_approval": {
+          "vol": 2307542,
+          "claim": 318,
+          "dppm": 137.81,
+          "approved_on": "2026-12-16"
+        }
       },
       {
         "key": "LCD|RA|CONSUMER|ROW",
         "month": "2026-09",
         "old_vol": 2254690,
-        "new_vol": 2249805,
-        "vol_diff": -4885,
+        "new_vol": 2249804,
+        "vol_diff": -4886,
         "old_claim": 404,
         "new_claim": 395,
         "claim_diff": -9,
         "old_dppm": 179.18,
         "new_dppm": 175.57,
         "status": "CORRECTED_FROM_RAW",
-        "approved_on": "2026-12-16"
+        "previous_approval": {
+          "vol": 2249805,
+          "claim": 395,
+          "dppm": 175.57,
+          "approved_on": "2026-12-16"
+        }
       },
       {
         "key": "LCD|RA|COMMERCIAL|PRC",
@@ -31507,15 +31113,20 @@
         "key": "LCD|RA|COMMERCIAL|ROW",
         "month": "2026-09",
         "old_vol": 2809252,
-        "new_vol": 2809260,
-        "vol_diff": 8,
+        "new_vol": 2809245,
+        "vol_diff": -7,
         "old_claim": 414,
-        "new_claim": 415,
-        "claim_diff": 1,
+        "new_claim": 414,
+        "claim_diff": 0,
         "old_dppm": 147.37,
-        "new_dppm": 147.73,
+        "new_dppm": 147.37,
         "status": "CORRECTED_FROM_RAW",
-        "approved_on": "2026-12-16"
+        "previous_approval": {
+          "vol": 2809260,
+          "claim": 415,
+          "dppm": 147.73,
+          "approved_on": "2026-12-16"
+        }
       },
       {
         "key": "LCD|RA|SMB|PRC",
@@ -31568,15 +31179,20 @@
         "key": "MIX|RA",
         "month": "2026-09",
         "old_vol": 10300241,
-        "new_vol": 9831177,
-        "vol_diff": -469064,
+        "new_vol": 9831161,
+        "vol_diff": -469080,
         "old_claim": 1605,
-        "new_claim": 1590,
-        "claim_diff": -15,
+        "new_claim": 1588,
+        "claim_diff": -17,
         "old_dppm": 155.82,
-        "new_dppm": 161.73,
+        "new_dppm": 161.53,
         "status": "CORRECTED_FROM_RAW",
-        "approved_on": "2026-12-16"
+        "previous_approval": {
+          "vol": 9831177,
+          "claim": 1590,
+          "dppm": 161.73,
+          "approved_on": "2026-12-16"
+        }
       },
       {
         "key": "LTPS_MIX|IFIR",
@@ -31601,15 +31217,20 @@
         "key": "LTPS_MIX|RA",
         "month": "2026-09",
         "old_vol": 4824681,
-        "new_vol": 4651710,
-        "vol_diff": -172971,
+        "new_vol": 4651694,
+        "vol_diff": -172987,
         "old_claim": 841,
-        "new_claim": 826,
-        "claim_diff": -15,
+        "new_claim": 824,
+        "claim_diff": -17,
         "old_dppm": 174.31,
-        "new_dppm": 177.57,
+        "new_dppm": 177.14,
         "status": "CORRECTED_FROM_RAW",
-        "approved_on": "2026-12-16"
+        "previous_approval": {
+          "vol": 4651710,
+          "claim": 826,
+          "dppm": 177.57,
+          "approved_on": "2026-12-16"
+        }
       },
       {
         "key": "a-Si_MIX|IFIR",
@@ -31734,11 +31355,11 @@
         },
         "old_vol": 482563.0,
         "old_claim": 189.0,
-        "vol": 473213,
-        "claim": 193,
-        "dppm": 407.85,
-        "tech_vol": 473213,
-        "tech_claim": 193
+        "vol": 473203,
+        "claim": 189,
+        "dppm": 399.41,
+        "tech_vol": 473203,
+        "tech_claim": 189
       },
       {
         "metric": "IFIR",
@@ -31749,11 +31370,11 @@
         },
         "old_vol": 423631.0,
         "old_claim": 173.0,
-        "vol": 418168,
-        "claim": 184,
-        "dppm": 440.01,
-        "tech_vol": 418168,
-        "tech_claim": 184
+        "vol": 418162,
+        "claim": 174,
+        "dppm": 416.11,
+        "tech_vol": 418162,
+        "tech_claim": 174
       },
       {
         "metric": "IFIR",
@@ -31764,11 +31385,11 @@
         },
         "old_vol": 711070.0,
         "old_claim": 239.0,
-        "vol": 626762,
-        "claim": 247,
-        "dppm": 394.09,
-        "tech_vol": 626762,
-        "tech_claim": 247
+        "vol": 626748,
+        "claim": 238,
+        "dppm": 379.74,
+        "tech_vol": 626748,
+        "tech_claim": 238
       },
       {
         "metric": "IFIR",
@@ -31824,11 +31445,11 @@
         },
         "old_vol": 9346186.0,
         "old_claim": 1203.0,
-        "vol": 9135859,
-        "claim": 1229,
-        "dppm": 134.52,
-        "tech_vol": 9135859,
-        "tech_claim": 1229
+        "vol": 9135205,
+        "claim": 1196,
+        "dppm": 130.92,
+        "tech_vol": 9135205,
+        "tech_claim": 1196
       },
       {
         "metric": "RA",
@@ -31839,11 +31460,11 @@
         },
         "old_vol": 9373655.0,
         "old_claim": 1099.0,
-        "vol": 9257511,
-        "claim": 1117,
-        "dppm": 120.66,
-        "tech_vol": 9257511,
-        "tech_claim": 1117
+        "vol": 9256886,
+        "claim": 1082,
+        "dppm": 116.89,
+        "tech_vol": 9256886,
+        "tech_claim": 1082
       },
       {
         "metric": "RA",
@@ -31854,11 +31475,11 @@
         },
         "old_vol": 9739436.0,
         "old_claim": 1197.0,
-        "vol": 9722198,
-        "claim": 1225,
-        "dppm": 126.0,
-        "tech_vol": 9722198,
-        "tech_claim": 1225
+        "vol": 9721611,
+        "claim": 1191,
+        "dppm": 122.51,
+        "tech_vol": 9721611,
+        "tech_claim": 1191
       },
       {
         "metric": "RA",
@@ -31869,11 +31490,11 @@
         },
         "old_vol": 9521909.0,
         "old_claim": 1578.0,
-        "vol": 9566976,
-        "claim": 1581,
-        "dppm": 165.26,
-        "tech_vol": 9566976,
-        "tech_claim": 1581
+        "vol": 9566960,
+        "claim": 1576,
+        "dppm": 164.73,
+        "tech_vol": 9566960,
+        "tech_claim": 1576
       },
       {
         "metric": "RA",
@@ -31884,11 +31505,11 @@
         },
         "old_vol": 10034258.0,
         "old_claim": 1626.0,
-        "vol": 9653865,
-        "claim": 1617,
-        "dppm": 167.5,
-        "tech_vol": 9653865,
-        "tech_claim": 1617
+        "vol": 9653850,
+        "claim": 1613,
+        "dppm": 167.08,
+        "tech_vol": 9653850,
+        "tech_claim": 1613
       },
       {
         "metric": "RA",
@@ -31899,20 +31520,333 @@
         },
         "old_vol": 10300241.0,
         "old_claim": 1605.0,
-        "vol": 9831177.0,
-        "claim": 1590.0,
-        "dppm": 161.73,
-        "tech_vol": 9831177.0,
-        "tech_claim": 1590.0
+        "vol": 9831161.0,
+        "claim": 1588.0,
+        "dppm": 161.53,
+        "tech_vol": 9831161.0,
+        "tech_claim": 1588.0
+      }
+    ],
+    "market_exclusions": [
+      {
+        "metric": "RA",
+        "pn": "5D10S39795",
+        "tech": "TOUCH",
+        "part_desc": "DISPLAY LCD MODULE W 82RA LB+CSOT 2.5K",
+        "claim": 0,
+        "denom": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10S39798",
+        "tech": "PENDING",
+        "part_desc": "DISPLAY LCD Module  L 82SX  CSOT",
+        "claim": 0,
+        "denom": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10S40150",
+        "tech": "PENDING",
+        "part_desc": "DISPLAY LCD module L83HM CSOT TCON2",
+        "claim": 1,
+        "denom": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10V82423",
+        "tech": "PENDING",
+        "part_desc": "DISPLAY CSOT 16.0 WQXGA IPS AG",
+        "claim": 0,
+        "denom": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5D11C95884",
+        "tech": "PENDING",
+        "part_desc": "DISPLAY 15.64KIPS600100%HDR400NRFCC-CSOT",
+        "claim": 0,
+        "denom": 2
+      },
+      {
+        "metric": "RA",
+        "pn": "5M10V75661",
+        "tech": "PENDING",
+        "part_desc": "MECH_ASM 16\"WUXGA,AG,HYB,CSOT",
+        "claim": 0,
+        "denom": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11C41109",
+        "tech": "TOUCH",
+        "part_desc": "MECH_ASM 14\"WUXGA,AG,MIPI,CV,GY,LBO/CSOT",
+        "claim": 0,
+        "denom": 3
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11C53207",
+        "tech": "PENDING",
+        "part_desc": "MECH_ASM 14\"WUXGA,IR,BK,CSOT",
+        "claim": 0,
+        "denom": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11C53211",
+        "tech": "PENDING",
+        "part_desc": "MECH_ASM 14\"WUXGA,HD,BK,CSOT",
+        "claim": 0,
+        "denom": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11C53222",
+        "tech": "PENDING",
+        "part_desc": "MECH_ASM 14\"WQUXGA,IR,Woven,HDR,CSOT",
+        "claim": 0,
+        "denom": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H44088",
+        "tech": "PENDING",
+        "part_desc": "MECH_ASM 14\"WUXGA,Hybrid,BK,CSOT",
+        "claim": 0,
+        "denom": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H44096",
+        "tech": "PENDING",
+        "part_desc": "MECH_ASM 14\"WUXGA,FHD,RGB,BK,CSOT",
+        "claim": 0,
+        "denom": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H44117",
+        "tech": "PENDING",
+        "part_desc": "MECH_ASM 14\"WQUXGA,RGB+IR,CV,Wov,CSOT",
+        "claim": 0,
+        "denom": 2
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H95211",
+        "tech": "PENDING",
+        "part_desc": "MECH_ASM 13.3WUXGA,FHD,HybIR,GY,CSOT",
+        "claim": 0,
+        "denom": 2
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11L17673",
+        "tech": "TOUCH",
+        "part_desc": "MECH_ASM FRU12.2WU MT 50%NTSC Laibao+CSO",
+        "claim": 0,
+        "denom": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11P35312",
+        "tech": "TOUCH",
+        "part_desc": "MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT",
+        "claim": 1,
+        "denom": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11S29872",
+        "tech": "TOUCH",
+        "part_desc": "MECH_ASM FRU ASM TM 5MIR CSOT+Lab,Abby",
+        "claim": 0,
+        "denom": 0
       }
     ],
     "history_exclusions": [
+      {
+        "metric": "IFIR",
+        "pn": "5D10S40150",
+        "tech": "PENDING",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "IFIR",
+        "pn": "5D11C95951",
+        "tech": "PENDING",
+        "denom": 4,
+        "claim": 2
+      },
       {
         "metric": "IFIR",
         "pn": "5D11F52371",
         "tech": "UNCLASSIFIED",
         "denom": 2,
         "claim": 2
+      },
+      {
+        "metric": "IFIR",
+        "pn": "5M11N61052",
+        "tech": "PENDING",
+        "denom": 3,
+        "claim": 0
+      },
+      {
+        "metric": "IFIR",
+        "pn": "5M11N61079",
+        "tech": "PENDING",
+        "denom": 1,
+        "claim": 0
+      },
+      {
+        "metric": "IFIR",
+        "pn": "5M11P35312",
+        "tech": "TOUCH",
+        "denom": 5,
+        "claim": 0
+      },
+      {
+        "metric": "IFIR",
+        "pn": "5M11R91395",
+        "tech": "TOUCH",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "IFIR",
+        "pn": "5M11S29872",
+        "tech": "TOUCH",
+        "denom": 0,
+        "claim": 15
+      },
+      {
+        "metric": "IFIR",
+        "pn": "5M11S53577",
+        "tech": "PENDING",
+        "denom": 2,
+        "claim": 0
+      },
+      {
+        "metric": "IFIR",
+        "pn": "5M11S53580",
+        "tech": "TOUCH",
+        "denom": 2,
+        "claim": 1
+      },
+      {
+        "metric": "IFIR",
+        "pn": "5T51U36693",
+        "tech": "TOUCH",
+        "denom": 13,
+        "claim": 3
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10S39798",
+        "tech": "PENDING",
+        "denom": 2,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10S39895",
+        "tech": "TOUCH",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10S39979",
+        "tech": "TOUCH",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10S40055",
+        "tech": "PENDING",
+        "denom": 49,
+        "claim": 10
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10S40150",
+        "tech": "PENDING",
+        "denom": 1,
+        "claim": 6
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10S40168",
+        "tech": "TOUCH",
+        "denom": 0,
+        "claim": 4
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10V82415",
+        "tech": "PENDING",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10V82423",
+        "tech": "PENDING",
+        "denom": 2,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10V82429",
+        "tech": "PENDING",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5D10V82540",
+        "tech": "PENDING",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5D11C95781",
+        "tech": "PENDING",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5D11C95884",
+        "tech": "PENDING",
+        "denom": 73,
+        "claim": 12
+      },
+      {
+        "metric": "RA",
+        "pn": "5D11C95907",
+        "tech": "PENDING",
+        "denom": 9,
+        "claim": 3
+      },
+      {
+        "metric": "RA",
+        "pn": "5D11C95916",
+        "tech": "PENDING",
+        "denom": 3,
+        "claim": 2
+      },
+      {
+        "metric": "RA",
+        "pn": "5D11C95951",
+        "tech": "PENDING",
+        "denom": 13,
+        "claim": 0
       },
       {
         "metric": "RA",
@@ -31923,17 +31857,213 @@
       },
       {
         "metric": "RA",
+        "pn": "5D11P79762",
+        "tech": "PENDING",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5M10V75661",
+        "tech": "PENDING",
+        "denom": 5,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M10V75663",
+        "tech": "PENDING",
+        "denom": 7,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11B60020",
+        "tech": "TOUCH",
+        "denom": 54,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11C41109",
+        "tech": "TOUCH",
+        "denom": 23,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11C53207",
+        "tech": "PENDING",
+        "denom": 5,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11C53211",
+        "tech": "PENDING",
+        "denom": 5,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11C53222",
+        "tech": "PENDING",
+        "denom": 3,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H44088",
+        "tech": "PENDING",
+        "denom": 5,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H44096",
+        "tech": "PENDING",
+        "denom": 26,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
         "pn": "5M11H44112",
-        "tech": "UNCLASSIFIED",
+        "tech": "TOUCH",
         "denom": 16,
         "claim": 0
       },
       {
         "metric": "RA",
+        "pn": "5M11H44117",
+        "tech": "PENDING",
+        "denom": 77,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
         "pn": "5M11H62180",
-        "tech": "UNCLASSIFIED",
+        "tech": "PENDING",
         "denom": 0,
         "claim": 7
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H62194",
+        "tech": "PENDING",
+        "denom": 165,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H62200",
+        "tech": "PENDING",
+        "denom": 45,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H62536",
+        "tech": "PENDING",
+        "denom": 0,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H95211",
+        "tech": "PENDING",
+        "denom": 19,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11H95222",
+        "tech": "PENDING",
+        "denom": 3,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11L17673",
+        "tech": "TOUCH",
+        "denom": 58,
+        "claim": 3
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11L64810",
+        "tech": "PENDING",
+        "denom": 61,
+        "claim": 8
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11M05717",
+        "tech": "PENDING",
+        "denom": 12,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11N61052",
+        "tech": "PENDING",
+        "denom": 464,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11N61079",
+        "tech": "PENDING",
+        "denom": 17,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11P35310",
+        "tech": "TOUCH",
+        "denom": 22,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11P35312",
+        "tech": "TOUCH",
+        "denom": 340,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11Q32459",
+        "tech": "TOUCH",
+        "denom": 6,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11S29872",
+        "tech": "TOUCH",
+        "denom": 0,
+        "claim": 26
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11S53577",
+        "tech": "PENDING",
+        "denom": 21,
+        "claim": 0
+      },
+      {
+        "metric": "RA",
+        "pn": "5M11S53580",
+        "tech": "TOUCH",
+        "denom": 10,
+        "claim": 1
+      },
+      {
+        "metric": "RA",
+        "pn": "5T51U36693",
+        "tech": "TOUCH",
+        "denom": 292,
+        "claim": 25
       }
     ]
   }

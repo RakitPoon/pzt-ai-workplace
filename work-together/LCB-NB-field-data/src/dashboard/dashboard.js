@@ -72,34 +72,23 @@ function downloadCsv(name, headers, rows) {
 }
 
 // Overview
-function ribbon(index) {
-  const curves = Array.from({length: 29}, (_, i) => {
-    const t = i / 28, x = 86 + index * 15;
-    return `<path d="M${x + t * 135} 196 C${310 - 54 * t} ${121 + index * 12}, ${165 + index * 12 + 70 * t} ${110 - 130 * t}, 330 ${14 + t * 83}" opacity="${.07 + t * .32}"/>`;
-  });
-  return `<svg class="kpi-art" viewBox="0 0 310 170" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="white" stroke-width=".85">${curves.join("")}</svg>`;
-}
-
-function mixCard(metric, i) {
+function mixCard(metric) {
   const {kpi, target} = series[`MIX|${metric}`];
-  const mark = kpi.status === "PASS" ? icon("check") : "";
-  return `<article class="kpi ${i ? "purple" : "blue"}">
-    ${ribbon(i)}
-    <div class="kpi-top">LCD ${metric} · MIX<small>${mark}${statusMap[kpi.status][1]}</small></div>
+  return `<article class="kpi">
+    <div class="kpi-top">LCD ${metric} · MIX${statusTag(kpi.status)}</div>
     <div class="kpi-value">${fmtRate(kpi.fixed_dppm)}<span>DPPM</span></div>
     <div class="kpi-foot"><span>目标 <b>${fmtInt(target)}</b></span><span>年度累计 <b>${fmtRate(kpi.ytd_dppm)}</b></span></div>
   </article>`;
 }
 
-function passCard(metric, i) {
+function passCard(metric) {
   const pass = geo => sectors.filter(([seg, g]) => (!geo || geo === g) &&
     series[`LCD|${metric}|${seg}|${g}`].kpi.status === "PASS").length;
   const total = pass();
-  return `<article class="kpi ${i ? "coral" : "rose"}">
-    ${ribbon(i + 2)}
+  return `<article class="kpi">
     <div class="kpi-top">LCD ${metric} 分区达标<small>${Number((total / 6 * 100).toFixed(1))}%</small></div>
-    <div class="kpi-value">${total}<span class="fraction">/ 6</span><span>个分区</span></div>
-    <div class="kpi-foot">${regions.map(g => `<span>${g}　<b>${pass(g)} / 3</b></span>`).join("")}</div>
+    <div class="kpi-value">${total}<span class="fraction">/ 6</span></div>
+    <div class="kpi-foot">${regions.map(g => `<span>${g} <b>${pass(g)} / 3</b></span>`).join("")}</div>
   </article>`;
 }
 
@@ -108,26 +97,46 @@ const alerts = Object.entries(series)
   .map(([key, s]) => ({key, ...s, delta: s.kpi.fixed_dppm - s.target}));
 let descending = true;
 
+// Medium screens keep a single detail strip so the seven alert rows stay comparable.
+function previewAlert(row) {
+  if (!row || row.classList.contains("preview")) return;
+  $("alerts").querySelector(".preview")?.classList.remove("preview");
+  row.classList.add("preview");
+  const top = drill.top_offenders[row.dataset.key][0];
+  $("alertDetail").innerHTML = `<b>${esc(top?.csot_model || "—")}</b><span>料号　${esc(top?.pn || "—")}</span>
+    <span>主要影响机型　${esc(top?.model || "—")}</span><span>机型索赔数　${fmtInt(top?.claim)}</span>`;
+}
+
+function sortAlerts(event) {
+  descending = !descending;
+  renderAlerts();
+  $(event.currentTarget.id).focus({preventScroll: true});
+}
+
 function renderAlerts() {
   const count = alerts.length;
   $("alertCount").textContent = `${count} 项`;
   $("alertCount").className = "tag " + (count ? "bad" : "good");
+  $("alertDetail").hidden = $("sortMobile").hidden = !count;
   if (!count) {
     $("alerts").innerHTML = '<div class="empty">本期没有超标分区</div>';
     return;
   }
   const periods = new Set(alerts.map(a => fixedMonth(a.metric, a.key.split("|")[3])));
   const samePeriod = periods.size === 1;
-  $("alertSummary").textContent = (samePeriod ? `定稿月 ${[...periods][0]}　·　` : "") + "单位 DPPM";
+  const kinds = new Set(alerts.map(a => a.metric));
+  const sameMetric = kinds.size === 1;
+  $("alertSummary").textContent = [sameMetric && alerts[0].metric,
+    samePeriod && `定稿月 ${[...periods][0]}`, "DPPM"].filter(Boolean).join("　·　");
   const max = Math.max(...alerts.map(a => a.delta));
   alerts.sort((a, b) => descending ? b.delta - a.delta : a.delta - b.delta);
   const rows = alerts.map(({key, metric, kpi, target, delta}) => {
     const [tech, , seg, geo] = key.split("|");
     const top = drill.top_offenders[key][0];
     return `<tr data-key="${key}">
-      <td class="scope"><span class="tag metric">${metric}</span><b>${tech}</b>
-        <span>${business[seg]}<span class="region">${geo}</span></span>
+      <td class="scope">${sameMetric ? "" : `<b>${metric}</b>　`}${tech}
         ${samePeriod ? "" : `<small>${esc(fixedMonth(metric, geo))}</small>`}</td>
+      <td class="area left">${business[seg]}<span class="region">${geo}</span></td>
       <td class="actual" data-label="实绩">${fmtRate(kpi.fixed_dppm)}</td>
       <td class="target" data-label="目标">${fmtInt(target)}</td>
       <td class="delta" data-label="超出目标"><div class="excess"><span class="num-bad">+${fmtRate(delta)}</span>
@@ -140,16 +149,22 @@ function renderAlerts() {
   });
   const sort = `<button id="sortDelta" aria-label="按超出目标的差值排序">超出目标${icon("down")}</button>`;
   $("alerts").innerHTML = table("当月超标预警",
-    ["指标 / 技术 / 业务分区", "实绩", "目标", sort, ":华星机种", ":料号 PN", ":主要影响机型", "机型索赔数", ""],
+    [sameMetric ? "技术" : "指标 / 技术", ":业务分区", "实绩", "目标", sort, ":华星机种", ":料号 PN", ":主要影响机型", "机型索赔数", "趋势"],
     rows, "", "alert-table");
   const button = $("sortDelta");
   button.closest("th").setAttribute("aria-sort", descending ? "descending" : "ascending");
-  button.querySelector("svg").classList.toggle("up", !descending);
-  button.onclick = () => {
-    descending = !descending;
-    renderAlerts();
-    $("sortDelta").focus({preventScroll: true});
-  };
+  for (const control of [button, $("sortMobile")]) {
+    control.querySelector("svg").classList.toggle("up", !descending);
+    control.setAttribute("aria-label", `按超出目标的差值${descending ? "升" : "降"}序排列`);
+    control.onclick = sortAlerts;
+  }
+  previewAlert($("alerts").querySelector("tbody tr"));
+}
+
+for (const event of ["pointerover", "focusin"]) {
+  $("alerts").addEventListener(event, e => {
+    if ($("alertDetail").offsetHeight) previewAlert(e.target.closest("tr[data-key]"));
+  });
 }
 
 function renderMatrix(tech) {
@@ -187,7 +202,7 @@ function renderOverview() {
     return `<span><b>${m} 定稿</b>${esc(dates)}</span>`;
   }).join("");
   $("kpiRow").innerHTML = metrics.map(mixCard).join("") + metrics.map(passCard).join("");
-  $("mixLegend").innerHTML = trendLegend("出货量 / MM");
+  $("mixLegend").innerHTML = trendLegend("出货量 / MM", metrics.map(m => series[`MIX|${m}`]));
   renderAlerts();
   renderMixCharts();
   renderMatrix("LCD");
@@ -290,8 +305,9 @@ function renderTrends() {
   markSwitch("trendTechSwitch", "tech", tech);
   markSwitch("trendMetricSwitch", "metric", metric);
   $("trendScope").textContent = `${tech} · ${metric} 月度趋势`;
-  $("trendLegend").innerHTML = trendLegend(volumeUnit(metric));
-  $("trendGrid").innerHTML = trendKeys().map(key => {
+  const keys = trendKeys();
+  $("trendLegend").innerHTML = trendLegend(volumeUnit(metric), keys.map(key => series[key]));
+  $("trendGrid").innerHTML = keys.map(key => {
     const [, , seg, geo] = key.split("|");
     const {kpi} = series[key];
     return `<article class="panel chart-card" data-key="${key}">
@@ -560,6 +576,10 @@ document.querySelector("main").addEventListener("click", e => {
     return;
   }
   const row = e.target.closest("tr[data-key]");
+  if (row?.closest("#alerts") && $("alertDetail").offsetHeight && !e.target.closest(".jump")) {
+    previewAlert(row);
+    return;
+  }
   if (row && (e.target.closest(".jump") || !window.getSelection().toString())) navigate("trends", row.dataset.key);
 });
 wireSwitch("matrixTechSwitch", "tech", renderMatrix);

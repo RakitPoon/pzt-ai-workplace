@@ -118,8 +118,8 @@ def build_html(root_dir: Path, report_month: Optional[str] = None) -> Path:
     def asset(name: str) -> str:
         return (ASSETS / name).read_text(encoding="utf-8")
 
-    font = base64.b64encode((ASSETS / "dm-sans-latin.woff2").read_bytes()).decode("ascii")
-    styles = asset("dashboard.css").replace("__DM_SANS__", font)
+    font = base64.b64encode((ASSETS / "ibm-plex-sans-latin.woff2").read_bytes()).decode("ascii")
+    styles = asset("dashboard.css").replace("__IBM_PLEX_SANS__", font)
     # Keep the license readable in every copy of the standalone document.
     styles = f'/*\n{asset("OFL.txt")}\n*/\n{styles}'
     # Escape every '<' (including HTML comments and script end tags) before embedding.

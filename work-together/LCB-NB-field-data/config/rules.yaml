@@ -40,8 +40,15 @@ tech_classification:
   model_overrides:
     SD10Q67046: MNE007JA1-1
 
-  # 技术特例优先于编码，可选 LTPS / a-Si / Oxide / OLED / IJP OLED / EXCLUDE
-  pn_overrides: {}
+  # 料号特例优先于型号编码和旧料号兜底。TOUCH 为已确认贴合产品，排除在面板统计之外。
+  pn_overrides:
+    "5T51U36693": TOUCH  # TOUCHPANEL FRU SLC CSO 140FT211DF OCA
+    "5D10S40168": TOUCH  # DISPLAY LCD MODULE W 21SG Lab+CSOT
+
+  # 独立的莱宝标识（Lab / Laibao / LB / LBO），或 Touch + FRU（含 5D 备件）均为贴合产品。不要把 LAB 匹配到 LABEL。
+  touch_vendor_pattern: '(?<![A-Z0-9])(?:LAB|LBO?|LAI[\s-]*BAO)(?![A-Z0-9])|莱宝'
+  # 这些前缀没有明确型号或面板技术时标为 PENDING，不进入旧料号 LTPS 兜底。
+  require_product_prefixes: ["5"]
 
   # 标准 CSOT 型号第 8 位字母（(?:MN|PN)[A-Z0-9]{4}[A-Z]([A-Z])\d）映射
   code_letter_map:

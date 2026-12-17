@@ -1,4 +1,5 @@
 """Dashboard-only tests using the processed 202611 snapshot, with no ETL or workbook access."""
+import base64
 import contextlib
 import copy
 import io
@@ -41,7 +42,9 @@ class Dashboard(unittest.TestCase):
     def test_standalone_artifact(self):
         output = ROOT / "output/LCB_NB_Field_Data_Monitor_202611.html"
         self.assertEqual(self.html, output.read_text(encoding="utf-8"))
-        self.assertIn("data:font/woff2;base64,", self.html)
+        font = (build_html.ASSETS / "ibm-plex-sans-latin.woff2").read_bytes()
+        self.assertIn("data:font/woff2;base64," + base64.b64encode(font).decode("ascii"), self.html)
+        self.assertIn("IBM Corp.", self.html)
         self.assertIn("SIL OPEN FONT LICENSE", self.html)
         self.assertNotRegex(self.html, r'(?i)<(?:script|link|img)\b[^>]*(?:src|href)=|@import\s')
         self.assertNotRegex(self.html, r"__[A-Z_]+__")

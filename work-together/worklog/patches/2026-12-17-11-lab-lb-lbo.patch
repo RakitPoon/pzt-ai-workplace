@@ -1,0 +1,557 @@
+# 2026-12-17-11 lab-lb-lbo incremental patch (baseline: 10-current-uncommitted)
+diff --git a/work-together/LCB-NB-field-data/Q6_model_todo.md b/work-together/LCB-NB-field-data/Q6_model_todo.md
+index 1751037..a9b2a04 100644
+--- a/work-together/LCB-NB-field-data/Q6_model_todo.md
++++ b/work-together/LCB-NB-field-data/Q6_model_todo.md
+@@ -2,7 +2,7 @@
+ 
+ ## 202611 本期待办
+ 
+-只按主项目 `rawdata/` 下的 202611 IFIR、RA 两份 CSV 筛选，共 162 个不同 PN。**本期需要补全华星型号的 NB 料号有 27 个**。可按编号或 PN 分批回复，例如「01 确认」或「PN = 完整型号」。
++只按主项目 `rawdata/` 下的 202611 IFIR、RA 两份 CSV 筛选，共 162 个不同 PN。**本期原 27 个待办中 5 个已确认 Touch 排除，现需补全型号的 NB 料号 22 个**。可按编号或 PN 分批回复，例如「01 确认」或「PN = 完整型号」。
+ 
+ - [x] `SD10Q67046` → `MNE007JA1-1`。用户已确认，已按 LTPS、14.0 英寸、WUXGA 归入型号统计。
+ - [x] 2026-12-17 确认历史编号 21、25 为 Touch 贴合产品。两颗均按 PN 排除，不计入 LTPS 或 LCD，无需补面板型号。
+@@ -10,18 +10,20 @@
+ | 本期任务 | 清单编号 | 数量 |
+ | --- | --- | ---: |
+ | 补主料型号 | 01–07 | 7 |
+-| 补 FRU 备件型号 | 10–14 | 5 |
+-| 补 MECH_ASM 总成对应的面板型号 | 26–40 | 15 |
++| 补 FRU 备件型号 | 10–14 | 4 |
++| 补 MECH_ASM 总成对应的面板型号 | 26–40 | 11 |
+ | 另核版本尾码 | 58–59 | 2 |
+ | Chromebook 备查，不计入 NB | 63–64 | 2 |
+ 
++编号 12、29、37、38、39 已按 Touch 排除，无需求型号；剩余 7 + 4 + 11 = 22 个补型号任务。
++
+ 其余编号仅保留先前记录，本轮暂缓。下方沿用原编号，来源为“本期”或“两期”的行属于 202611。旧表候选仅供人工核实，未用于本期计算。
+ 
+ ## 原清单及编号说明
+ 
+-原清单共 55 个待补型号的 NB 料号，其中主料 7 个、FRU 18 个、总成 30 个。本期出现 27 个，另 28 个只在历史出现。排除编号 21、25 后，剩余 53 个暂归 LTPS，尚未并入具体型号。本期 27 个待办不变。
++原清单共 55 个待补型号的 NB 料号，其中主料 7 个、FRU 18 个、总成 30 个。本期出现 27 个，另 28 个只在历史出现。按 2026-12-17 规则复核：14 个为 Touch 贴合产品（已排除，不补型号），31 个为 5 开头 PENDING，10 个按旧料号规则暂归 LTPS；后两类共 41 个尚未并入具体型号。
+ 
+-另列 2 个待查供应商、5 个缺版本尾码、2 个仅用于 Chromebook 的料号。已标明 HKC 的 `5D11F52371` 不在此清单中。
++另列 2 个原待查供应商（56 已按 Lab 标识排除，57 仍待查）、5 个缺版本尾码、2 个仅用于 Chromebook 的料号。已标明 HKC 的 `5D11F52371` 不在此清单中。
+ 
+ “本期”对应 202611 原始导出，“历史”对应 Y26 定稿明细，“两期”表示两处均有。候选来自工作区 IFIR 目录的 `PN.xlsx`、`PN对应.xlsx`，按 PN 精确匹配。横线表示未找到完整候选。旧表信息未写入正式规则。
+ 
+@@ -49,14 +51,14 @@
+ | 09 | `5D11P79762` | 历史 | `DISPLAY CSOT 13.3 WUXGA AG` | `MND307QS3-1` | 待核 |
+ | 10 | `5D10V82423` | 两期 | `DISPLAY CSOT 16.0 WQXGA IPS AG` | `MNG007DA1-C` | 待核 |
+ | 11 | `5D11C95884` | 两期 | `DISPLAY 15.64KIPS600100%HDR400NRFCC-CSOT` | `MNF601EA1-1` | 待核 |
+-| 12 | `5D10S39795` | 本期 | `DISPLAY LCD MODULE W 82RA LB+CSOT 2.5K` | — | 待核 |
++| 12 | `5D10S39795` | 本期 | `DISPLAY LCD MODULE W 82RA LB+CSOT 2.5K` | — | 已按 Touch 排除 |
+ | 13 | `5D10S39798` | 两期 | `DISPLAY LCD Module  L 82SX  CSOT` | — | 待核 |
+ | 14 | `5D10S40150` | 两期 | `DISPLAY LCD module L83HM CSOT TCON2` | — | 待核 |
+ | 15 | `5D10V82415` | 历史 | `DISPLAY CSOT 13.3 WUXGA AG` | `MND307JA1-2` | 待核 |
+ | 16 | `5D10V82429` | 历史 | `DISPLAY CSOT 15.6 UHD IPS AG` | `MNF601EA1-8` | 待核 |
+ | 17 | `5D11C95781` | 历史 | `DISPLAY FRU CSOT 14.0 UHD IPS 2.4t` | `MNE001EA1-5` | 待核 |
+-| 18 | `5D10S39895` | 历史 | `DISPLAY LCDMODULEL82TL T LB+CSOT &GULE` | — | 待核 |
+-| 19 | `5D10S39979` | 历史 | `DISPLAY LCD module L83BY touch CSO` | — | 待核 |
++| 18 | `5D10S39895` | 历史 | `DISPLAY LCDMODULEL82TL T LB+CSOT &GULE` | — | 已按 Touch 排除 |
++| 19 | `5D10S39979` | 历史 | `DISPLAY LCD module L83BY touch CSO` | — | 已按 Touch 排除 |
+ | 20 | `5D10S40055` | 历史 | `DISPLAY LCD Module CSO 8.8 WT 83E1` | — | 待核 |
+ | 21 | `5D10S40168` | 历史 | `DISPLAY LCD MODULE W 21SG Lab+CSOT` | — | 已确认 Touch，排除 |
+ | 22 | `5D10V82540` | 历史 | `DISPLAY CSOT 14.0 WUXGA AG` | — | 待核 |
+@@ -73,7 +75,7 @@
+ | 26 | `SM10U60249` | 两期 | `MECH_ASM 2K_CSOT_IR&HD_HPD_Black` | `MND007ZA1-2` | 待核 |
+ | 27 | `SM10Y98204` | 两期 | `MECH_ASM WUXGA IR HPD BK CSOT` | `MNE007JA1-1` | 待核 |
+ | 28 | `5M10V75661` | 两期 | `MECH_ASM 16"WUXGA,AG,HYB,CSOT` | — | 待核 |
+-| 29 | `5M11C41109` | 两期 | `MECH_ASM 14"WUXGA,AG,MIPI,CV,GY,LBO/CSOT` | — | 待核 |
++| 29 | `5M11C41109` | 两期 | `MECH_ASM 14"WUXGA,AG,MIPI,CV,GY,LBO/CSOT` | — | 已按 Touch 排除 |
+ | 30 | `5M11C53207` | 两期 | `MECH_ASM 14"WUXGA,IR,BK,CSOT` | — | 待核 |
+ | 31 | `5M11C53211` | 两期 | `MECH_ASM 14"WUXGA,HD,BK,CSOT` | — | 待核 |
+ | 32 | `5M11C53222` | 两期 | `MECH_ASM 14"WQUXGA,IR,Woven,HDR,CSOT` | — | 待核 |
+@@ -81,12 +83,12 @@
+ | 34 | `5M11H44096` | 两期 | `MECH_ASM 14"WUXGA,FHD,RGB,BK,CSOT` | — | 待核 |
+ | 35 | `5M11H44117` | 两期 | `MECH_ASM 14"WQUXGA,RGB+IR,CV,Wov,CSOT` | — | 待核 |
+ | 36 | `5M11H95211` | 两期 | `MECH_ASM 13.3WUXGA,FHD,HybIR,GY,CSOT` | — | 待核 |
+-| 37 | `5M11L17673` | 两期 | `MECH_ASM FRU12.2WU MT 50%NTSC Laibao+CSO` | — | 待核 |
+-| 38 | `5M11P35312` | 两期 | `MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT` | — | 待核 |
+-| 39 | `5M11S29872` | 两期 | `MECH_ASM FRU ASM TM 5MIR CSOT+Lab,Abby` | — | 待核 |
++| 37 | `5M11L17673` | 两期 | `MECH_ASM FRU12.2WU MT 50%NTSC Laibao+CSO` | — | 已按 Touch 排除 |
++| 38 | `5M11P35312` | 两期 | `MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT` | — | 已按 Touch 排除 |
++| 39 | `5M11S29872` | 两期 | `MECH_ASM FRU ASM TM 5MIR CSOT+Lab,Abby` | — | 已按 Touch 排除 |
+ | 40 | `SM11L30552` | 两期 | `MECH_ASM 13.0"2160x1350AGIRHybMICBK,CSOT` | — | 待核 |
+ | 41 | `5M10V75663` | 历史 | `MECH_ASM 16"WUXGA,AR,TP,HYB,MUT/CSOT` | — | 待核 |
+-| 42 | `5M11B60020` | 历史 | `MECH_ASM 14"WQUXGA,AR,IR,GY,LBO/CSOT` | — | 待核 |
++| 42 | `5M11B60020` | 历史 | `MECH_ASM 14"WQUXGA,AR,IR,GY,LBO/CSOT` | — | 已按 Touch 排除 |
+ | 43 | `5M11H62194` | 历史 | `MECH_ASM 14WUXGA AG MT FHDIR MC LAI/CSOT` | — | 待核 |
+ | 44 | `5M11H62200` | 历史 | `MECH_ASM 14 WUXGA AG MT FHD MC LAI/CSOT` | — | 待核 |
+ | 45 | `5M11H62536` | 历史 | `MECH_ASM 14"WUXGA 400n,FHDHybrid,BK CSOT` | — | 待核 |
+@@ -95,19 +97,19 @@
+ | 48 | `5M11M05717` | 历史 | `MECH_ASM 16,WUXGA,TCH,HybIR,Mutto/CSOT` | — | 待核 |
+ | 49 | `5M11N61052` | 历史 | `MECH_ASM WUXGA_FHD IR_BK_CSOT` | — | 待核 |
+ | 50 | `5M11N61079` | 历史 | `MECH_ASM WUXGA_AR_TCH_FHD IR_CSOT+Mt` | — | 待核 |
+-| 51 | `5M11P35310` | 历史 | `MECH_ASM 14.0WUXGA,AR MT LP,FHD,Lbo+CSOT` | — | 待核 |
+-| 52 | `5M11Q32459` | 历史 | `MECH_ASM 14.0WUXGA,AR,FHD,Lbo+CSOT,WL/WL` | — | 待核 |
+-| 53 | `5M11R91395` | 历史 | `MECH_ASM ASM Touch module 12.2" Lab+CSOT` | — | 待核 |
++| 51 | `5M11P35310` | 历史 | `MECH_ASM 14.0WUXGA,AR MT LP,FHD,Lbo+CSOT` | — | 已按 Touch 排除 |
++| 52 | `5M11Q32459` | 历史 | `MECH_ASM 14.0WUXGA,AR,FHD,Lbo+CSOT,WL/WL` | — | 已按 Touch 排除 |
++| 53 | `5M11R91395` | 历史 | `MECH_ASM ASM Touch module 12.2" Lab+CSOT` | — | 已按 Touch 排除 |
+ | 54 | `5M11S53577` | 历史 | `MECH_ASM ARAS 400N TS 5MP IR BK-CSOT+MT` | — | 待核 |
+-| 55 | `5M11S53580` | 历史 | `MECH_ASM AG 400N TS 5MP IR BK-CSOT+LB` | — | 待核 |
++| 55 | `5M11S53580` | 历史 | `MECH_ASM AG 400N TS 5MP IR BK-CSOT+LB` | — | 已按 Touch 排除 |
+ 
+-## 先核实供应商（2）
++## 原待查供应商（2）
+ 
+-描述没有明确的华星标识，暂不计入 NB 技术汇总。请先核实厂商，属于华星再补型号。
++编号 56 已按 Lab（莱宝）标识归 Touch 排除；编号 57 仍待核实厂商，属于华星再补型号。
+ 
+ | 编号 | PN | 来源 | 原始描述 | 旧表候选 | 状态 |
+ | --- | --- | --- | --- | --- | --- |
+-| 56 | `5M11H44112` | 历史 | `MECH_ASM 14"WQUXGA,TCH,RGBIR,CV,Wv,Lb+CS` | — | 待核 |
++| 56 | `5M11H44112` | 历史 | `MECH_ASM 14"WQUXGA,TCH,RGBIR,CV,Wv,Lb+CS` | — | 已按 Touch 排除 |
+ | 57 | `5M11H62180` | 历史 | `MECH_ASM ASM YG 1W 2.0T IR BK L13 CST+ M` | — | 待核 |
+ 
+ ## 仅缺版本尾码（5）
+@@ -134,3 +136,4 @@
+ ## 更新记录
+ 
+ - 2026-12-16 建立清单。后续按用户回复逐项登记确认日期、型号及必要的适用范围，保留原编号。已确认的一对一型号写入 `config/rules.yaml` 的 `model_overrides`，再刷新映射与报表。
++- 2026-12-17 确认 Lab / Laibao / LB / LBO 均属莱宝 Touch；更新编号 12、18、19、29、37、38、39、42、51、52、53、55、56 状态、本期任务计数和原清单分类统计。
+diff --git a/work-together/LCB-NB-field-data/SPEC.md b/work-together/LCB-NB-field-data/SPEC.md
+index 4726f0c..f971eac 100644
+--- a/work-together/LCB-NB-field-data/SPEC.md
++++ b/work-together/LCB-NB-field-data/SPEC.md
+@@ -30,15 +30,16 @@
+ 
+ 2. **`CSOT` 面板型号技术识别规则**（配置在 `config/rules.yaml`，优先级从高到低）：
+    1. `model_overrides[PN]` 补充已确认的完整型号，保留原始描述。技术特例 `pn_overrides[PN]` 优先于编码规则。本期和历史共用识别逻辑。
+-      - 2026-12-17 确认 `5T51U36693` 和 `5D10S40168` 为贴合产品，按料号精确标为 `TOUCH`。即使描述中出现 LCD、CSO、CSOT 或面板型号，仍按此特例处理。其他料号不按相似描述推定。
+-      - `TOUCH` 不属于面板技术。IFIR 同时排除索赔和出货量，RA 同时排除索赔和 MM。LTPS、LCD、MIX、累计、同比及面板明细均沿用该范围。历史源行保留，可通过 `quality_guard.history_exclusions` 核查。
++      - 2026-12-17 确认 `5T51U36693` 和 `5D10S40168` 为贴合产品，按料号精确标为 `TOUCH`。即使描述中出现 LCD、CSO、CSOT 或面板型号，仍按此特例处理。
++      - 同时将描述为 Touch 的 FRU 备件（排除 `NON-TOUCH`）以及含独立 `Lab` / `Laibao` / `LB` / `LBO` / `莱宝` 标识的料号标为 `TOUCH`；避免把 `LABEL` 等词误判为莱宝。
++      - `TOUCH` 与 `PENDING` 均不属于面板技术。IFIR 同时排除索赔和出货量，RA 同时排除索赔和 MM；LTPS、LCD、MIX、累计、同比及面板明细均沿用该范围。报告月排除量记于 `quality_guard.market_exclusions`，历史源行保留并记于 `quality_guard.history_exclusions`。
+    2. **喷墨 OLED**。标准型号第 8 位（第二个字母）为 `Z` 时归入 `IJP OLED`，优先于通用 OLED 关键词。`SD11V24541` 的型号 `MNG001DZ1-1` 第 7 位为 `D`（WQXGA），第 8 位为 `Z`（IJP OLED）。
+    3. **OLED**。其余 WP 前缀或描述含 OLED 的面板归入 `OLED`，例如 `WPE009Z21-1`。
+    4. **其余标准型号**。按第 8 位判定技术。
+       - `X` → `Oxide`（金属氧化物，如 `MNE007DX1-1`、`MNF601BX1-1`、`MNE007QX2-2`）
+       - `S` / `T` → `a-Si`（非晶硅，如 `MNE007QS3-3`、`MNG007QT1-2`、`MNF601BS1-1`）
+       - `A` / `B` → `LTPS`（低温多晶硅，如 `MNG007DA6-2`、`MNE007JA1-3`、`MNF601BA1-4`、`MNE007QB1-1`、`PN8807DB1-1`）
+-   5. 无型号但明确包含 `CSOT` 或 `CSO` 的旧料号暂按 `LTPS` 统计，型号留空。其余未识别项（例如 `5D11F52371` 的 HKC 备件）列为 `UNCLASSIFIED`，供审计查阅，不计入正式技术与 LCD 汇总。
++   5. 无型号料号：以 `5` 开头且未匹配到标准 CSOT 型号、描述中也无明确 `LTPS` / `OLED` / `a-Si` / `Oxide` 技术标识的，归 `PENDING`，不进入旧料号 LTPS 兜底；其余明确包含 `CSOT` 或 `CSO` 的旧料号暂按 `LTPS` 统计，型号留空；其他未识别项（例如 `5D11F52371` 的 HKC 备件）列为 `UNCLASSIFIED`。`PENDING`、`TOUCH`、`UNCLASSIFIED` 均不计入正式技术与 LCD 汇总。
+ 
+ 3. **面板分辨率与分组**（第 7 位，Q1 与 Q2 为暂行规则）
+    1. **标准 `MN`/`PN`/`WP` 编码 `字母1` 映射**（匹配正则 `(?:MN|PN|WP)[A-Z0-9]{4}([A-Z])[A-Z0-9]\d`）：
+@@ -123,6 +124,7 @@
+     "resolution_conflicts": [ { "pn": "...", "csot_model": "...", "tech": "...", "resolution": "...", "conflict": "code:D->WQXGA vs desc:WQHD", "match_source": "AUTO_CODE", "part_desc": "...", "metrics": ["RA"] } ],
+     "excel_audit_diffs": [ { "key": "MIX|IFIR", "month": "2026-06", "old_vol": 786808, "new_vol": 699969, "vol_diff": -86839, "old_claim": 300, "new_claim": 299, "claim_diff": -1, "old_dppm": 381.29, "new_dppm": 427.16, "status": "CORRECTED_FROM_RAW", "previous_approval": { "vol": 698806, "claim": 297, "dppm": 425.01, "approved_on": "2026-12-16" } } ],
+     "monthly_balance": [ { "metric": "IFIR", "month": "2026-06", "sources": { "PRC": "202610", "ROW": "202611" }, "old_vol": 786808, "old_claim": 300, "vol": 699969, "claim": 299, "dppm": 427.16, "tech_vol": 699969, "tech_claim": 299 } ],
++    "market_exclusions": [ { "metric": "RA", "pn": "5D10S39795", "tech": "TOUCH", "part_desc": "...", "claim": 0, "denom": 0 } ],
+     "history_exclusions": [ { "metric": "IFIR", "pn": "5D11F52371", "tech": "UNCLASSIFIED", "denom": 2, "claim": 2 } ]
+   }
+ }
+@@ -137,6 +139,7 @@
+   - `claim` / `denom` 为该型号全部料号合计；`main_claim` / `fru_claim` 按 `pn_type` 拆分，`MECH_ASM` 计入 `claim` 但不计入这两项。
+   - `csot_family` / `resolution` / `resolution_group` / `size_inch` 取该型号下料号中出现最多的非空值；`pns` 升序；排序为 `claim` 降序 → `denom` 降序 → `csot_model` 升序（保证重跑稳定）。
+ - **`quality_guard.resolution_conflicts`**：来自映射表 `Resolution_Conflict`（型号编码推导分辨率与 `Part_Desc` 明文不一致），覆盖本次 rawdata 中出现的全部料号（含 `CHROMEBOOK`），`metrics` 标注该料号出现在 `IFIR` / `RA` 哪一侧。
++- **`quality_guard.market_exclusions`**：报告月 NB 数据中 `Tech` 为 `TOUCH` 或 `PENDING` 的分组排除量；`history_exclusions` 记录历史对应项。两者均不进入技术、LCD、MIX、YTD 和同比。
+ - **确定性排序（并列兜底）**：`top_model` / `top_plant` / `top_offenders` / `plant_geo` / `zero_denom_claims` 的 pandas 排序一律使用 `kind="stable"`，并列项固定按分组键（机型 / 系列 / 工厂 / 料号）名称升序兜底；`ifir_pn` / `ra_pn` 行序与 `low_volume_alerts` 使用 Python 稳定排序，输入顺序来自已排序的分组结果。连续多次运行产出的 JSON 除 `meta.generated_at` 外完全一致（`2026-12-16-06` 实测连续 5 次）。
+ 
+ ### 3.2 已采纳的台账修正
+@@ -151,7 +154,7 @@
+ 
+ - 月报通过 `config/rules.yaml` 中的 `history_csv` 读取仓库内按料号、描述、业务单元和地区保留的定稿数量。历史源有变时执行 `python src/build_history.py --archive ../IFIR`，正常月报直接运行 `python src/etl.py --month 202611`、`python src/build_html.py --month 202611`。不要改原始文件和模板。
+ - 源文件清单见 `history_sources`。202608 取两份工作簿的 Export 页（IFIR PRC 1–4 月、ROW 1–3 月，RA 4–6 月），排除未关账的 4 月 ROW。202609、202610 各取一对带时间戳的 CSV 补齐后续固定月。再按报告月载入仓库内后续的历次 CSV。只使用 Fixed、NB 和三个正式 BU，过滤 Chromebook、台式机与只有目标的空记录。缺少 SEGMENT2 的工作簿按 BU 映射。
+-- 仅重算有定稿明细的 Y26 区间，Y24、Y25 沿用模板。技术分类沿用本期规则，OLED 与 IJP OLED 分别统计，历史未分类料号及其数量见 `quality_guard.history_exclusions`。同一统计期的 PRC、ROW 均关账后再算 MIX。每月同时核对各 BU、各地区 LCD 与三技术，以及各技术 MIX 和 LCD MIX 的数量。重复或冲突的历史分组、缺少所需历史月份、数量不平时停止发布。YTD 用累计分子、分母重算。
++- 仅重算有定稿明细的 Y26 区间，Y24、Y25 沿用模板。技术分类沿用本期规则，OLED 与 IJP OLED 分别统计，历史未纳入面板统计的料号（`TOUCH` / `PENDING` / `UNCLASSIFIED`）及其数量见 `quality_guard.history_exclusions`。同一统计期的 PRC、ROW 均关账后再算 MIX。每月同时核对各 BU、各地区 LCD 与三技术，以及各技术 MIX 和 LCD MIX 的数量。重复或冲突的历史分组、缺少所需历史月份、数量不平时停止发布。YTD 用累计分子、分母重算。
+ - `quality_guard.monthly_balance` 对应 Excel 的 `Monthly_Balance`。PRC、ROW 来源月指文件报告月，固定月为指标所属月。G、J 列分别为分母和索赔差额。L–R 列为 OLED，S–Y 列为 IJP OLED。两者都不进入 LCD 汇总。
+ - 零分母 DPPM 为 `null`，分母大于零且无索赔为 0。JSON 快照与看板内嵌数据均严格禁止 NaN、Infinity。回归检查用 `python -m unittest discover -s tests -v`。
+ 
+diff --git a/work-together/LCB-NB-field-data/config/pn_csot_mapping.csv b/work-together/LCB-NB-field-data/config/pn_csot_mapping.csv
+index 3ebfd1b..a78811e 100644
+--- a/work-together/LCB-NB-field-data/config/pn_csot_mapping.csv
++++ b/work-together/LCB-NB-field-data/config/pn_csot_mapping.csv
+@@ -143,7 +143,7 @@ SD11A22510,MAIN,,,13.3,WQHD,WQHD,,LTPS,AUTO_LEGACY,0,0,40,0,COMMERCIAL NB,DISPLA
+ 5D11R88664,FRU,,,,UNKNOWN,UNKNOWN,,PENDING,PENDING_PRODUCT,10,0,11,0,CHROMEBOOK,DISPLAY LCD module H 82W2_Mutto+CSOT,confirm_panel_model_or_technology
+ SD10Q67019,MAIN,,,14.0,UHD,UHD,,LTPS,AUTO_LEGACY,0,0,6,0,COMMERCIAL NB,DISPLAY CSOT 14 UHD 500nit,no_csot_code_in_desc
+ SM10Y98204,MECH_ASM,,,,WUXGA,WUXGA,,LTPS,AUTO_LEGACY,0,0,4,0,COMMERCIAL NB,MECH_ASM WUXGA IR HPD BK CSOT,no_csot_code_in_desc
+-5M11C41109,MECH_ASM,,,14.0,WUXGA,WUXGA,,PENDING,PENDING_PRODUCT,0,0,3,0,COMMERCIAL NB,"MECH_ASM 14""WUXGA,AG,MIPI,CV,GY,LBO/CSOT",confirm_panel_model_or_technology
++5M11C41109,MECH_ASM,,,14.0,WUXGA,WUXGA,,TOUCH,AUTO_TOUCH,0,0,3,0,COMMERCIAL NB,"MECH_ASM 14""WUXGA,AG,MIPI,CV,GY,LBO/CSOT",touch_assembly
+ 5D11C95884,FRU,,,,UHD,UHD,,PENDING,PENDING_PRODUCT,0,0,2,0,COMMERCIAL NB,DISPLAY 15.64KIPS600100%HDR400NRFCC-CSOT,confirm_panel_model_or_technology
+ 5M11H44117,MECH_ASM,,,14.0,WQUXGA,WQUXGA,,PENDING,PENDING_PRODUCT,0,0,2,0,COMMERCIAL NB,"MECH_ASM 14""WQUXGA,RGB+IR,CV,Wov,CSOT",confirm_panel_model_or_technology
+ 5M11H95211,MECH_ASM,,,13.3,WUXGA,WUXGA,,PENDING,PENDING_PRODUCT,0,0,2,0,COMMERCIAL NB,"MECH_ASM 13.3WUXGA,FHD,HybIR,GY,CSOT",confirm_panel_model_or_technology
+@@ -155,9 +155,9 @@ SM10Y98204,MECH_ASM,,,,WUXGA,WUXGA,,LTPS,AUTO_LEGACY,0,0,4,0,COMMERCIAL NB,MECH_
+ 5M11C53222,MECH_ASM,,,14.0,WQUXGA,WQUXGA,,PENDING,PENDING_PRODUCT,0,0,1,0,COMMERCIAL NB,"MECH_ASM 14""WQUXGA,IR,Woven,HDR,CSOT",confirm_panel_model_or_technology
+ 5M11H44088,MECH_ASM,,,14.0,WUXGA,WUXGA,,PENDING,PENDING_PRODUCT,0,0,1,0,COMMERCIAL NB,"MECH_ASM 14""WUXGA,Hybrid,BK,CSOT",confirm_panel_model_or_technology
+ 5M11H44096,MECH_ASM,,,14.0,WUXGA,WUXGA,,PENDING,PENDING_PRODUCT,0,0,1,0,COMMERCIAL NB,"MECH_ASM 14""WUXGA,FHD,RGB,BK,CSOT",confirm_panel_model_or_technology
+-5D10S39795,FRU,,,,WQXGA,WQXGA,,PENDING,PENDING_PRODUCT,0,0,0,0,CONSUMER NB,DISPLAY LCD MODULE W 82RA LB+CSOT 2.5K,confirm_panel_model_or_technology
++5D10S39795,FRU,,,,WQXGA,WQXGA,,TOUCH,AUTO_TOUCH,0,0,0,0,CONSUMER NB,DISPLAY LCD MODULE W 82RA LB+CSOT 2.5K,touch_assembly
+ 5D10S40150,FRU,,,,UNKNOWN,UNKNOWN,,PENDING,PENDING_PRODUCT,0,0,0,1,CONSUMER NB,DISPLAY LCD module L83HM CSOT TCON2,confirm_panel_model_or_technology
+ 5D10V82423,FRU,,,16.0,WQXGA,WQXGA,,PENDING,PENDING_PRODUCT,0,0,0,0,COMMERCIAL NB,DISPLAY CSOT 16.0 WQXGA IPS AG,confirm_panel_model_or_technology
+ 5M11L17673,MECH_ASM,,,12.2,UNKNOWN,UNKNOWN,,TOUCH,AUTO_TOUCH,0,0,0,0,COMMERCIAL NB,MECH_ASM FRU12.2WU MT 50%NTSC Laibao+CSO,touch_assembly
+-5M11P35312,MECH_ASM,,,14.0,WUXGA,WUXGA,,PENDING,PENDING_PRODUCT,0,0,0,1,COMMERCIAL NB,"MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT",confirm_panel_model_or_technology
++5M11P35312,MECH_ASM,,,14.0,WUXGA,WUXGA,,TOUCH,AUTO_TOUCH,0,0,0,1,COMMERCIAL NB,"MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT",touch_assembly
+ 5M11S29872,MECH_ASM,,,,UNKNOWN,UNKNOWN,,TOUCH,AUTO_TOUCH,0,0,0,0,COMMERCIAL NB,"MECH_ASM FRU ASM TM 5MIR CSOT+Lab,Abby",touch_assembly
+diff --git a/work-together/LCB-NB-field-data/config/rules.yaml b/work-together/LCB-NB-field-data/config/rules.yaml
+index 497ad7a..d070d49 100644
+--- a/work-together/LCB-NB-field-data/config/rules.yaml
++++ b/work-together/LCB-NB-field-data/config/rules.yaml
+@@ -45,8 +45,8 @@ tech_classification:
+     "5T51U36693": TOUCH  # TOUCHPANEL FRU SLC CSO 140FT211DF OCA
+     "5D10S40168": TOUCH  # DISPLAY LCD MODULE W 21SG Lab+CSOT
+ 
+-  # 独立的莱宝标识，或 Touch + FRU（含 5D 备件）均为贴合产品。不要把 LAB 匹配到 LABEL。
+-  touch_vendor_pattern: '(?<![A-Z0-9])(?:LAB|LAI[\s-]*BAO)(?![A-Z0-9])|莱宝'
++  # 独立的莱宝标识（Lab / Laibao / LB / LBO），或 Touch + FRU（含 5D 备件）均为贴合产品。不要把 LAB 匹配到 LABEL。
++  touch_vendor_pattern: '(?<![A-Z0-9])(?:LAB|LBO?|LAI[\s-]*BAO)(?![A-Z0-9])|莱宝'
+   # 这些前缀没有明确型号或面板技术时标为 PENDING，不进入旧料号 LTPS 兜底。
+   require_product_prefixes: ["5"]
+ 
+diff --git a/work-together/LCB-NB-field-data/data/processed/field_data_202611.json b/work-together/LCB-NB-field-data/data/processed/field_data_202611.json
+index f92a931..ed62525 100644
+--- a/work-together/LCB-NB-field-data/data/processed/field_data_202611.json
++++ b/work-together/LCB-NB-field-data/data/processed/field_data_202611.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+     "report_month": "202611",
+-    "generated_at": "2026-12-17T20:45:52",
++    "generated_at": "2026-12-17T22:50:04",
+     "ifir_file": "IFIR_PANEL_CSOT_NB_202611_20261207_080653.csv",
+     "ra_file": "RA_PANEL_CSOT_NB_202611_20261207_093354.csv",
+     "ifir_rows": 4753,
+@@ -31531,7 +31531,7 @@
+       {
+         "metric": "RA",
+         "pn": "5D10S39795",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "part_desc": "DISPLAY LCD MODULE W 82RA LB+CSOT 2.5K",
+         "claim": 0,
+         "denom": 0
+@@ -31579,7 +31579,7 @@
+       {
+         "metric": "RA",
+         "pn": "5M11C41109",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "part_desc": "MECH_ASM 14\"WUXGA,AG,MIPI,CV,GY,LBO/CSOT",
+         "claim": 0,
+         "denom": 3
+@@ -31651,7 +31651,7 @@
+       {
+         "metric": "RA",
+         "pn": "5M11P35312",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "part_desc": "MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT",
+         "claim": 1,
+         "denom": 0
+@@ -31704,7 +31704,7 @@
+       {
+         "metric": "IFIR",
+         "pn": "5M11P35312",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 5,
+         "claim": 0
+       },
+@@ -31732,7 +31732,7 @@
+       {
+         "metric": "IFIR",
+         "pn": "5M11S53580",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 2,
+         "claim": 1
+       },
+@@ -31753,7 +31753,7 @@
+       {
+         "metric": "RA",
+         "pn": "5D10S39895",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 0,
+         "claim": 1
+       },
+@@ -31879,14 +31879,14 @@
+       {
+         "metric": "RA",
+         "pn": "5M11B60020",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 54,
+         "claim": 0
+       },
+       {
+         "metric": "RA",
+         "pn": "5M11C41109",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 23,
+         "claim": 0
+       },
+@@ -31928,7 +31928,7 @@
+       {
+         "metric": "RA",
+         "pn": "5M11H44112",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 16,
+         "claim": 0
+       },
+@@ -32019,21 +32019,21 @@
+       {
+         "metric": "RA",
+         "pn": "5M11P35310",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 22,
+         "claim": 0
+       },
+       {
+         "metric": "RA",
+         "pn": "5M11P35312",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 340,
+         "claim": 1
+       },
+       {
+         "metric": "RA",
+         "pn": "5M11Q32459",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 6,
+         "claim": 0
+       },
+@@ -32054,7 +32054,7 @@
+       {
+         "metric": "RA",
+         "pn": "5M11S53580",
+-        "tech": "PENDING",
++        "tech": "TOUCH",
+         "denom": 10,
+         "claim": 1
+       },
+diff --git a/work-together/LCB-NB-field-data/output/present-dataframe_202611.xlsx b/work-together/LCB-NB-field-data/output/present-dataframe_202611.xlsx
+index c52d6982544ba1eb9d3b0837e31d805bf784e7e9..3c81d5aed14d70c0f62b2ee2a28b9752dde04737 100644
+GIT binary patch
+delta 4770
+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
+
+delta 4640
+zcmZuz3s_af7T&Y>1_22{-fvMjJOz<gK$;lbKq}!XNhX1knhDCI3?Ez}wQCtd9%Y4S
+zf@yKd2S|7XGv$^D7ejo-^^K|ERRVmFr6zaH%m(EU-^bZ&t@-Ew*IF~PXIFL^@9Q!)
+zjER<HGeHpagxZ~-8P=KLZ^De;oTRH5yG#VZ1ad58Goz!Q)xGw^IOFh@IybuZ{JMbz
+zuKeoxkvcjB$4w5s_D$!_ssoPOTQ?rd$|?D&c;cwY=7l|x=ifcmW8U!Z4e{UR1*|^V
+zac1r2mS+2VOWX~*@Aw~`DXGPyoiDg*4%Da5%DZvBsakx?p=+CJa{I&Z+Mv((ZkTr8
+zByHNP&D)v|rfNKAHbxxH`YG$|$F?qu;%fep+Gcqr$fLq>*M);CRfPej8$Q1MT4eQ}
+z=`Jgc6NL-9Prlptr~GVLRhNmou2{RXN?%Vkfj)gB9*g+=(kGJOL+u-NoJRYiPJ8Rq
+z@}n}n?u4ilFF92GkrhRO>hR^=dURy0yyIqJC~;9IttcHq15T}FzZCfhLVYBG%1mNa
+z<(6IM!$@9kJYeR*NFMA87Fj6Z`3qb2siT)Ws}uItGd|lm)p5obQ^EQCw!LcZ<0S}F
+zd^sPK*vdLp_Lae2G{g8y87!USSMJiRj<m77*I!-ggRVy3gv8NdNHQfojDByGrzNF_
+zY%@|yA*0O6meJJsK8U=+u!bR|lg@b<LMWN0A(Z^=N{y0aGK(Re%q4dj+Ycr_Z!tFe
+z`JC;@eDb9p#m-G5MYNNJ8RQIuR=EGbp`lK)0SwP1Kw&#FiN6sw&gYT`#EAB<{qW=G
+zN^z%sDyn0aJHnGyq<R>Qf0PvleIY~zZL3KsLr&?vrK%Yw2n}PQu7KER{<VfQ45MV3
+zd0ZTf^2u2Yz>R#;Ob4n9NTfbB`icn9^x*Sia)v$^ZQ+QCTgfGvBJ8)51<Y9c73naf
+zk@PB3Z%U2eW8}60HB_g_Qbt#Lft+WN>~^w_MGSg~!*Gi6ctm!y$T?Zu#Ij2>6j!ny
+z-7yn4vq+wusK+AUEZ${2>wLujF=I)Hc+h}Vds)6_bi+Up(x*XepJ)#2-DO?P%m}fY
+z;i6;2Tg(W0Q*2-cnI~SLTU>KFMO>x-9BrXgH15DWeL*+{F@2(iX7v(r2}|wqN->ie
+z=^u-$nekwQxJ;kPUKG9ehU1)X!<npR;}&r`gWTFFPGw1l?hzeXsk3Ut(@fg;NAV<2
+zx@D61Q2{1BJC@IOIU$xX$gy+cCT6^KT})#}OP6>`m!<ipvB|ncDCtVmwA9r1irGvt
+zqEFn&j0<{FJ~L8AO3BPPX)8rB!_Gxo#*ELsB`ZBv!ISRGpIpNnrm)6YXwC#myvYq=
+z5-{o6uSgG=F>{7AoRu<vj-<zo^i=6jHk6hnZDz!VA4=ad<M=u$j`vlLHI2{1gsXU8
+z!#7D=`M^&LQVy@dflYis-X?8gQ;W+a4R7xpkCseJ+{179^9H@YPjY2@;)@#TlrGD^
+z!{={NmvjZe&5uLWN2Fi*$afo`ODe|^GM<loc}%KhOP<&)EoCg{&q~QG^5R8lEi)Q_
+zkzBcSX<UTdh|<Lq_-xZo=^UHXbx+#DR`%1!(n~DglR9!2HK1;U+(GwLxv`v2Uj>>_
+zQ#phlB+UnA@-FsraIutMVDC0|Wx%_Za-bvKd`;!5e?HU^1htJInBw{F|H~n#;jpDV
+znt^UYoYCDE1YvR+5v=+V_}riSq|i!sr75^u$#$YDLLC-iV-yojL^GlPu7bsM$T<?y
+zOo^>}W~2eUYcJEI3rE<TD0Ntr%RtP;8o~FYAh(K`L%6kUGKyx&Ui6|MoE<3)N+5?c
+zW}&1xe1b?yxs^^2Ue2`^FE@ZTYp&Hr2Rv4wmMz{1Pjh(D2IIf4V0ylO-dU+BgR}oE
+zf!z;(seNo0(>`FswVNoF>t3#%u-5>LY`M0bEe_aJFzuKM14vZjsWg7Gg4c@ohY4$T
+z-IVwl6aP~0RcNv0-Ts5lth>UbV7#4dL2I94hr#MLCUd*Z0P^g(d@+r$y2@pm?Rc_R
+zF(^GT#>*?2n1PwSY{GVjzIl{uWucvHF2<QcsiSNQN%peEz#RoKRO@9ksC335ysQl1
+zpt6{a_NZcR4(U#^IXp%_n$iddRH+K$D!ze#)!xcubL8E)mr5i-81u~D${{3#XRzKu
+z$)I=A?qxiK?hu~A6&zw4Wb$-%@OD>0C^gdFp@%|wN*<0pr3sFh(xzmVlC_!kVoxZG
+zE`dH<*@E1I5=VLbz<tVeNeA4)AXA)m`fdHidV-KKY4DcZpIbejE5?uFiVH`f;><Lq
+z)n6#lN{ouV>AXbG4D2L576X?uud^wG*NL~Y1=}1~dYp#~MuOm#t*u%FX-<4|6gi>Z
+ziCjgmFPG?OpU5kS5F1u;ZM@2#9*1$Gain}TSH&y+=}0ae$yx&^$H*2?J(`!+fI;b<
+zJVol!Xn7=C^)U#Q@;QBQJ{dl6x@Xgo^ZAtC4vLY974;uCqXJWWADaaVg7q_7V1I5o
+zw2YD6DCa|*Dc#5K1GZnsI&-Bk<Pr0VxzaLc*^=?~tv_D89(nHLzw<MEIV2e>oMk_@
+zeiN-vEhv)(AroI{gGK$e@*=HWc#&Q%C^B+84<=!diPRLd<n1#Q1lwrs`Poq5!jrD0
+zGv`(DnOzDUQOS118yr;f7)JDS^{>05uzEQHJ1{6)JbeA28C9u0<#=0$y{-)^gzfzx
+zo7Sf4H<9UZxHc#Qt|N%{QQsBS`#|N&-Dv7M!aItaN8M&9SKJfmN^=cG$TbwrwKtK8
+z8)DnR+fAus)RL|<t$1<uh6#fCpgKN;G&k9q75jBS+oL+H!zor9^eI#!h^Bas66e5g
+zifiYN?m`H5=c9?#b%Pb?GRD-J&fja0Q5eEF2@dyz>aHhw0)l$uv}L_O^x(v99!UHf
+zL@4e;bfwcNB6O#S7Et2B-=%vfC?1*=&>iaD0V7W(nf65qm!{zg?7$Tm+=F=#+YjoD
+zSuvR|`1&EBPS}Vb+Jjn8Bz^~4757i-UI7~~K03(@-EokBF6%*U=<U|+Sl;v@J&1*p
+zeo*R(_P7!Ry)gu&f@=z~{#Ydb15{(V&MVaY4i+eGKDyGh>mn?^E?RhMzdGMb(zKW2
+zXHTl1cI`)@8yQ%p10RvN*#|eM2*!JJ)p&1I4T1L+x0t#ua6oY{Q+GBzQd}n=bn9WF
+zk0MaebFhpymkbdwf!uyj^5mqb4&15{FKK6y2R|Z+uD~ry{51?4$KA2x&^-iG6gQ2!
+zuR|WXtge?IEEUgVb6x+g%{UcW`awUpysv3RQ1*}&m<6W3TqoEUiRZ!Vin{_`X>OJT
+zxml8h_6a;pu>>w6mL>6?_+yYW)_!!7b`o{qI9>q_d=(FAkQK~95UqXfcqINW>{Q$)
+z>K4FF#WnInHwrxcI5?KNYFLCW%i`&Wv33^op|T(J^cz_l^a0#gh;96__UX+Mq%}(x
+zFx8)*zyyqv6R^ymtCvua|3wL6E=oi9WMXi|gWvFy{$|Lz|GqFl$@l38w{|KW@DhS(
+zLly*}%C&nE^xeZ$z6ju{?7}F?g+>L`P2GAh48)f{&hfx!$o>(skeD$yCDX^7{%W6@
+z2~(%;cpJa<Mh+K*5rf{D+aM=UcAz{Z$b*OdP@wEi-J8@+0i7UOrE6u07ntyWb&1MY
+
+diff --git a/work-together/LCB-NB-field-data/tests/check_dashboard.cjs b/work-together/LCB-NB-field-data/tests/check_dashboard.cjs
+index 9fbc5a4..564c62d 100644
+--- a/work-together/LCB-NB-field-data/tests/check_dashboard.cjs
++++ b/work-together/LCB-NB-field-data/tests/check_dashboard.cjs
+@@ -49,7 +49,7 @@ async function verify(browser) {
+   assert.ok(await el("#failBanner").evaluate(panel => panel.getBoundingClientRect().bottom <= innerHeight));
+   assert.match(await text("#alertSummary"), /RA.*2026-09.*DPPM/);
+   assert.deepEqual(await el("#kpiRow .kpi-value").evaluateAll(nodes => nodes.map(n => n.textContent)),
+-    ["427.16DPPM", "161.73DPPM", "6/ 6", "5/ 6"]);
++    ["427.16DPPM", "161.53DPPM", "6/ 6", "5/ 6"]);
+   const deltas = () => el("#alerts .num-bad").evaluateAll(nodes => nodes.map(n => Number(n.innerText)));
+   const expectedDeltas = Object.entries(input.series)
+     .filter(([k, s]) => k.split("|").length === 4 && s.kpi.status === "FAIL")
+diff --git a/work-together/LCB-NB-field-data/tests/test_reconciliation.py b/work-together/LCB-NB-field-data/tests/test_reconciliation.py
+index 13cd3a3..6894527 100644
+--- a/work-together/LCB-NB-field-data/tests/test_reconciliation.py
++++ b/work-together/LCB-NB-field-data/tests/test_reconciliation.py
+@@ -59,22 +59,56 @@ class MonthlyReconciliation(unittest.TestCase):
+                     self.assertEqual(sums["LCD"], sums["LTPS"] + sums["a-Si"] + sums["Oxide"])
+         self.assertEqual(series["MIX|IFIR"]["y26"]["vol"][5:7], [699969, None])
+         self.assertEqual(series["MIX|IFIR"]["y26"]["claim"][5:7], [299, None])
+-        self.assertEqual(series["MIX|IFIR"]["kpi"]["ytd_dppm"], 444.54)
+-        self.assertEqual(series["MIX|RA"]["kpi"]["ytd_dppm"], 145.71)
++        self.assertEqual(series["MIX|IFIR"]["kpi"]["ytd_dppm"], 438.01)
++        self.assertEqual(series["MIX|RA"]["kpi"]["ytd_dppm"], 144.25)
+ 
+     def test_confirmed_touch_parts_excluded_from_panel_totals(self):
+         # PN overrides take precedence over both legacy CSOT and model code detection.
+         for pn in ("5T51U36693", "5D10S40168"):
+             for desc in ("DISPLAY LCD MODULE Lab+CSOT", "DISPLAY CSO MNE007JA1-1"):
+                 self.assertEqual(etl.classify_panel_tech(pn, desc, self.cfg)[0], "TOUCH")
++        for pn, desc in {
++            "5D10S39795": 'DISPLAY LCD MODULE W 82RA LB+CSOT 2.5K',
++            "5M11C41109": 'MECH_ASM 14"WUXGA,AG,MIPI,CV,GY,LBO/CSOT',
++            "5M11P35312": 'MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT',
++            "5M11L17673": 'MECH_ASM FRU12.2WU MT 50%NTSC Laibao+CSO',
++            "5M11S29872": 'MECH_ASM FRU ASM TM 5MIR CSOT+Lab,Abby',
++        }.items():
++            self.assertEqual(etl.classify_panel_tech(pn, desc, self.cfg)[0], "TOUCH")
++            self.assertEqual(self.mapping[pn]["Tech"], "TOUCH")
++        self.assertEqual(etl.classify_panel_tech(
++            "5D10S39979", "DISPLAY LCD module L83BY touch CSO", self.cfg)[0], "TOUCH")
++        self.assertFalse(build_pn_mapping.is_touch_product(
++            "MECH_ASM", "MECH_ASM 14 LABEL CSOT", self.cfg["tech_classification"]))
+         self.assertEqual(etl.classify_panel_tech("SD10Q67023", "DISPLAY CSOT", self.cfg)[0], "LTPS")
+         excluded = self.data["quality_guard"]["history_exclusions"]
+         self.assertEqual({(r["metric"], r["pn"]): (r["claim"], r["denom"])
+                           for r in excluded if r["tech"] == "TOUCH"}, {
++            ("IFIR", "5M11P35312"): (0, 5),
++            ("IFIR", "5M11R91395"): (1, 0),
++            ("IFIR", "5M11S29872"): (15, 0),
++            ("IFIR", "5M11S53580"): (1, 2),
+             ("RA", "5T51U36693"): (25, 292),
+             ("RA", "5D10S40168"): (4, 0),
+             ("IFIR", "5T51U36693"): (3, 13),
++            ("RA", "5D10S39895"): (1, 0),
++            ("RA", "5D10S39979"): (1, 0),
++            ("RA", "5M11B60020"): (0, 54),
++            ("RA", "5M11C41109"): (0, 23),
++            ("RA", "5M11H44112"): (0, 16),
++            ("RA", "5M11L17673"): (3, 58),
++            ("RA", "5M11P35310"): (0, 22),
++            ("RA", "5M11P35312"): (1, 340),
++            ("RA", "5M11Q32459"): (0, 6),
++            ("RA", "5M11S29872"): (26, 0),
++            ("RA", "5M11S53580"): (1, 10),
+         })
++        market = self.data["quality_guard"]["market_exclusions"]
++        self.assertEqual(len(market), 17)
++        self.assertEqual({r["pn"] for r in market if r["tech"] == "TOUCH"}, {
++            "5D10S39795", "5M11C41109", "5M11L17673", "5M11P35312", "5M11S29872"})
++        self.assertEqual((sum(r["claim"] for r in market if r["tech"] == "TOUCH"),
++                          sum(r["denom"] for r in market if r["tech"] == "TOUCH")), (1, 3))
+         series = self.data["series"]
+         ra = series["LTPS|RA|SMB|ROW"]
+         self.assertEqual(ra["y26"]["claim"][:3], [9, 5, 15])
+@@ -112,7 +146,7 @@ class MonthlyReconciliation(unittest.TestCase):
+         self.assertIsNone(series["target"])
+         self.assertEqual(series["kpi"]["status"], "NO_TARGET")
+         self.assertEqual(self.data["series"]["OLED_MIX|RA"]["kpi"]["fixed_vol"], 12624)
+-        self.assertEqual(self.data["series"]["MIX|RA"]["kpi"]["fixed_vol"], 9831177)
++        self.assertEqual(self.data["series"]["MIX|RA"]["kpi"]["fixed_vol"], 9831161)
+         self.assertEqual(self.book["Monthly_Balance"]["S14"].value, 362)
+         self.assertEqual(self.book["Monthly_Balance"]["W14"].value, "=S14+U14")
+         self.assertEqual(self.html.count('data-tech="IJP OLED"'), 2)
+@@ -134,9 +168,18 @@ class MonthlyReconciliation(unittest.TestCase):
+         audit = self.data["quality_guard"]["excel_audit_diffs"]
+         changed = {r["key"]: (r["previous_approval"]["dppm"], r["new_dppm"])
+                    for r in audit if r.get("previous_approval")}
+-        self.assertEqual(changed, {"MIX|IFIR": (425.01, 427.16), "LTPS_MIX|IFIR": (578.74, 576.47),
+-                                   "a-Si_MIX|IFIR": (306.21, 306.20)})
+-        self.assertEqual(sum("approved_on" in r for r in audit), 26)
++        self.assertEqual(changed, {
++            "LTPS|RA|COMMERCIAL|ROW": (162.07, 161.01),
++            "LCD|RA|CONSUMER|PRC": (137.81, 137.38),
++            "LCD|RA|CONSUMER|ROW": (175.57, 175.57),
++            "LCD|RA|COMMERCIAL|ROW": (147.73, 147.37),
++            "MIX|IFIR": (425.01, 427.16),
++            "MIX|RA": (161.73, 161.53),
++            "LTPS_MIX|IFIR": (578.74, 576.47),
++            "LTPS_MIX|RA": (177.57, 177.14),
++            "a-Si_MIX|IFIR": (306.21, 306.20),
++        })
++        self.assertEqual(sum("approved_on" in r for r in audit), 18)
+         sheet = self.book["Audit_Summary"]
+         self.assertEqual({r[1]: (r[14], r[10]) for r in list(sheet.values)[1:] if r[13] == "待复核"}, changed)
+         self.assertEqual(self.book["MIX"]["G15"].value, 699969)
+
+# end of patch

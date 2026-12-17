@@ -1,0 +1,104 @@
+# 2026-12-17-10 full unit-test output
+python : test_data_fidelity (test_dashboard.Dashboard.test_data_fidelity) ... ok
+???? ?:1 ??: 129
++ ... ew($false); python -B -m unittest discover -s LCB-NB-field-data\tests ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_data_fidel...idelity) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_full_model_coverage_and_top_five (test_dashboard.Dashboard.test_full_model_coverage_and_top_five) ... ok
+test_release_fields_only (test_dashboard.Dashboard.test_release_fields_only) ... ok
+test_safe_embedded_json (test_dashboard.Dashboard.test_safe_embedded_json) ... ok
+test_standalone_artifact (test_dashboard.Dashboard.test_standalone_artifact) ... ok
+test_all_visible_chart_data_matches_json (test_ppt_build.PptBuild.test_all_visible_chart_data_matches_json) ... ok
+test_deterministic_output (test_ppt_build.PptBuild.test_deterministic_output) ... ok
+test_embedded_workbooks_match_visible_series (test_ppt_build.PptBuild.test_embedded_workbooks_match_visible_series) ...
+ ok
+test_package_counts_and_no_external_links (test_ppt_build.PptBuild.test_package_counts_and_no_external_links) ... ok
+test_six_grid_impact_model_and_contribution (test_ppt_build.PptBuild.test_six_grid_impact_model_and_contribution) ... o
+k
+test_summary_tables_and_slide_texts (test_ppt_build.PptBuild.test_summary_tables_and_slide_texts) ... ok
+test_target_series_use_current_target (test_ppt_build.PptBuild.test_target_series_use_current_target) ... ok
+test_closed_month_totals (test_reconciliation.MonthlyReconciliation.test_closed_month_totals) ... FAIL
+test_confirmed_touch_parts_excluded_from_panel_totals (test_reconciliation.MonthlyReconciliation.test_confirmed_touch_p
+arts_excluded_from_panel_totals) ... FAIL
+test_ijp_separate_from_lcd_and_oled (test_reconciliation.MonthlyReconciliation.test_ijp_separate_from_lcd_and_oled) ...
+ FAIL
+test_null_and_zero_are_distinct (test_reconciliation.MonthlyReconciliation.test_null_and_zero_are_distinct) ... ok
+test_position_specific_panel_rules (test_reconciliation.MonthlyReconciliation.test_position_specific_panel_rules) ... o
+k
+test_prior_decisions_and_workbook (test_reconciliation.MonthlyReconciliation.test_prior_decisions_and_workbook) ... FAI
+L
+test_yty_same_period (test_reconciliation.MonthlyReconciliation.test_yty_same_period) ... ok
+
+======================================================================
+FAIL: test_closed_month_totals (test_reconciliation.MonthlyReconciliation.test_closed_month_totals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\ai_work_place\work-together\LCB-NB-field-data\tests\test_reconciliation.py", line 62, in test_closed_month_t
+otals
+    self.assertEqual(series["MIX|IFIR"]["kpi"]["ytd_dppm"], 444.54)
+AssertionError: 438.01 != 444.54
+
+======================================================================
+FAIL: test_confirmed_touch_parts_excluded_from_panel_totals (test_reconciliation.MonthlyReconciliation.test_confirmed_t
+ouch_parts_excluded_from_panel_totals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\ai_work_place\work-together\LCB-NB-field-data\tests\test_reconciliation.py", line 72, in test_confirmed_touc
+h_parts_excluded_from_panel_totals
+    self.assertEqual({(r["metric"], r["pn"]): (r["claim"], r["denom"])
+AssertionError: {('IFIR', '5M11R91395'): (1, 0), ('IFIR', '5[204 chars]292)} != {('RA', '5T51U36693'): (25, 292), ('RA'
+, '5D[47 chars] 13)}
+- {('IFIR', '5M11R91395'): (1, 0),
+-  ('IFIR', '5M11S29872'): (15, 0),
+-  ('IFIR', '5T51U36693'): (3, 13),
+? ^
+
++ {('IFIR', '5T51U36693'): (3, 13),
+? ^
+
+-  ('RA', '5D10S39979'): (1, 0),
+   ('RA', '5D10S40168'): (4, 0),
+-  ('RA', '5M11L17673'): (3, 58),
+-  ('RA', '5M11S29872'): (26, 0),
+   ('RA', '5T51U36693'): (25, 292)}
+
+======================================================================
+FAIL: test_ijp_separate_from_lcd_and_oled (test_reconciliation.MonthlyReconciliation.test_ijp_separate_from_lcd_and_ole
+d)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\ai_work_place\work-together\LCB-NB-field-data\tests\test_reconciliation.py", line 115, in test_ijp_separate_
+from_lcd_and_oled
+    self.assertEqual(self.data["series"]["MIX|RA"]["kpi"]["fixed_vol"], 9831177)
+AssertionError: 9831161.0 != 9831177
+
+======================================================================
+FAIL: test_prior_decisions_and_workbook (test_reconciliation.MonthlyReconciliation.test_prior_decisions_and_workbook)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\ai_work_place\work-together\LCB-NB-field-data\tests\test_reconciliation.py", line 137, in test_prior_decisio
+ns_and_workbook
+    self.assertEqual(changed, {"MIX|IFIR": (425.01, 427.16), "LTPS_MIX|IFIR": (578.74, 576.47),
+AssertionError: {'LTPS|RA|COMMERCIAL|ROW': (162.07, 161.01)[281 chars]6.2)} != {'MIX|IFIR': (425.01, 427.16), 'LTPS_MIX
+|IF[51 chars]6.2)}
+- {'LCD|RA|COMMERCIAL|ROW': (147.73, 147.37),
+-  'LCD|RA|CONSUMER|PRC': (137.81, 137.38),
+-  'LCD|RA|CONSUMER|ROW': (175.57, 175.57),
+-  'LTPS_MIX|IFIR': (578.74, 576.47),
+? ^
+
++ {'LTPS_MIX|IFIR': (578.74, 576.47),
+? ^
+
+-  'LTPS_MIX|RA': (177.57, 177.14),
+-  'LTPS|RA|COMMERCIAL|ROW': (162.07, 161.01),
+   'MIX|IFIR': (425.01, 427.16),
+-  'MIX|RA': (161.73, 161.53),
+   'a-Si_MIX|IFIR': (306.21, 306.2)}
+
+----------------------------------------------------------------------
+Ran 19 tests in 6.591s
+
+FAILED (failures=4)
