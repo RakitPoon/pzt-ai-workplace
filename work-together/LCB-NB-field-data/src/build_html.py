@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import Optional
 
 ASSETS = Path(__file__).resolve().parent / "dashboard"
-PANEL_TECHS = ("LTPS", "a-Si", "Oxide", "OLED", "IJP OLED")
+# Customer dashboard hides the standard OLED section and the specific WPE model.
+PANEL_TECHS = ("LTPS", "a-Si", "Oxide", "IJP OLED")
+HIDDEN_MODELS = {"WPE009Z21-1"}
 SEGMENTS = ("CONSUMER", "COMMERCIAL", "SMB")
 GEOS = ("PRC", "ROW")
 METRICS = ("IFIR", "RA")
@@ -41,7 +43,8 @@ def dashboard_data(data: dict) -> dict:
             _pick(row, "metric tech segment geo2 pn csot_model part_desc top_model top_series "
                        "top_plant claim denom dppm target overclaim exceeds_target")
             for row in drill[pn_key]
-            if row["tech"] in PANEL_TECHS and row["segment"] in SEGMENTS and row["geo2"] in GEOS
+            if (row["tech"] in PANEL_TECHS and row.get("csot_model") not in HIDDEN_MODELS
+                and row["segment"] in SEGMENTS and row["geo2"] in GEOS)
         ]
         result["drilldown"][pn_key] = rows
         models = {r["pn"]: r["csot_model"] for r in rows}
@@ -118,8 +121,8 @@ def build_html(root_dir: Path, report_month: Optional[str] = None) -> Path:
     def asset(name: str) -> str:
         return (ASSETS / name).read_text(encoding="utf-8")
 
-    font = base64.b64encode((ASSETS / "dm-sans-latin.woff2").read_bytes()).decode("ascii")
-    styles = asset("dashboard.css").replace("__DM_SANS__", font)
+    font = base64.b64encode((ASSETS / "ibm-plex-sans-latin.woff2").read_bytes()).decode("ascii")
+    styles = asset("dashboard.css").replace("__IBM_PLEX_SANS__", font)
     # Keep the license readable in every copy of the standalone document.
     styles = f'/*\n{asset("OFL.txt")}\n*/\n{styles}'
     # Escape every '<' (including HTML comments and script end tags) before embedding.

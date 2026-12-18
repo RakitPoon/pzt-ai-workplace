@@ -14,8 +14,8 @@ CSOT（China Star Optoelectronics Technology，华星光电）面向 Lenovo Note
 
 1. **对外交互看板（HTML）**
    - 浏览器直接打开单个文件即可离线查看。总览驾驶舱展示 MIX 实绩、分区达标数与超标预警。点击预警中的华星机种查看该型号，点击行尾箭头查看分区趋势。
-   - 多维趋势分析提供六分区月度图、月度明细、索赔机型 Top 5 和华星机种检索。支持单图、合并六分区、两张明细表和机种筛选结果分别导出 CSV。文件使用 UTF-8 BOM，保留零值，缺失值留空。
-   - 输入华星机种或关联料号可模糊匹配，点击型号可精确匹配。检索涵盖有华星机种编码的本期料号，含零索赔记录。单机种按指标与定稿月分别汇总。分区趋势展示该分区整体的历史序列。
+   - 多维趋势分析提供六分区月度图、当月华星机种失效明细和华星机种检索。明细列出该分区 fix 月的全部华星型号（含失效数为 0 的型号），展示华星型号 / 整机机型 / volume（RA 为 MM）/ 失效数 / DPPM；支持单图、合并六分区和机种检索结果分别导出 CSV。看板不展示 OLED 分类及 WPE009Z21-1，IJP OLED 仍独立保留。界面术语为 fix / 失效 / volume。文件使用 UTF-8 BOM，保留零值，缺失值留空。
+   - 输入华星机种或关联料号可模糊匹配，点击型号可精确匹配。检索涵盖有华星机种编码的本期料号，含零失效记录。单机种按指标和 fix 月分别汇总。分区趋势展示该分区整体的历史序列。
    - 另有异常归因、工厂与区域分析。对外文件仍包含料号、机种、整机型号和工厂明细。内规、竞手对标、数据质量检查及原始文件信息保留在内部数据中。
 2. **客户汇报演示文稿（`PPTX`，PowerPoint Open XML Presentation）**
    - 基于原 9 页 16:9 汇报模板自动更新全部 **52 张原生可编辑图表**、第 1 页 **3 张汇总表**以及全部 9 页顶部结论文案与超标影响机种。
@@ -34,7 +34,7 @@ LCB-NB-field-data/
 ├── src/
 │   ├── etl.py                    # 数据抽取、清洗、对账审计、JSON快照与Excel回写
 │   ├── build_html.py             # 筛选发布字段并生成单文件离线 HTML
-│   ├── dashboard/                # 页面模板、样式、脚本、DM Sans 字体及许可
+│   ├── dashboard/                # 页面模板、样式、脚本、IBM Plex Sans 字体及许可
 │   ├── build_ppt.py              # 客户汇报 PPTX 自动化更新（XML + 内嵌 xlsx）
 │   └── run_all.py                # 一键全流程入口
 ├── data/processed/               # 标准化中间 JSON 快照（供多端复用）
@@ -77,7 +77,9 @@ python -B -m unittest discover -s tests -p test_dashboard.py -v
 
 可选的浏览器验收命令为 `node tests/check_dashboard.cjs`，需 Node.js 能加载 `playwright`，默认调用本机 Chrome。设置环境变量 `DASHBOARD_BROWSER=msedge` 可改用 Edge。脚本仅在临时浏览器配置中打开本地 HTML，离线核对导出、筛选、预警跳转和不同窗口宽度。
 
-看板内嵌 [DM Sans 拉丁字形](https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5.2.6/files/dm-sans-latin-wght-normal.woff2)，字体许可证见 [OFL.txt](src/dashboard/OFL.txt)。中文使用系统字体。
+看板采用 IBM Carbon 浅色风格。总览按超出目标的差值排列预警，点击华星机种可检索关联料号，点击行尾箭头可查看分区趋势与当月华星机种失效明细。多维趋势支持按图、合并六分区和机种检索结果导出 CSV。
+
+单文件内嵌 [IBM Plex Sans 拉丁可变字体](https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.2.6/files/ibm-plex-sans-latin-wght-normal.woff2)和[字体许可](src/dashboard/OFL.txt)，中文使用系统字体。构建和查阅均无需联网。
 
 ## 环境要求
 

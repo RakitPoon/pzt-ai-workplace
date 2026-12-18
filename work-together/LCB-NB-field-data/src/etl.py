@@ -1238,8 +1238,15 @@ def run_etl(root_dir: Path, report_month: Optional[str] = None) -> Dict[str, Any
     }
 
     # Build Data Quality Guard
+    market_exclusions = []
     unclassified_list = []
     for metric, df_nb, denom_col in [("IFIR", ifir_nb, "Volume"), ("RA", ra_nb, "MM")]:
+        excluded = df_nb[df_nb["Tech"].isin(["TOUCH", "PENDING"])]
+        for (pn, tech, desc), g in excluded.groupby(["PN_clean", "Tech", "Part_Desc"], dropna=False):
+            market_exclusions.append({
+                "metric": metric, "pn": str(pn), "tech": tech, "part_desc": str(desc),
+                "claim": int(g["Claim#"].sum()), "denom": int(g[denom_col].sum()),
+            })
         unm = df_nb[df_nb["Tech"] == "UNCLASSIFIED"]
         if len(unm):
             for (pn, desc, rule), g in unm.groupby(["PN_clean", "Part_Desc", "Tech_Rule"], dropna=False):
@@ -1256,7 +1263,8 @@ def run_etl(root_dir: Path, report_month: Optional[str] = None) -> Dict[str, Any
 
     zero_denom_claims = []
     for metric, df_nb, denom_col in [("IFIR", ifir_nb, "Volume"), ("RA", ra_nb, "MM")]:
-        g_pn = df_nb.groupby(["PN_clean", "Part_Desc", "Tech"], dropna=False).agg(
+        valid = df_nb[df_nb["Tech"].isin(ALL_TECHS)]
+        g_pn = valid.groupby(["PN_clean", "Part_Desc", "Tech"], dropna=False).agg(
             claim=("Claim#", "sum"), denom=(denom_col, "sum")
         ).reset_index()
         z = g_pn[(g_pn["claim"] > 0) & (g_pn["denom"] <= 0)].sort_values("claim", ascending=False, kind="stable")
@@ -1345,6 +1353,7 @@ def run_etl(root_dir: Path, report_month: Optional[str] = None) -> Dict[str, Any
             "resolution_conflicts": resolution_conflicts,
             "excel_audit_diffs": audit_diffs,
             "monthly_balance": balances,
+            "market_exclusions": market_exclusions,
             "history_exclusions": history_exclusions,
         },
     }

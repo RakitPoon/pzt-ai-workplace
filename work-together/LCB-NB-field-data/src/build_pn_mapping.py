@@ -96,8 +96,19 @@ def extract_desc_size(desc: str) -> str:
     return f"{m2.group(1)}.0" if m2 else ""
 
 
+def is_touch_product(pn_type: str, description: str, rules: dict) -> bool:
+    """Match the supplier independently of FRU status, and touch only on service parts."""
+    vendor = rules.get("touch_vendor_pattern")
+    if vendor and re.search(vendor, description):
+        return True
+    is_fru = pn_type == "FRU" or re.search(r"(?<![A-Z])FRU(?![A-Z])", description)
+    text = re.sub(r"\bNON[\s-]*TOUCH", "", description)
+    return bool(is_fru and re.search(r"(?<![A-Z])TOUCH(?:PANEL|SCREEN|MODULE)?(?![A-Z])", text))
+
+
 def parse_pn_attributes(pn: str, desc: str, cfg: Dict[str, Any]) -> Dict[str, str]:
     tc = cfg["tech_classification"]
+    pn = pn.strip().upper()
     overrides = tc.get("pn_overrides") or {}
     letter_tech = tc.get("code_letter_map") or {}
     letter_res = tc.get("resolution_letter_map") or {
@@ -105,6 +116,7 @@ def parse_pn_attributes(pn: str, desc: str, cfg: Dict[str, Any]) -> Dict[str, st
         "Q": "WUXGA", "J": "WUXGA", "D": "WQXGA",
     }
 
+    desc = str(desc or "")
     du = desc.upper()
     pn_type = detect_pn_type(pn, desc)
     desc_res = extract_desc_resolution(desc)
@@ -169,6 +181,17 @@ def parse_pn_attributes(pn: str, desc: str, cfg: Dict[str, Any]) -> Dict[str, st
         if pn in overrides:
             tech = str(overrides[pn])
             match_source = "MANUAL_OVERRIDE"
+        elif pn.startswith(tuple(tc.get("require_product_prefixes", ()))):
+            # A supplier, size, resolution or generic LCD label alone does not identify the panel.
+            explicit = re.search(r"(?<![A-Z])(?:IJP[\s-]*OLED|OLED|LTPS|A[- ]SI|OXIDE)(?![A-Z])", du)
+            if re.search(r"\b(?:HKC|BOE|INX)\b", du):
+                tech, match_source, notes = "UNCLASSIFIED", "UNMATCHED", "non_csot_or_unknown"
+            elif explicit:
+                value = re.sub(r"[\s-]", "", explicit.group())
+                tech = {"IJPOLED": "IJP OLED", "ASI": "a-Si", "OXIDE": "Oxide"}.get(value, value)
+                match_source, notes = "EXPLICIT_TECH", "description_technology"
+            else:
+                tech, match_source, notes = "PENDING", "PENDING_PRODUCT", "confirm_panel_model_or_technology"
         elif re.search(r"\bWP[A-Z0-9]{4}", du) or "OLED" in du:
             tech = "OLED"
             match_source = "AUTO_OLED"
@@ -180,6 +203,12 @@ def parse_pn_attributes(pn: str, desc: str, cfg: Dict[str, Any]) -> Dict[str, st
             tech = "UNCLASSIFIED"
             match_source = "UNMATCHED"
             notes = "non_csot_or_unknown"
+
+    # An assembly may mention a real panel model. The assembly still stays out of market counts.
+    if is_touch_product(pn_type, du, tc) or tech == "TOUCH":
+        tech = "TOUCH"
+        match_source = "MANUAL_OVERRIDE" if overrides.get(pn) == "TOUCH" else "AUTO_TOUCH"
+        notes = "touch_assembly"
 
     return {
         "PN": pn,

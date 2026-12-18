@@ -8,7 +8,7 @@ const sectors = regions.flatMap(geo => Object.keys(business).map(seg => [seg, ge
 const techs = Array.from($("trendTechSwitch").children, b => b.dataset.tech);
 const monthNumber = name => ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(name) + 1;
 const fixedMonth = (metric, geo = "MIX") => meta.fixed_months[`${metric}_${geo}`.toLowerCase()];
-const volumeUnit = metric => metric === "IFIR" ? "出货量" : "MM";
+const volumeUnit = metric => metric === "IFIR" ? "volume" : "MM";
 const fmtInt = n => Number.isFinite(n) ? n.toLocaleString("en-US") : "—";
 const fmtRate = n => Number.isFinite(n) ? n.toFixed(2) : "—";
 const dimName = s => !s || s === "nan" || s === "UNK" ? "—" : s;
@@ -72,34 +72,23 @@ function downloadCsv(name, headers, rows) {
 }
 
 // Overview
-function ribbon(index) {
-  const curves = Array.from({length: 29}, (_, i) => {
-    const t = i / 28, x = 86 + index * 15;
-    return `<path d="M${x + t * 135} 196 C${310 - 54 * t} ${121 + index * 12}, ${165 + index * 12 + 70 * t} ${110 - 130 * t}, 330 ${14 + t * 83}" opacity="${.07 + t * .32}"/>`;
-  });
-  return `<svg class="kpi-art" viewBox="0 0 310 170" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="white" stroke-width=".85">${curves.join("")}</svg>`;
-}
-
-function mixCard(metric, i) {
+function mixCard(metric) {
   const {kpi, target} = series[`MIX|${metric}`];
-  const mark = kpi.status === "PASS" ? icon("check") : "";
-  return `<article class="kpi ${i ? "purple" : "blue"}">
-    ${ribbon(i)}
-    <div class="kpi-top">LCD ${metric} · MIX<small>${mark}${statusMap[kpi.status][1]}</small></div>
+  return `<article class="kpi">
+    <div class="kpi-top">LCD ${metric} · MIX${statusTag(kpi.status)}</div>
     <div class="kpi-value">${fmtRate(kpi.fixed_dppm)}<span>DPPM</span></div>
     <div class="kpi-foot"><span>目标 <b>${fmtInt(target)}</b></span><span>年度累计 <b>${fmtRate(kpi.ytd_dppm)}</b></span></div>
   </article>`;
 }
 
-function passCard(metric, i) {
+function passCard(metric) {
   const pass = geo => sectors.filter(([seg, g]) => (!geo || geo === g) &&
     series[`LCD|${metric}|${seg}|${g}`].kpi.status === "PASS").length;
   const total = pass();
-  return `<article class="kpi ${i ? "coral" : "rose"}">
-    ${ribbon(i + 2)}
+  return `<article class="kpi">
     <div class="kpi-top">LCD ${metric} 分区达标<small>${Number((total / 6 * 100).toFixed(1))}%</small></div>
-    <div class="kpi-value">${total}<span class="fraction">/ 6</span><span>个分区</span></div>
-    <div class="kpi-foot">${regions.map(g => `<span>${g}　<b>${pass(g)} / 3</b></span>`).join("")}</div>
+    <div class="kpi-value">${total}<span class="fraction">/ 6</span></div>
+    <div class="kpi-foot">${regions.map(g => `<span>${g} <b>${pass(g)} / 3</b></span>`).join("")}</div>
   </article>`;
 }
 
@@ -108,26 +97,46 @@ const alerts = Object.entries(series)
   .map(([key, s]) => ({key, ...s, delta: s.kpi.fixed_dppm - s.target}));
 let descending = true;
 
+// Medium screens keep a single detail strip so the seven alert rows stay comparable.
+function previewAlert(row) {
+  if (!row || row.classList.contains("preview")) return;
+  $("alerts").querySelector(".preview")?.classList.remove("preview");
+  row.classList.add("preview");
+  const top = drill.top_offenders[row.dataset.key][0];
+  $("alertDetail").innerHTML = `<b>${esc(top?.csot_model || "—")}</b><span>料号　${esc(top?.pn || "—")}</span>
+    <span>主要影响机型　${esc(top?.model || "—")}</span><span>机型失效数　${fmtInt(top?.claim)}</span>`;
+}
+
+function sortAlerts(event) {
+  descending = !descending;
+  renderAlerts();
+  $(event.currentTarget.id).focus({preventScroll: true});
+}
+
 function renderAlerts() {
   const count = alerts.length;
   $("alertCount").textContent = `${count} 项`;
   $("alertCount").className = "tag " + (count ? "bad" : "good");
+  $("alertDetail").hidden = $("sortMobile").hidden = !count;
   if (!count) {
     $("alerts").innerHTML = '<div class="empty">本期没有超标分区</div>';
     return;
   }
   const periods = new Set(alerts.map(a => fixedMonth(a.metric, a.key.split("|")[3])));
   const samePeriod = periods.size === 1;
-  $("alertSummary").textContent = (samePeriod ? `定稿月 ${[...periods][0]}　·　` : "") + "单位 DPPM";
+  const kinds = new Set(alerts.map(a => a.metric));
+  const sameMetric = kinds.size === 1;
+  $("alertSummary").textContent = [sameMetric && alerts[0].metric,
+    samePeriod && `fix月 ${[...periods][0]}`, "DPPM"].filter(Boolean).join("　·　");
   const max = Math.max(...alerts.map(a => a.delta));
   alerts.sort((a, b) => descending ? b.delta - a.delta : a.delta - b.delta);
   const rows = alerts.map(({key, metric, kpi, target, delta}) => {
     const [tech, , seg, geo] = key.split("|");
     const top = drill.top_offenders[key][0];
     return `<tr data-key="${key}">
-      <td class="scope"><span class="tag metric">${metric}</span><b>${tech}</b>
-        <span>${business[seg]}<span class="region">${geo}</span></span>
+      <td class="scope">${sameMetric ? "" : `<b>${metric}</b>　`}${tech}
         ${samePeriod ? "" : `<small>${esc(fixedMonth(metric, geo))}</small>`}</td>
+      <td class="area left">${business[seg]}<span class="region">${geo}</span></td>
       <td class="actual" data-label="实绩">${fmtRate(kpi.fixed_dppm)}</td>
       <td class="target" data-label="目标">${fmtInt(target)}</td>
       <td class="delta" data-label="超出目标"><div class="excess"><span class="num-bad">+${fmtRate(delta)}</span>
@@ -135,21 +144,27 @@ function renderAlerts() {
       <td class="code left" data-label="华星机种">${modelButton(top?.csot_model)}</td>
       <td class="pn left" data-label="料号">${esc(top?.pn || "—")}</td>
       <td class="model left" data-label="主要影响机型">${esc(top?.model || "—")}</td>
-      <td class="count" data-label="机型索赔数">${fmtInt(top?.claim)}</td>
+      <td class="count" data-label="机型失效数">${fmtInt(top?.claim)}</td>
       <td class="go">${jump(key)}</td></tr>`;
   });
   const sort = `<button id="sortDelta" aria-label="按超出目标的差值排序">超出目标${icon("down")}</button>`;
   $("alerts").innerHTML = table("当月超标预警",
-    ["指标 / 技术 / 业务分区", "实绩", "目标", sort, ":华星机种", ":料号 PN", ":主要影响机型", "机型索赔数", ""],
+    [sameMetric ? "技术" : "指标 / 技术", ":业务分区", "实绩", "目标", sort, ":华星机种", ":料号 PN", ":主要影响机型", "机型失效数", "趋势"],
     rows, "", "alert-table");
   const button = $("sortDelta");
   button.closest("th").setAttribute("aria-sort", descending ? "descending" : "ascending");
-  button.querySelector("svg").classList.toggle("up", !descending);
-  button.onclick = () => {
-    descending = !descending;
-    renderAlerts();
-    $("sortDelta").focus({preventScroll: true});
-  };
+  for (const control of [button, $("sortMobile")]) {
+    control.querySelector("svg").classList.toggle("up", !descending);
+    control.setAttribute("aria-label", `按超出目标的差值${descending ? "升" : "降"}序排列`);
+    control.onclick = sortAlerts;
+  }
+  previewAlert($("alerts").querySelector("tbody tr"));
+}
+
+for (const event of ["pointerover", "focusin"]) {
+  $("alerts").addEventListener(event, e => {
+    if ($("alertDetail").offsetHeight) previewAlert(e.target.closest("tr[data-key]"));
+  });
 }
 
 function renderMatrix(tech) {
@@ -167,7 +182,7 @@ function renderMatrix(tech) {
       <td>${jump(key)}</td></tr>`;
   }));
   $("matrixTableWrap").innerHTML = table("分区达标明细",
-    ["业务分区", ":指标", "定稿月", "目标", "实绩 DPPM", "索赔数", "出货量 / MM", "累计 DPPM", "累计同比", "状态", ":主要影响机型", ""], rows);
+    ["业务分区", ":指标", "fix月", "目标", "实绩 DPPM", "失效数", "volume / MM", "累计 DPPM", "累计同比", "状态", ":主要影响机型", ""], rows);
 }
 
 function renderMixCharts() {
@@ -184,10 +199,10 @@ function renderOverview() {
     const date = fixedMonth(m, "MIX");
     const dates = fixedMonth(m, "PRC") === fixedMonth(m, "ROW") ? date
       : regions.map(g => `${g}${date === fixedMonth(m, g) ? "、MIX" : ""} ${fixedMonth(m, g)}`).join(" / ");
-    return `<span><b>${m} 定稿</b>${esc(dates)}</span>`;
+    return `<span><b>${m} fix</b>${esc(dates)}</span>`;
   }).join("");
   $("kpiRow").innerHTML = metrics.map(mixCard).join("") + metrics.map(passCard).join("");
-  $("mixLegend").innerHTML = trendLegend("出货量 / MM");
+  $("mixLegend").innerHTML = trendLegend("volume / MM", metrics.map(m => series[`MIX|${m}`]));
   renderAlerts();
   renderMixCharts();
   renderMatrix("LCD");
@@ -195,7 +210,7 @@ function renderOverview() {
 
 // Trends. The selection always includes all four dimensions.
 let selectedKey = "LCD|IFIR|CONSUMER|PRC";
-const contextHeaders = ["报告月", "面板技术", "指标", "业务单元", "区域", "定稿月"];
+const contextHeaders = ["报告月", "面板技术", "指标", "业务单元", "区域", "fix月"];
 const contextValues = key => {
   const [tech, metric, seg, geo] = key.split("|");
   return [meta.report_month, tech, metric, business[seg], geo, fixedMonth(metric, geo)];
@@ -206,33 +221,37 @@ function trendKeys() {
   return sectors.map(([seg, geo]) => `${tech}|${metric}|${seg}|${geo}`);
 }
 
-function monthHeaders(metric) {
-  const unit = volumeUnit(metric);
-  return ["月份", "Y24 DPPM", `Y25 ${unit}`, "Y25 索赔数", "Y25 DPPM",
-    `Y26 ${unit}`, "Y26 索赔数", "Y26 DPPM", "Y26 目标"];
+function modelFailureRows(key) {
+  const [tech, metric, seg, geo] = key.split("|");
+  const rows = drill[metric.toLowerCase() + "_pn"].filter(row =>
+    row.metric === metric && row.segment === seg && row.geo2 === geo && row.csot_model &&
+    (tech === "LCD" ? lcd.includes(row.tech) : row.tech === tech)
+  );
+  const groups = new Map();
+  for (const row of rows) {
+    const id = [row.csot_model, row.top_model].join("|");
+    const group = groups.get(id) || {csot_model: row.csot_model, top_model: row.top_model, claim: 0, denom: 0};
+    group.claim += row.claim;
+    group.denom += row.denom;
+    groups.set(id, group);
+  }
+  return [...groups.values()].map(group => ({
+    ...group,
+    dppm: group.denom > 0 ? group.claim / group.denom * 1e6 : null,
+  })).sort((a, b) => b.claim - a.claim || (b.dppm ?? -1) - (a.dppm ?? -1) ||
+    a.csot_model.localeCompare(b.csot_model, "en") || a.top_model.localeCompare(b.top_model, "en"));
 }
 
-function monthRows(key) {
-  const {months, y24, y25, y26, target} = series[key];
-  return months.map((m, i) => [m, y24.dppm[i], y25.vol[i], y25.claim[i], y25.dppm[i],
-    y26.vol[i], y26.claim[i], y26.dppm[i], target]);
+function modelFailureHeaders(metric) {
+  return ["华星型号", "整机机型", volumeUnit(metric), "失效数", "DPPM"];
 }
 
-function exportMonths(keys) {
+function exportModelFailures(keys) {
   const [tech, metric] = keys[0].split("|");
-  const name = keys.length === 1 ? keys[0] : `${tech}_${metric}_All`;
-  downloadCsv(name + "_Monthly", [...contextHeaders, ...monthHeaders(metric)],
-    keys.flatMap(key => monthRows(key).map(row => [...contextValues(key), ...row])));
-}
-
-function offenderHeaders(metric) {
-  return ["料号 PN", "华星机种", "面板描述", "整机型号", "索赔数", volumeUnit(metric), "DPPM"];
-}
-
-function exportOffenders(key) {
-  const rows = drill.top_offenders[key].map(r => [...contextValues(key), r.pn, r.csot_model,
-    r.part_desc, r.model, r.claim, r.denom, r.dppm]);
-  downloadCsv(key + "_Top5", [...contextHeaders, ...offenderHeaders(series[key].metric)], rows);
+  const name = keys.length === 1 ? `${keys[0]}_Models` : `${tech}_${metric}_All_Models`;
+  const rows = keys.flatMap(key => modelFailureRows(key).map(row =>
+    [...contextValues(key), row.csot_model, row.top_model, row.denom, row.claim, row.dppm]));
+  downloadCsv(name, [...contextHeaders, ...modelFailureHeaders(metric)], rows);
 }
 
 function renderTrendDetail() {
@@ -240,28 +259,22 @@ function renderTrendDetail() {
   const {metric, kpi, target} = series[key];
   const date = fixedMonth(metric, key.split("|")[3]);
   $("trendDetailTitle").textContent = keyLabel(key);
-  $("trendDetailSub").innerHTML = `<span>定稿月<b>${esc(date)}</b></span>
+  $("trendDetailSub").innerHTML = `<span>fix月<b>${esc(date)}</b></span>
     <span>目标<b>${fmtInt(target)}</b></span><span>实绩<b>${fmtRate(kpi.fixed_dppm)}</b></span>
     <span>年度累计<b>${fmtRate(kpi.ytd_dppm)}</b></span><span>上年同期<b>${fmtRate(kpi.y25_same_dppm)}</b></span>
     <span>累计同比　${changeText(kpi.yty_pct)}</span>${statusTag(kpi.status)}`;
-  const rows = monthRows(key).map(([m, d24, v25, c25, d25, v26, c26, d26]) => {
-    const over = Number.isFinite(target) && Number.isFinite(d26) && d26 > target;
-    const fixed = monthNumber(m) === Number(date.slice(-2));
-    return `<tr class="${fixed ? "fixed" : ""}"><td><b>${esc(m)}</b></td>
-      <td>${fmtRate(d24)}</td><td>${fmtInt(v25)}</td><td>${fmtInt(c25)}</td><td>${fmtRate(d25)}</td>
-      <td>${fmtInt(v26)}</td><td>${fmtInt(c26)}</td><td class="${over ? "num-bad" : ""}"><b>${fmtRate(d26)}</b></td>
-      <td>${fmtInt(target)}</td></tr>`;
-  });
-  $("trendDetailMonths").innerHTML = table("月度明细", monthHeaders(metric), rows);
-  const offenders = drill.top_offenders[key];
-  $("offenderMonth").textContent = date;
-  $("exportOffenders").disabled = !offenders.length;
-  $("trendDetailOffenders").innerHTML = table("索赔机型 Top 5",
-    offenderHeaders(metric).map((label, i) => i < 4 ? ":" + label : label),
-    offenders.map(r => `<tr><td><b>${esc(r.pn)}</b></td><td class="left">${modelButton(r.csot_model)}</td>
-      <td class="left">${esc(r.part_desc)}</td><td class="left">${esc(r.model)}</td>
-      <td>${fmtInt(r.claim)}</td><td>${fmtInt(r.denom)}</td><td>${fmtRate(r.dppm)}</td></tr>`),
-    "该分区当月没有索赔记录");
+  const rows = modelFailureRows(key);
+  $("detailModelsMonth").textContent = `${date}${rows.length ? ` · ${rows.length} 款` : ""}`;
+  $("exportDetailModels").disabled = !rows.length;
+  $("trendDetailModels").innerHTML = table("当月华星机种失效",
+    modelFailureHeaders(metric).map((label, i) => i < 2 ? ":" + label : label),
+    rows.map(row => `<tr>
+      <td class="left">${modelButton(row.csot_model)}</td>
+      <td class="left">${esc(row.top_model || "—")}</td>
+      <td>${fmtInt(row.denom)}</td>
+      <td class="claim">${fmtInt(row.claim)}</td>
+      <td><b>${fmtRate(row.dppm)}</b></td></tr>`),
+    "该分区当月没有华星机种失效记录");
 }
 
 function selectCard(key, scroll = true) {
@@ -290,17 +303,20 @@ function renderTrends() {
   markSwitch("trendTechSwitch", "tech", tech);
   markSwitch("trendMetricSwitch", "metric", metric);
   $("trendScope").textContent = `${tech} · ${metric} 月度趋势`;
-  $("trendLegend").innerHTML = trendLegend(volumeUnit(metric));
-  $("trendGrid").innerHTML = trendKeys().map(key => {
+  const keys = trendKeys();
+  $("exportAllTrends").disabled = !keys.some(key => modelFailureRows(key).length);
+  $("trendLegend").innerHTML = trendLegend(volumeUnit(metric), keys.map(key => series[key]));
+  $("trendGrid").innerHTML = keys.map(key => {
     const [, , seg, geo] = key.split("|");
     const {kpi} = series[key];
+    const hasModels = modelFailureRows(key).length > 0;
     return `<article class="panel chart-card" data-key="${key}">
       <div class="panel-head"><h3>${business[seg]} · ${geo}</h3>${statusTag(kpi.status)}</div>
-      <p>定稿 <b>${fmtRate(kpi.fixed_dppm)}</b>　累计 <b>${fmtRate(kpi.ytd_dppm)}</b>　同比 ${changeText(kpi.yty_pct)}</p>
+      <p>fix <b>${fmtRate(kpi.fixed_dppm)}</b>　累计 <b>${fmtRate(kpi.ytd_dppm)}</b>　同比 ${changeText(kpi.yty_pct)}</p>
       <div class="chart"></div>
       <div class="chart-foot">
         <button class="btn quiet detail-action" aria-label="查看 ${keyLabel(key)} 明细">${esc(fixedMonth(metric, geo))} 明细${icon("right")}</button>
-        <button class="btn card-csv" aria-label="导出 ${keyLabel(key)} CSV">${icon("download")}CSV</button>
+        <button class="btn card-csv" aria-label="导出 ${keyLabel(key)} CSV" ${hasModels ? "" : "disabled"}>${icon("download")}CSV</button>
       </div>
     </article>`;
   }).join("");
@@ -318,12 +334,11 @@ function changeDimension(index, value) {
 $("trendGrid").onclick = e => {
   const card = e.target.closest(".chart-card");
   if (!card) return;
-  if (e.target.closest(".card-csv")) exportMonths([card.dataset.key]);
+  if (e.target.closest(".card-csv")) exportModelFailures([card.dataset.key]);
   else selectCard(card.dataset.key);
 };
-$("exportAllTrends").onclick = () => exportMonths(trendKeys());
-$("exportMonths").onclick = () => exportMonths([selectedKey]);
-$("exportOffenders").onclick = () => exportOffenders(selectedKey);
+$("exportAllTrends").onclick = () => exportModelFailures(trendKeys());
+$("exportDetailModels").onclick = () => exportModelFailures([selectedKey]);
 $("toGrid").onclick = () => {
   $("trendGrid").querySelector(".selected .detail-action").focus({preventScroll: true});
   $("tab-trends").scrollIntoView({block: "start"});
@@ -362,7 +377,7 @@ function modelSummary(rows) {
   ).map(({metric, month, areas, claim, denom}) => `<div>
     <div class="note"><b>${metric} · ${regions.filter(g => areas.has(g)).join(" + ")}</b>${esc(month)}</div>
     <strong>${fmtRate(denom > 0 ? claim / denom * 1e6 : null)} <small>DPPM</small></strong>
-    <div class="note"><span>索赔数　${fmtInt(claim)}</span><span>${volumeUnit(metric)}　${fmtInt(denom)}</span></div>
+    <div class="note"><span>失效数　${fmtInt(claim)}</span><span>${volumeUnit(metric)}　${fmtInt(denom)}</span></div>
   </div>`).join("");
 }
 
@@ -380,17 +395,17 @@ function renderModels() {
   $("modelSummary").hidden = count !== 1;
   $("modelSummary").innerHTML = count === 1 ? modelSummary(modelRows) : "";
   $("exportModels").disabled = !modelRows.length;
-  const unit = modelMetric === "ALL" ? "出货量 / MM" : volumeUnit(modelMetric);
+  const unit = modelMetric === "ALL" ? "volume / MM" : volumeUnit(modelMetric);
   const rows = modelRows.map(r => `<tr data-key="${keyFor(r)}">
     <td class="code">${modelButton(r.csot_model)}</td>
     <td class="pn left">${esc(r.pn)}</td><td class="tech left">${esc(r.tech)}</td>
     <td class="metric left"><b>${r.metric}</b></td><td class="month">${esc(fixedMonth(r.metric, r.geo2))}</td>
     <td class="area left">${business[r.segment]}　${r.geo2}</td><td class="model left">${esc(r.top_model)}</td>
-    <td class="claim" data-label="索赔数">${fmtInt(r.claim)}</td>
+    <td class="claim" data-label="失效数">${fmtInt(r.claim)}</td>
     <td class="volume" data-label="${volumeUnit(r.metric)}">${fmtInt(r.denom)}</td>
     <td class="rate" data-label="DPPM"><b>${fmtRate(r.dppm)}</b></td><td class="go">${jump(keyFor(r))}</td></tr>`);
   $("modelTable").innerHTML = table("华星机种明细",
-    ["华星机种", ":料号 PN", ":技术", ":指标", "定稿月", ":业务分区", ":主要整机型号", "索赔数", unit, "DPPM", ""],
+    ["华星机种", ":料号 PN", ":技术", ":指标", "fix月", ":业务分区", ":主要整机型号", "失效数", unit, "DPPM", ""],
     rows, "未找到匹配的华星机种，请调整关键词或重置筛选");
   $("modelTable").scrollTop = 0;
 }
@@ -427,11 +442,11 @@ $("resetModels").onclick = () => {
   $("modelSearch").focus();
 };
 $("exportModels").onclick = () => {
-  const unit = modelMetric === "ALL" ? "出货量 / MM" : volumeUnit(modelMetric);
+  const unit = modelMetric === "ALL" ? "volume / MM" : volumeUnit(modelMetric);
   const code = modelRows[0]?.csot_model;
   const oneCode = modelRows.every(r => r.csot_model === code);
   downloadCsv(`CSOT_${modelMetric}_${oneCode ? code : "Models"}`,
-    [...contextHeaders, "华星机种", "料号 PN", "主要整机型号", "索赔数", unit, "DPPM"],
+    [...contextHeaders, "华星机种", "料号 PN", "主要整机型号", "失效数", unit, "DPPM"],
     modelRows.map(r => [...contextValues(keyFor(r)), r.csot_model, r.pn, r.top_model, r.claim, r.denom, r.dppm]));
 };
 
@@ -455,18 +470,18 @@ function renderPareto() {
   const denom = paretoRows.reduce((sum, r) => sum + r.denom, 0);
   const summary = [`${paretoRows.length} 条记录`];
   if (dates.size === 1) {
-    summary.push(...dates, `索赔 ${fmtInt(claims)}`, `${unit} ${fmtInt(denom)}`,
+    summary.push(...dates, `失效 ${fmtInt(claims)}`, `${unit} ${fmtInt(denom)}`,
       `DPPM ${fmtRate(denom ? claims / denom * 1e6 : null)}`);
   } else if (dates.size > 1) {
     summary.push(labelDates(paretoMetric));
   }
   $("paretoTableCount").textContent = summary.join("　·　");
   $("paretoLegend").innerHTML = legend([
-    ["claim", "", "索赔数"], ["over", "", "超标料号索赔数"], ["share", "line", "累计占比"],
+    ["claim", "", "失效数"], ["over", "", "超标料号失效数"], ["share", "line", "累计占比"],
   ]);
   renderParetoChart($("chart-pareto"), paretoRows);
   $("paretoTableWrap").innerHTML = table("料号明细",
-    ["料号 / 华星机种", ":技术", ":业务分区", ":主要整机型号", ":工厂", "索赔数", unit, "DPPM", "目标", "超额索赔"],
+    ["料号 / 华星机种", ":技术", ":业务分区", ":主要整机型号", ":工厂", "失效数", unit, "DPPM", "目标", "超额失效"],
     paretoRows.map(r => `<tr>
       <td title="${esc(r.part_desc)}"><b>${esc(r.pn)}</b><small>${esc(r.csot_model || "—")}</small></td>
       <td class="left">${esc(r.tech)}</td><td class="left">${business[r.segment]} · ${r.geo2}</td>
@@ -487,12 +502,12 @@ $("btnExportCsv").onclick = () => downloadCsv(paretoMetric + "_Pareto",
 function renderPlantGeo() {
   const dim = name => DATA.plant_geo[plantMetric.toLowerCase() + "_" + name];
   const dimTable = (rows, title) => table(title,
-    [title, "索赔数", volumeUnit(plantMetric), "DPPM", "料号数"],
+    [title, "失效数", volumeUnit(plantMetric), "DPPM", "料号数"],
     rows.map(r => `<tr><td><b>${esc(dimName(r.name))}</b></td><td>${fmtInt(r.claim)}</td>
       <td>${fmtInt(r.denom)}</td><td>${fmtRate(r.dppm)}</td><td>${fmtInt(r.pns)}</td></tr>`));
   $("plantScope").innerHTML = `<span><b>LCD · ${plantMetric}</b>${esc(labelDates(plantMetric))}</span>`;
-  renderHBarChart($("chart-plant"), dim("plant"), "工厂索赔数与 DPPM", 12);
-  renderHBarChart($("chart-geo"), dim("geo"), "大区索赔数与 DPPM", 10);
+  renderHBarChart($("chart-plant"), dim("plant"), "工厂失效数与 DPPM", 12);
+  renderHBarChart($("chart-geo"), dim("geo"), "大区失效数与 DPPM", 10);
   $("table-plant").innerHTML = dimTable(dim("plant"), "工厂");
   $("table-region").innerHTML = dimTable(dim("region"), "细分区域");
 }
@@ -560,6 +575,10 @@ document.querySelector("main").addEventListener("click", e => {
     return;
   }
   const row = e.target.closest("tr[data-key]");
+  if (row?.closest("#alerts") && $("alertDetail").offsetHeight && !e.target.closest(".jump")) {
+    previewAlert(row);
+    return;
+  }
   if (row && (e.target.closest(".jump") || !window.getSelection().toString())) navigate("trends", row.dataset.key);
 });
 wireSwitch("matrixTechSwitch", "tech", renderMatrix);

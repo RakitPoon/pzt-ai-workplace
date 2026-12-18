@@ -59,8 +59,65 @@ class MonthlyReconciliation(unittest.TestCase):
                     self.assertEqual(sums["LCD"], sums["LTPS"] + sums["a-Si"] + sums["Oxide"])
         self.assertEqual(series["MIX|IFIR"]["y26"]["vol"][5:7], [699969, None])
         self.assertEqual(series["MIX|IFIR"]["y26"]["claim"][5:7], [299, None])
-        self.assertEqual(series["MIX|IFIR"]["kpi"]["ytd_dppm"], 445.52)
-        self.assertEqual(series["MIX|RA"]["kpi"]["ytd_dppm"], 146.22)
+        self.assertEqual(series["MIX|IFIR"]["kpi"]["ytd_dppm"], 438.01)
+        self.assertEqual(series["MIX|RA"]["kpi"]["ytd_dppm"], 144.25)
+
+    def test_confirmed_touch_parts_excluded_from_panel_totals(self):
+        # PN overrides take precedence over both legacy CSOT and model code detection.
+        for pn in ("5T51U36693", "5D10S40168"):
+            for desc in ("DISPLAY LCD MODULE Lab+CSOT", "DISPLAY CSO MNE007JA1-1"):
+                self.assertEqual(etl.classify_panel_tech(pn, desc, self.cfg)[0], "TOUCH")
+        for pn, desc in {
+            "5D10S39795": 'DISPLAY LCD MODULE W 82RA LB+CSOT 2.5K',
+            "5M11C41109": 'MECH_ASM 14"WUXGA,AG,MIPI,CV,GY,LBO/CSOT',
+            "5M11P35312": 'MECH_ASM 14.0WUXGA,AG MT LP,FHD,Lbo+CSOT',
+            "5M11L17673": 'MECH_ASM FRU12.2WU MT 50%NTSC Laibao+CSO',
+            "5M11S29872": 'MECH_ASM FRU ASM TM 5MIR CSOT+Lab,Abby',
+        }.items():
+            self.assertEqual(etl.classify_panel_tech(pn, desc, self.cfg)[0], "TOUCH")
+            self.assertEqual(self.mapping[pn]["Tech"], "TOUCH")
+        self.assertEqual(etl.classify_panel_tech(
+            "5D10S39979", "DISPLAY LCD module L83BY touch CSO", self.cfg)[0], "TOUCH")
+        self.assertFalse(build_pn_mapping.is_touch_product(
+            "MECH_ASM", "MECH_ASM 14 LABEL CSOT", self.cfg["tech_classification"]))
+        self.assertEqual(etl.classify_panel_tech("SD10Q67023", "DISPLAY CSOT", self.cfg)[0], "LTPS")
+        excluded = self.data["quality_guard"]["history_exclusions"]
+        self.assertEqual({(r["metric"], r["pn"]): (r["claim"], r["denom"])
+                          for r in excluded if r["tech"] == "TOUCH"}, {
+            ("IFIR", "5M11P35312"): (0, 5),
+            ("IFIR", "5M11R91395"): (1, 0),
+            ("IFIR", "5M11S29872"): (15, 0),
+            ("IFIR", "5M11S53580"): (1, 2),
+            ("RA", "5T51U36693"): (25, 292),
+            ("RA", "5D10S40168"): (4, 0),
+            ("IFIR", "5T51U36693"): (3, 13),
+            ("RA", "5D10S39895"): (1, 0),
+            ("RA", "5D10S39979"): (1, 0),
+            ("RA", "5M11B60020"): (0, 54),
+            ("RA", "5M11C41109"): (0, 23),
+            ("RA", "5M11H44112"): (0, 16),
+            ("RA", "5M11L17673"): (3, 58),
+            ("RA", "5M11P35310"): (0, 22),
+            ("RA", "5M11P35312"): (1, 340),
+            ("RA", "5M11Q32459"): (0, 6),
+            ("RA", "5M11S29872"): (26, 0),
+            ("RA", "5M11S53580"): (1, 10),
+        })
+        market = self.data["quality_guard"]["market_exclusions"]
+        self.assertEqual(len(market), 17)
+        self.assertEqual({r["pn"] for r in market if r["tech"] == "TOUCH"}, {
+            "5D10S39795", "5M11C41109", "5M11L17673", "5M11P35312", "5M11S29872"})
+        self.assertEqual((sum(r["claim"] for r in market if r["tech"] == "TOUCH"),
+                          sum(r["denom"] for r in market if r["tech"] == "TOUCH")), (1, 3))
+        series = self.data["series"]
+        ra = series["LTPS|RA|SMB|ROW"]
+        self.assertEqual(ra["y26"]["claim"][:3], [9, 5, 15])
+        self.assertEqual(ra["y26"]["vol"][:3], [69361, 83179, 89141])
+        self.assertEqual(ra["y26"]["dppm"][:3], [129.76, 60.11, 168.27])
+        self.assertEqual(ra["kpi"]["ytd_dppm"], 168.87)
+        self.assertEqual(series["LTPS|IFIR|SMB|ROW"]["kpi"]["ytd_dppm"], 411.20)
+        self.assertEqual(series["LCD|RA|SMB|ROW"]["kpi"]["ytd_dppm"], 98.02)
+        self.assertEqual(series["LCD|IFIR|SMB|ROW"]["kpi"]["ytd_dppm"], 287.70)
 
     def test_position_specific_panel_rules(self):
         def parse(model):
@@ -89,7 +146,7 @@ class MonthlyReconciliation(unittest.TestCase):
         self.assertIsNone(series["target"])
         self.assertEqual(series["kpi"]["status"], "NO_TARGET")
         self.assertEqual(self.data["series"]["OLED_MIX|RA"]["kpi"]["fixed_vol"], 12624)
-        self.assertEqual(self.data["series"]["MIX|RA"]["kpi"]["fixed_vol"], 9831177)
+        self.assertEqual(self.data["series"]["MIX|RA"]["kpi"]["fixed_vol"], 9831161)
         self.assertEqual(self.book["Monthly_Balance"]["S14"].value, 362)
         self.assertEqual(self.book["Monthly_Balance"]["W14"].value, "=S14+U14")
         self.assertEqual(self.html.count('data-tech="IJP OLED"'), 2)
@@ -111,9 +168,18 @@ class MonthlyReconciliation(unittest.TestCase):
         audit = self.data["quality_guard"]["excel_audit_diffs"]
         changed = {r["key"]: (r["previous_approval"]["dppm"], r["new_dppm"])
                    for r in audit if r.get("previous_approval")}
-        self.assertEqual(changed, {"MIX|IFIR": (425.01, 427.16), "LTPS_MIX|IFIR": (578.74, 576.47),
-                                   "a-Si_MIX|IFIR": (306.21, 306.20)})
-        self.assertEqual(sum("approved_on" in r for r in audit), 26)
+        self.assertEqual(changed, {
+            "LTPS|RA|COMMERCIAL|ROW": (162.07, 161.01),
+            "LCD|RA|CONSUMER|PRC": (137.81, 137.38),
+            "LCD|RA|CONSUMER|ROW": (175.57, 175.57),
+            "LCD|RA|COMMERCIAL|ROW": (147.73, 147.37),
+            "MIX|IFIR": (425.01, 427.16),
+            "MIX|RA": (161.73, 161.53),
+            "LTPS_MIX|IFIR": (578.74, 576.47),
+            "LTPS_MIX|RA": (177.57, 177.14),
+            "a-Si_MIX|IFIR": (306.21, 306.20),
+        })
+        self.assertEqual(sum("approved_on" in r for r in audit), 18)
         sheet = self.book["Audit_Summary"]
         self.assertEqual({r[1]: (r[14], r[10]) for r in list(sheet.values)[1:] if r[13] == "待复核"}, changed)
         self.assertEqual(self.book["MIX"]["G15"].value, 699969)

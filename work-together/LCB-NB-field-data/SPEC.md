@@ -30,13 +30,16 @@
 
 2. **`CSOT` 面板型号技术识别规则**（配置在 `config/rules.yaml`，优先级从高到低）：
    1. `model_overrides[PN]` 补充已确认的完整型号，保留原始描述。技术特例 `pn_overrides[PN]` 优先于编码规则。本期和历史共用识别逻辑。
+      - 2026-12-17 确认 `5T51U36693` 和 `5D10S40168` 为贴合产品，按料号精确标为 `TOUCH`。即使描述中出现 LCD、CSO、CSOT 或面板型号，仍按此特例处理。
+      - 同时将描述为 Touch 的 FRU 备件（排除 `NON-TOUCH`）以及含独立 `Lab` / `Laibao` / `LB` / `LBO` / `莱宝` 标识的料号标为 `TOUCH`；避免把 `LABEL` 等词误判为莱宝。
+      - `TOUCH` 与 `PENDING` 均不属于面板技术。IFIR 同时排除索赔和出货量，RA 同时排除索赔和 MM；LTPS、LCD、MIX、累计、同比及面板明细均沿用该范围。报告月排除量记于 `quality_guard.market_exclusions`，历史源行保留并记于 `quality_guard.history_exclusions`。
    2. **喷墨 OLED**。标准型号第 8 位（第二个字母）为 `Z` 时归入 `IJP OLED`，优先于通用 OLED 关键词。`SD11V24541` 的型号 `MNG001DZ1-1` 第 7 位为 `D`（WQXGA），第 8 位为 `Z`（IJP OLED）。
    3. **OLED**。其余 WP 前缀或描述含 OLED 的面板归入 `OLED`，例如 `WPE009Z21-1`。
    4. **其余标准型号**。按第 8 位判定技术。
       - `X` → `Oxide`（金属氧化物，如 `MNE007DX1-1`、`MNF601BX1-1`、`MNE007QX2-2`）
       - `S` / `T` → `a-Si`（非晶硅，如 `MNE007QS3-3`、`MNG007QT1-2`、`MNF601BS1-1`）
       - `A` / `B` → `LTPS`（低温多晶硅，如 `MNG007DA6-2`、`MNE007JA1-3`、`MNF601BA1-4`、`MNE007QB1-1`、`PN8807DB1-1`）
-   5. 无型号但明确包含 `CSOT` 或 `CSO` 的旧料号暂按 `LTPS` 统计，型号留空。其余未识别项（例如 `5D11F52371` 的 HKC 备件）列为 `UNCLASSIFIED`，供审计查阅，不计入正式技术与 LCD 汇总。
+   5. 无型号料号：以 `5` 开头且未匹配到标准 CSOT 型号、描述中也无明确 `LTPS` / `OLED` / `a-Si` / `Oxide` 技术标识的，归 `PENDING`，不进入旧料号 LTPS 兜底；其余明确包含 `CSOT` 或 `CSO` 的旧料号暂按 `LTPS` 统计，型号留空；其他未识别项（例如 `5D11F52371` 的 HKC 备件）列为 `UNCLASSIFIED`。`PENDING`、`TOUCH`、`UNCLASSIFIED` 均不计入正式技术与 LCD 汇总。
 
 3. **面板分辨率与分组**（第 7 位，Q1 与 Q2 为暂行规则）
    1. **标准 `MN`/`PN`/`WP` 编码 `字母1` 映射**（匹配正则 `(?:MN|PN|WP)[A-Z0-9]{4}([A-Z])[A-Z0-9]\d`）：
@@ -121,6 +124,7 @@
     "resolution_conflicts": [ { "pn": "...", "csot_model": "...", "tech": "...", "resolution": "...", "conflict": "code:D->WQXGA vs desc:WQHD", "match_source": "AUTO_CODE", "part_desc": "...", "metrics": ["RA"] } ],
     "excel_audit_diffs": [ { "key": "MIX|IFIR", "month": "2026-06", "old_vol": 786808, "new_vol": 699969, "vol_diff": -86839, "old_claim": 300, "new_claim": 299, "claim_diff": -1, "old_dppm": 381.29, "new_dppm": 427.16, "status": "CORRECTED_FROM_RAW", "previous_approval": { "vol": 698806, "claim": 297, "dppm": 425.01, "approved_on": "2026-12-16" } } ],
     "monthly_balance": [ { "metric": "IFIR", "month": "2026-06", "sources": { "PRC": "202610", "ROW": "202611" }, "old_vol": 786808, "old_claim": 300, "vol": 699969, "claim": 299, "dppm": 427.16, "tech_vol": 699969, "tech_claim": 299 } ],
+    "market_exclusions": [ { "metric": "RA", "pn": "5D10S39795", "tech": "TOUCH", "part_desc": "...", "claim": 0, "denom": 0 } ],
     "history_exclusions": [ { "metric": "IFIR", "pn": "5D11F52371", "tech": "UNCLASSIFIED", "denom": 2, "claim": 2 } ]
   }
 }
@@ -135,6 +139,7 @@
   - `claim` / `denom` 为该型号全部料号合计；`main_claim` / `fru_claim` 按 `pn_type` 拆分，`MECH_ASM` 计入 `claim` 但不计入这两项。
   - `csot_family` / `resolution` / `resolution_group` / `size_inch` 取该型号下料号中出现最多的非空值；`pns` 升序；排序为 `claim` 降序 → `denom` 降序 → `csot_model` 升序（保证重跑稳定）。
 - **`quality_guard.resolution_conflicts`**：来自映射表 `Resolution_Conflict`（型号编码推导分辨率与 `Part_Desc` 明文不一致），覆盖本次 rawdata 中出现的全部料号（含 `CHROMEBOOK`），`metrics` 标注该料号出现在 `IFIR` / `RA` 哪一侧。
+- **`quality_guard.market_exclusions`**：报告月 NB 数据中 `Tech` 为 `TOUCH` 或 `PENDING` 的分组排除量；`history_exclusions` 记录历史对应项。两者均不进入技术、LCD、MIX、YTD 和同比。
 - **确定性排序（并列兜底）**：`top_model` / `top_plant` / `top_offenders` / `plant_geo` / `zero_denom_claims` 的 pandas 排序一律使用 `kind="stable"`，并列项固定按分组键（机型 / 系列 / 工厂 / 料号）名称升序兜底；`ifir_pn` / `ra_pn` 行序与 `low_volume_alerts` 使用 Python 稳定排序，输入顺序来自已排序的分组结果。连续多次运行产出的 JSON 除 `meta.generated_at` 外完全一致（`2026-12-16-06` 实测连续 5 次）。
 
 ### 3.2 已采纳的台账修正
@@ -149,13 +154,13 @@
 
 - 月报通过 `config/rules.yaml` 中的 `history_csv` 读取仓库内按料号、描述、业务单元和地区保留的定稿数量。历史源有变时执行 `python src/build_history.py --archive ../IFIR`，正常月报直接运行 `python src/etl.py --month 202611`、`python src/build_html.py --month 202611`。不要改原始文件和模板。
 - 源文件清单见 `history_sources`。202608 取两份工作簿的 Export 页（IFIR PRC 1–4 月、ROW 1–3 月，RA 4–6 月），排除未关账的 4 月 ROW。202609、202610 各取一对带时间戳的 CSV 补齐后续固定月。再按报告月载入仓库内后续的历次 CSV。只使用 Fixed、NB 和三个正式 BU，过滤 Chromebook、台式机与只有目标的空记录。缺少 SEGMENT2 的工作簿按 BU 映射。
-- 仅重算有定稿明细的 Y26 区间，Y24、Y25 沿用模板。技术分类沿用本期规则，OLED 与 IJP OLED 分别统计，历史未分类料号及其数量见 `quality_guard.history_exclusions`。同一统计期的 PRC、ROW 均关账后再算 MIX。每月同时核对各 BU、各地区 LCD 与三技术，以及各技术 MIX 和 LCD MIX 的数量。重复或冲突的历史分组、缺少所需历史月份、数量不平时停止发布。YTD 用累计分子、分母重算。
+- 仅重算有定稿明细的 Y26 区间，Y24、Y25 沿用模板。技术分类沿用本期规则，OLED 与 IJP OLED 分别统计，历史未纳入面板统计的料号（`TOUCH` / `PENDING` / `UNCLASSIFIED`）及其数量见 `quality_guard.history_exclusions`。同一统计期的 PRC、ROW 均关账后再算 MIX。每月同时核对各 BU、各地区 LCD 与三技术，以及各技术 MIX 和 LCD MIX 的数量。重复或冲突的历史分组、缺少所需历史月份、数量不平时停止发布。YTD 用累计分子、分母重算。
 - `quality_guard.monthly_balance` 对应 Excel 的 `Monthly_Balance`。PRC、ROW 来源月指文件报告月，固定月为指标所属月。G、J 列分别为分母和索赔差额。L–R 列为 OLED，S–Y 列为 IJP OLED。两者都不进入 LCD 汇总。
 - 零分母 DPPM 为 `null`，分母大于零且无索赔为 0。JSON 快照与看板内嵌数据均严格禁止 NaN、Infinity。回归检查用 `python -m unittest discover -s tests -v`。
 
 ### 3.4 对外离线 HTML
 
-- `build_html.dashboard_data` 逐层选取报告月和定稿月、两组 LCD MIX 与 72 个分区序列、分区料号和 Top 5 机型、工厂与区域汇总所需字段。原始文件名、映射日志、内规竞手、`quality_guard` 及审计记录不进入 HTML。内部快照和台账仍按原契约保存。
+- `build_html.dashboard_data` 逐层选取报告月和定稿月、两组 LCD MIX 与可见技术（LTPS、a-Si、Oxide、IJP OLED）的分区序列、分区料号和 Top 5 机型、工厂与区域汇总所需字段。看板数据剔除标准 OLED 与 `WPE009Z21-1`，IJP OLED 仍独立保留；界面术语使用 fix / 失效 / volume。原始文件名、映射日志、内规竞手、`quality_guard` 及审计记录不进入 HTML。内部快照和台账仍按原契约保存。
 - 超标预警仅计 `kpi.status == FAIL` 的分区，按定稿月 DPPM 减目标值降序排列。LCD 与分技术分别判断。主要影响机型及索赔数取 `top_offenders` 第一条，华星机种按同指标的 PN 关联。
-- `ifir_pn` / `ra_pn` 提供机种检索明细，覆盖所有有 `csot_model` 的本期记录。只匹配到一款时，按指标和定稿月分别用筛选后的索赔合计与分母合计计算 DPPM。IFIR 两区定稿月不同，不跨月合并。没有机种级历史序列，跳转后展示所选技术、指标、业务与地区的整体趋势。
-- 分区月度 CSV 沿用各指标的 12 个月序及 Y24–Y26 展示字段。机种和 Top 5 文件按当前筛选或选中分区导出，包含报告月、指标、技术、业务、区域与定稿月。分母为 IFIR 出货量或 RA 装机台月数。缺失值留空。
+- `ifir_pn` / `ra_pn` 提供机种检索明细，覆盖所有有 `csot_model` 的本期记录。只匹配到一款时，按指标和 fix 月分别用筛选后的索赔合计与分母合计计算 DPPM。IFIR 两区 fix 月不同，不跨月合并。分区明细另按 `ifir_pn` / `ra_pn` 聚合为 fix 月华星型号 × 整机机型的全部明细（含失效数为 0 的型号），列为华星型号、整机机型、分母、失效数、DPPM；没有机种级历史序列，跳转后展示所选技术、指标、业务与地区的整体趋势和当月模型失效明细。
+- 多维趋势的单图、六分区和详情 CSV 导出当月全部华星机种失效明细（含零失效型号），包含报告月、技术、指标、业务、区域、fix 月、华星型号、整机机型、volume 或 MM、失效数、DPPM；机种检索 CSV 与异常归因 CSV 沿用各自筛选口径。分母为 IFIR volume 或 RA 装机台月数。缺失值留空。

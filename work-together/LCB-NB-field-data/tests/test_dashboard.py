@@ -1,4 +1,5 @@
 """Dashboard-only tests using the processed 202611 snapshot, with no ETL or workbook access."""
+import base64
 import contextlib
 import copy
 import io
@@ -41,7 +42,9 @@ class Dashboard(unittest.TestCase):
     def test_standalone_artifact(self):
         output = ROOT / "output/LCB_NB_Field_Data_Monitor_202611.html"
         self.assertEqual(self.html, output.read_text(encoding="utf-8"))
-        self.assertIn("data:font/woff2;base64,", self.html)
+        font = (build_html.ASSETS / "ibm-plex-sans-latin.woff2").read_bytes()
+        self.assertIn("data:font/woff2;base64," + base64.b64encode(font).decode("ascii"), self.html)
+        self.assertIn("IBM Corp.", self.html)
         self.assertIn("SIL OPEN FONT LICENSE", self.html)
         self.assertNotRegex(self.html, r'(?i)<(?:script|link|img)\b[^>]*(?:src|href)=|@import\s')
         self.assertNotRegex(self.html, r"__[A-Z_]+__")
@@ -66,7 +69,7 @@ class Dashboard(unittest.TestCase):
         self.assertEqual(self.render(data), self.html)
 
     def test_data_fidelity(self):
-        self.assertEqual(len(self.data["series"]), 74)
+        self.assertEqual(len(self.data["series"]), 62)
         fails = []
         for key, row in self.data["series"].items():
             original = self.source["series"][key]
@@ -77,23 +80,29 @@ class Dashboard(unittest.TestCase):
                 self.assertEqual(value, original["kpi"][name], (key, name))
             if key.count("|") == 3 and row["kpi"]["status"] == "FAIL":
                 fails.append(key)
-        self.assertEqual(len(fails), 7)
+        self.assertEqual(len(fails), 5)
         self.assertTrue(all("|RA|" in key for key in fails))
         self.assertEqual(self.data["meta"]["fixed_months"], self.source["meta"]["fixed_months"])
 
     def test_full_model_coverage_and_top_five(self):
         drill = self.data["drilldown"]
         original = self.source["drilldown"]
-        for metric, total in (("ifir", 77), ("ra", 109)):
+        visible_techs = {"LTPS", "a-Si", "Oxide", "IJP OLED"}
+        for metric, total in (("ifir", 76), ("ra", 108)):
             rows = drill[metric + "_pn"]
-            self.assertEqual(len(rows), len(original[metric + "_pn"]))
+            expected_rows = [r for r in original[metric + "_pn"]
+                             if r["tech"] in visible_techs and r["csot_model"] != "WPE009Z21-1"]
+            self.assertEqual(len(rows), len(expected_rows))
+            self.assertTrue(all(r["tech"] in visible_techs for r in rows))
+            self.assertFalse(any(r["csot_model"] == "WPE009Z21-1" for r in rows))
             codes = {r["csot_model"] for r in rows if r["csot_model"]}
-            self.assertEqual(codes, {r["csot_model"] for r in original[metric + "_csot_model"]})
+            self.assertEqual(codes, {r["csot_model"] for r in original[metric + "_csot_model"]}
+                             - {"WPE009Z21-1"})
             self.assertEqual(len(codes), total)
             self.assertTrue(any(not r["claim"] and r["csot_model"] for r in rows))
             models = {r["pn"]: r["csot_model"] for r in original[metric + "_pn"]}
             for key, top in original["top_offenders"].items():
-                if key.split("|")[1].lower() != metric:
+                if key.split("|")[1].lower() != metric or key.startswith("OLED|"):
                     continue
                 displayed = drill["top_offenders"][key]
                 self.assertEqual(len(displayed), len(top), key)
@@ -101,6 +110,18 @@ class Dashboard(unittest.TestCase):
                     self.assertEqual(row["csot_model"], models[src["pn"]])
                     for field in ("pn", "model", "part_desc", "claim", "denom", "dppm"):
                         self.assertEqual(row[field], src[field])
+        self.assertFalse(any(k.startswith("OLED|") for k in drill["top_offenders"]))
+
+    def test_hidden_oled_and_terminology(self):
+        self.assertNotIn("WPE009Z21-1", self.html)
+        self.assertNotIn('data-tech="OLED"', self.html)
+        self.assertFalse(any(k.startswith("OLED|") for k in self.data["series"]))
+        self.assertIn("IJP OLED", self.html)
+        self.assertIn("当月华星机种失效", self.html)
+        for term in ("定稿", "索赔", "出货量"):
+            self.assertNotIn(term, self.html)
+        self.assertNotIn("外场质量月报", self.html)
+        self.assertIn("市场数据", self.html)
 
     def test_safe_embedded_json(self):
         data = copy.deepcopy(self.source)

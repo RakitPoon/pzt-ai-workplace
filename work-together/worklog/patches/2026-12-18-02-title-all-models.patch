@@ -1,0 +1,150 @@
+# 2026-12-18-02 title and all-model detail incremental patch (baseline: 01)
+diff --git a/work-together/LCB-NB-field-data/README.md b/work-together/LCB-NB-field-data/README.md
+index b5e8224..d3abc52 100644
+--- a/work-together/LCB-NB-field-data/README.md
++++ b/work-together/LCB-NB-field-data/README.md
+@@ -14,7 +14,7 @@ CSOT（China Star Optoelectronics Technology，华星光电）面向 Lenovo Note
+ 
+ 1. **对外交互看板（HTML）**
+    - 浏览器直接打开单个文件即可离线查看。总览驾驶舱展示 MIX 实绩、分区达标数与超标预警。点击预警中的华星机种查看该型号，点击行尾箭头查看分区趋势。
+-   - 多维趋势分析提供六分区月度图、当月华星机种失效明细和华星机种检索。明细只列该分区 fix 月失效数大于 0 的华星型号，展示华星型号 / 整机机型 / volume（RA 为 MM）/ 失效数 / DPPM；支持单图、合并六分区和机种检索结果分别导出 CSV。看板不展示 OLED 分类及 WPE009Z21-1，IJP OLED 仍独立保留。界面术语为 fix / 失效 / volume。文件使用 UTF-8 BOM，保留零值，缺失值留空。
++   - 多维趋势分析提供六分区月度图、当月华星机种失效明细和华星机种检索。明细列出该分区 fix 月的全部华星型号（含失效数为 0 的型号），展示华星型号 / 整机机型 / volume（RA 为 MM）/ 失效数 / DPPM；支持单图、合并六分区和机种检索结果分别导出 CSV。看板不展示 OLED 分类及 WPE009Z21-1，IJP OLED 仍独立保留。界面术语为 fix / 失效 / volume。文件使用 UTF-8 BOM，保留零值，缺失值留空。
+    - 输入华星机种或关联料号可模糊匹配，点击型号可精确匹配。检索涵盖有华星机种编码的本期料号，含零失效记录。单机种按指标和 fix 月分别汇总。分区趋势展示该分区整体的历史序列。
+    - 另有异常归因、工厂与区域分析。对外文件仍包含料号、机种、整机型号和工厂明细。内规、竞手对标、数据质量检查及原始文件信息保留在内部数据中。
+ 2. **客户汇报演示文稿（`PPTX`，PowerPoint Open XML Presentation）**
+diff --git a/work-together/LCB-NB-field-data/SPEC.md b/work-together/LCB-NB-field-data/SPEC.md
+index 797113d..84ab655 100644
+--- a/work-together/LCB-NB-field-data/SPEC.md
++++ b/work-together/LCB-NB-field-data/SPEC.md
+@@ -162,5 +162,5 @@
+ 
+ - `build_html.dashboard_data` 逐层选取报告月和定稿月、两组 LCD MIX 与可见技术（LTPS、a-Si、Oxide、IJP OLED）的分区序列、分区料号和 Top 5 机型、工厂与区域汇总所需字段。看板数据剔除标准 OLED 与 `WPE009Z21-1`，IJP OLED 仍独立保留；界面术语使用 fix / 失效 / volume。原始文件名、映射日志、内规竞手、`quality_guard` 及审计记录不进入 HTML。内部快照和台账仍按原契约保存。
+ - 超标预警仅计 `kpi.status == FAIL` 的分区，按定稿月 DPPM 减目标值降序排列。LCD 与分技术分别判断。主要影响机型及索赔数取 `top_offenders` 第一条，华星机种按同指标的 PN 关联。
+-- `ifir_pn` / `ra_pn` 提供机种检索明细，覆盖所有有 `csot_model` 的本期记录。只匹配到一款时，按指标和 fix 月分别用筛选后的索赔合计与分母合计计算 DPPM。IFIR 两区 fix 月不同，不跨月合并。分区明细另按 `ifir_pn` / `ra_pn` 聚合为 fix 月华星型号 × 整机机型的失效明细，只保留失效数 > 0 的行，列为华星型号、整机机型、分母、失效数、DPPM；没有机种级历史序列，跳转后展示所选技术、指标、业务与地区的整体趋势和当月模型失效明细。
+-- 多维趋势的单图、六分区和详情 CSV 导出当月华星机种失效明细（仅失效数 > 0），包含报告月、技术、指标、业务、区域、fix 月、华星型号、整机机型、volume 或 MM、失效数、DPPM；机种检索 CSV 与异常归因 CSV 沿用各自筛选口径。分母为 IFIR volume 或 RA 装机台月数。缺失值留空。
++- `ifir_pn` / `ra_pn` 提供机种检索明细，覆盖所有有 `csot_model` 的本期记录。只匹配到一款时，按指标和 fix 月分别用筛选后的索赔合计与分母合计计算 DPPM。IFIR 两区 fix 月不同，不跨月合并。分区明细另按 `ifir_pn` / `ra_pn` 聚合为 fix 月华星型号 × 整机机型的全部明细（含失效数为 0 的型号），列为华星型号、整机机型、分母、失效数、DPPM；没有机种级历史序列，跳转后展示所选技术、指标、业务与地区的整体趋势和当月模型失效明细。
++- 多维趋势的单图、六分区和详情 CSV 导出当月全部华星机种失效明细（含零失效型号），包含报告月、技术、指标、业务、区域、fix 月、华星型号、整机机型、volume 或 MM、失效数、DPPM；机种检索 CSV 与异常归因 CSV 沿用各自筛选口径。分母为 IFIR volume 或 RA 装机台月数。缺失值留空。
+diff --git a/work-together/LCB-NB-field-data/output/LCB_NB_Field_Data_Monitor_202611.html b/work-together/LCB-NB-field-data/output/LCB_NB_Field_Data_Monitor_202611.html
+index 1c680f5..8ba55ec 100644
+--- a/work-together/LCB-NB-field-data/output/LCB_NB_Field_Data_Monitor_202611.html
++++ b/work-together/LCB-NB-field-data/output/LCB_NB_Field_Data_Monitor_202611.html
+@@ -4,7 +4,7 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+-  <title>CSOT × Lenovo NB · 外场质量月报 2026-11</title>
++  <title>CSOT × Lenovo NB · 市场数据 2026-11</title>
+   <style>
+ /*
+ Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+@@ -658,7 +658,7 @@ dialog dd + dt { margin-top: 16px; }
+   <header class="masthead">
+     <div class="container mast-row">
+       <div class="wordmark">
+-        <strong>CSOT × Lenovo NB</strong><span>外场质量月报</span>
++        <strong>CSOT × Lenovo NB</strong><span>市场数据</span>
+       </div>
+       <nav id="navTabs" aria-label="报告章节">
+         <button data-tab="overview" aria-current="page">总览驾驶舱</button>
+@@ -1326,7 +1326,7 @@ function modelFailureRows(key) {
+     group.denom += row.denom;
+     groups.set(id, group);
+   }
+-  return [...groups.values()].filter(group => group.claim > 0).map(group => ({
++  return [...groups.values()].map(group => ({
+     ...group,
+     dppm: group.denom > 0 ? group.claim / group.denom * 1e6 : null,
+   })).sort((a, b) => b.claim - a.claim || (b.dppm ?? -1) - (a.dppm ?? -1) ||
+diff --git a/work-together/LCB-NB-field-data/src/dashboard/dashboard.js b/work-together/LCB-NB-field-data/src/dashboard/dashboard.js
+index f4919db..6713d9f 100644
+--- a/work-together/LCB-NB-field-data/src/dashboard/dashboard.js
++++ b/work-together/LCB-NB-field-data/src/dashboard/dashboard.js
+@@ -235,7 +235,7 @@ function modelFailureRows(key) {
+     group.denom += row.denom;
+     groups.set(id, group);
+   }
+-  return [...groups.values()].filter(group => group.claim > 0).map(group => ({
++  return [...groups.values()].map(group => ({
+     ...group,
+     dppm: group.denom > 0 ? group.claim / group.denom * 1e6 : null,
+   })).sort((a, b) => b.claim - a.claim || (b.dppm ?? -1) - (a.dppm ?? -1) ||
+diff --git a/work-together/LCB-NB-field-data/src/dashboard/index.html b/work-together/LCB-NB-field-data/src/dashboard/index.html
+index d8ba98e..4473d6c 100644
+--- a/work-together/LCB-NB-field-data/src/dashboard/index.html
++++ b/work-together/LCB-NB-field-data/src/dashboard/index.html
+@@ -4,7 +4,7 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+-  <title>CSOT × Lenovo NB · 外场质量月报 __REPORT_MONTH__</title>
++  <title>CSOT × Lenovo NB · 市场数据 __REPORT_MONTH__</title>
+   <style>
+ __STYLES__
+   </style>
+@@ -24,7 +24,7 @@ __STYLES__
+   <header class="masthead">
+     <div class="container mast-row">
+       <div class="wordmark">
+-        <strong>CSOT × Lenovo NB</strong><span>外场质量月报</span>
++        <strong>CSOT × Lenovo NB</strong><span>市场数据</span>
+       </div>
+       <nav id="navTabs" aria-label="报告章节">
+         <button data-tab="overview" aria-current="page">总览驾驶舱</button>
+diff --git a/work-together/LCB-NB-field-data/tests/check_dashboard.cjs b/work-together/LCB-NB-field-data/tests/check_dashboard.cjs
+index 5e62fb1..57b03c4 100644
+--- a/work-together/LCB-NB-field-data/tests/check_dashboard.cjs
++++ b/work-together/LCB-NB-field-data/tests/check_dashboard.cjs
+@@ -36,7 +36,7 @@ function expectedModelRows(key) {
+     group.denom += row.denom;
+     groups.set(id, group);
+   }
+-  return [...groups.values()].filter(group => group.claim > 0).map(group => ({
++  return [...groups.values()].map(group => ({
+     ...group,
+     dppm: group.denom > 0 ? group.claim / group.denom * 1e6 : null,
+   })).sort((a, b) => b.claim - a.claim || (b.dppm ?? -1) - (a.dppm ?? -1) ||
+@@ -96,8 +96,10 @@ async function verify(browser) {
+   await page.goto(report);
+   await page.evaluate(() => document.fonts.ready);
+   assert.ok(await page.evaluate(() => Array.from(document.fonts).some(f => f.family === "IBM Plex Sans" && f.status === "loaded")));
++  assert.equal(await page.title(), "CSOT × Lenovo NB · 市场数据 2026-11");
++  assert.equal(await text(".wordmark span"), "市场数据");
+   const staticHtml = await page.content();
+-  for (const term of ["定稿", "索赔", "出货量"]) assert.ok(!staticHtml.includes(term), term);
++  for (const term of ["定稿", "索赔", "出货量", "外场质量月报"]) assert.ok(!staticHtml.includes(term), term);
+   assert.ok(staticHtml.includes("fix") && staticHtml.includes("失效") && staticHtml.includes("volume"));
+   await el("#chart-mix-ifir").scrollIntoViewIfNeeded();
+   await page.waitForTimeout(100);
+@@ -188,10 +190,14 @@ async function verify(browser) {
+   assert.match(await text("#trendDetailSub"), /未设目标/);
+   const ijpKey = "IJP OLED|RA|CONSUMER|PRC";
+   const ijpRows = expectedModelRows(ijpKey);
+-  assert.equal(ijpRows.length, 0);
++  assert.equal(ijpRows.length, 1);
+   assert.equal(await nRows("trendDetailModels"), ijpRows.length);
+-  assert.ok(await el("#exportDetailModels").isDisabled());
+-  assert.ok(await el("#exportAllTrends").isDisabled());
++  assert.ok((await text("#trendDetailModels tbody")).includes("MNG001DZ1-1"));
++  assert.ok(!(await el("#exportDetailModels").isDisabled()));
++  assert.ok(!(await el("#exportAllTrends").isDisabled()));
++  const ijpDetail = await getCsv("#exportDetailModels");
++  assert.equal(ijpDetail.header, expectedHeader("RA"));
++  assert.deepEqual(ijpDetail.lines, ijpRows.map(row => expectedLine(ijpKey, row)));
+   await click("#toGrid");
+ 
+   assert.equal(await el("#modelTech").locator('option[value="OLED"]').count(), 0);
+diff --git a/work-together/LCB-NB-field-data/tests/test_dashboard.py b/work-together/LCB-NB-field-data/tests/test_dashboard.py
+index 3dfdc8d..7aa9035 100644
+--- a/work-together/LCB-NB-field-data/tests/test_dashboard.py
++++ b/work-together/LCB-NB-field-data/tests/test_dashboard.py
+@@ -120,6 +120,8 @@ class Dashboard(unittest.TestCase):
+         self.assertIn("当月华星机种失效", self.html)
+         for term in ("定稿", "索赔", "出货量"):
+             self.assertNotIn(term, self.html)
++        self.assertNotIn("外场质量月报", self.html)
++        self.assertIn("市场数据", self.html)
+ 
+     def test_safe_embedded_json(self):
+         data = copy.deepcopy(self.source)
+
+# end of patch
